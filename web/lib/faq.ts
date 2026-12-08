@@ -7,7 +7,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "Which agents does it work with?",
-    a: "Claude Code comes first. Codex support follows and is not built yet.",
+    a: "Claude Code and Codex. Both report what they do through their hooks.",
   },
   {
     q: "How does it know what my agents changed?",

@@ -1,7 +1,7 @@
 import { site } from "@/lib/site.config";
 import { Motion } from "../motion/Motion";
 import { DownloadButton } from "../ui/DownloadButton";
-import { LogoCloud } from "../ui/Logo";
+import { LogoGlyph } from "../ui/Logo";
 import { Reveal } from "../ui/Reveal";
 
 /** The last call: a full-width night section that runs straight into the footer. */
@@ -10,8 +10,8 @@ export function FinalCta() {
     <section aria-labelledby="cta-title" className="cta-night on-dark">
       <Motion className="shell py-24 text-center md:py-40">
         <Reveal>
-          <span className="cloud-float inline-block">
-            <LogoCloud width={132} />
+          <span className="mark-float inline-block">
+            <LogoGlyph height={84} tone="light" />
           </span>
           <h2 id="cta-title" className="display mt-8 text-[clamp(38px,6.8vw,84px)]">
             Review the work,{" "}
@@ -24,7 +24,7 @@ export function FinalCta() {
             <DownloadButton variant="light" className="!min-h-[52px] !px-8 !text-[16px]" />
           </div>
           <p className="mt-5 text-[13.5px] text-night-dim">
-            {site.requirement} · {site.buildStatus} · Codex support coming soon
+            {site.requirement} · {site.buildStatus}
           </p>
         </Reveal>
       </Motion>

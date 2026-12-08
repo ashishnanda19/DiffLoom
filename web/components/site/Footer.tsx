@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { navLinks, site } from "@/lib/site.config";
 import { GitHubIcon, LinkedInIcon } from "../ui/icons";
-import { LogoMark } from "../ui/Logo";
+import { LogoLockup } from "../ui/Logo";
 
 type Column = { title: string; links: readonly { label: string; href: string }[] };
 
@@ -37,12 +37,7 @@ export function Footer() {
     <footer className="footer-night on-dark overflow-hidden">
       <div className="shell grid grid-cols-2 gap-x-6 gap-y-10 pt-16 pb-14 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div className="col-span-2 md:col-span-1">
-          <p className="flex items-center gap-3 text-[18px] font-bold tracking-[-0.025em]">
-            <span className="grid rounded-[10px] ring-1 ring-white/15">
-              <LogoMark size={34} />
-            </span>
-            {site.name}
-          </p>
+          <LogoLockup height={30} tone="light" />
           <p className="mt-4 max-w-[32ch] text-[15px] leading-7 text-night-muted">{site.footerLine}</p>
           <ul className="mt-4 flex gap-1">
             {profiles.map(({ label, href, Icon }) => (

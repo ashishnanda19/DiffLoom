@@ -31,7 +31,6 @@ function Today() {
               key={session.id}
               title={`${session.agent} · shop`}
               icon={<AgentLogo agent={session.agent} size={14} />}
-              badge={session.soon ? <Tag className="ml-auto">Soon</Tag> : null}
               className="h-[88px] !shadow-chip"
             >
               <p className="truncate">{session.done}</p>

@@ -1,7 +1,7 @@
 import { coupon, sessions } from "@/lib/demo";
 import { AgentLogo } from "../../ui/AgentLogo";
 import { ArrowRightIcon } from "../../ui/icons";
-import { LogoMark } from "../../ui/Logo";
+import { LogoGlyph } from "../../ui/Logo";
 import { Dot, Tag } from "../../ui/Tag";
 import { at, doneAt, flight } from "./timeline";
 
@@ -38,7 +38,7 @@ export function Collector({ beat }: { beat: number }) {
     <div className="rounded-[20px] border border-white/70 bg-surface p-3 text-left shadow-float">
       <div className="flex items-center justify-between px-1.5 pt-0.5">
         <span className="flex items-center gap-2 text-[13.5px] font-semibold">
-          <LogoMark size={20} />
+          <LogoGlyph height={14} />
           Diffloom
         </span>
         <span className="text-[12px] text-muted">{status(beat)}</span>

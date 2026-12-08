@@ -6,7 +6,6 @@ import { Motion } from "../motion/Motion";
 import { LogoMark } from "../ui/Logo";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
-import { Tag } from "../ui/Tag";
 
 function InstallMock() {
   return (
@@ -42,10 +41,13 @@ function ConnectMock() {
           <span className="fx-after absolute inset-0 text-green-ink">Connected</span>
         </span>
       </li>
-      <li className="flex items-center gap-2.5 rounded-[12px] border border-line bg-surface px-3 py-3 text-[13px] font-semibold text-muted">
-        <AgentLogo agent="Codex" className="opacity-60" />
+      <li className="flex items-center gap-2 rounded-[12px] border border-line bg-surface px-2.5 py-3 text-[13px] font-semibold whitespace-nowrap shadow-chip lg:gap-2.5 lg:px-3">
+        <AgentLogo agent="Codex" />
         Codex
-        <Tag className="ml-auto">Soon</Tag>
+        <span className="relative ml-auto h-4 w-[66px] text-right text-[11.5px] leading-4">
+          <span className="fx-wait absolute inset-0 text-muted">Connecting</span>
+          <span className="fx-after absolute inset-0 text-green-ink">Connected</span>
+        </span>
       </li>
     </ul>
   );
@@ -56,7 +58,6 @@ function NotifyMock() {
     <div className="fx-side flex w-full items-start gap-3 rounded-panel border border-line bg-surface p-3.5 shadow-chip">
       <span className="relative shrink-0">
         <LogoMark size={34} />
-        <span aria-hidden="true" className="live-dot absolute -top-1 -right-1 size-2.5 rounded-full bg-accent" />
       </span>
       <div className="min-w-0 flex-1">
         <p className="flex justify-between text-[11px] text-muted">

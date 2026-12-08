@@ -11,6 +11,13 @@
   box-shadow: var(--shadow-chip);
 }
 
+.rule-row {
+  transition: background-color 200ms ease-out;
+}
+.rule-row:hover {
+  background: var(--color-tint);
+}
+
 /* The serif line of a heading is written in from the left as it arrives. */
 [data-reveal="pending"] .serif-line {
   clip-path: inset(-10% 100% -20% -5%);

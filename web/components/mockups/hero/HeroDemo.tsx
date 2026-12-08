@@ -24,7 +24,7 @@ function MenuBar({ ready }: { ready: boolean }) {
       </div>
       <div className="flex items-center gap-4">
         <span className="relative flex items-center">
-          <LogoMono size={21} />
+          <LogoMono height={13} />
           <span className="absolute -top-2 -right-3 grid size-3.5 place-items-center rounded-full bg-ink text-[9px] font-bold text-white">
             {ready ? 1 : 0}
           </span>
@@ -114,7 +114,7 @@ export function HeroDemo() {
           {steps[step].text}
         </p>
       </div>
-      <p className="mt-1 text-center text-[12.5px] text-muted">Sample data. Codex support is coming soon.</p>
+      <p className="mt-1 text-center text-[12.5px] text-muted">Sample data.</p>
     </div>
   );
 }

@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navLinks, site } from "@/lib/site.config";
+import { navLinks } from "@/lib/site.config";
 import { DownloadButton } from "../ui/DownloadButton";
 import { CrossIcon, MenuIcon } from "../ui/icons";
-import { LogoMark } from "../ui/Logo";
+import { LogoLockup } from "../ui/Logo";
 import { MotionToggle } from "../motion/MotionToggle";
 
 const idOf = (href: string) => href.split("#")[1] ?? "";
@@ -85,9 +85,8 @@ export function Nav() {
             <span className="nav-progress absolute inset-x-6 bottom-0 h-0.5" />
           </span>
 
-          <Link href="/" className="nav-logo relative flex min-h-11 items-center gap-2.5 rounded-full pr-2 text-[16px] font-bold tracking-[-0.025em]">
-            <LogoMark size={30} />
-            {site.name}
+          <Link href="/" className="nav-logo relative flex min-h-11 items-center rounded-full pr-2">
+            <LogoLockup height={26} />
           </Link>
 
           <ul ref={list} onMouseLeave={() => setHovered("")} className="relative hidden items-center lg:flex">

@@ -141,8 +141,7 @@ A cool neutral field with a single accent and a separate set of status hues.
 
 ### Named Rules
 **The Status-Only Rule.** Red, amber and green appear only where they report risk or
-session state. Window buttons stay grey, and decorative live dots are indigo. The one
-exception is the logo, whose three threads are red, amber and green.
+session state. Window buttons stay grey.
 
 ## Typography
 
@@ -153,7 +152,7 @@ exception is the logo, whose three threads are red, amber and green.
 - **Headline**: section headings, each followed by its serif line.
 - **Title**: card and plan names.
 - **Body / body-small**: prose, capped near 36 to 44rem; `text-wrap: pretty`.
-- **Label**: the uppercase eyebrow, in a white pill with an indigo dot, above a section heading.
+- **Label**: the uppercase eyebrow, in a plain white pill (no dot), above a section heading.
 - **Code**: terminals, file names and diffs.
 
 ### Named Rules
@@ -193,9 +192,12 @@ hairline. The main action always reads "Download", with the Apple logo: 48px hig
 the navigation (no icon below 360px), 52px in the closing section.
 
 ### Logo
-The owner's mark: a smiling cloud holding three threads tied into one, on a night tile
-(`components/ui/Logo.tsx`; files in `web/public/brand/`). Threads get heavier below 56px.
-The eyes blink now and then. The one-colour silhouette is for the Mac menu bar.
+The owner's mark and lettering: two slanted bars and a D in deep blue fading to black, beside
+"Diffloom" (`components/ui/Logo.tsx`, `logoPaths.ts`; files in `web/public/brand/`). The
+lockup goes in the navigation, footer and sharing image; the mark alone in small product
+views; on a white tile as the app icon; in one colour in the menu bar. On the night sections
+the strokes run periwinkle to white. The lettering is part of the logo, not a font: never
+retype it.
 
 ### Cards
 White, hairline border, soft shadow, 8px padding around an inner paper panel that holds
@@ -234,9 +236,15 @@ threads, and rows land as they arrive. It has Pause, five step buttons with prog
 a caption. It waits while off screen. With reduced motion it rests on the flagged review
 and does not start by itself.
 
+### Risk rules panel
+One white card in two columns, Critical and Warning, each headed by its tag and what it does
+to a group; hairline rows with the rule's name and, in mono, what it looks for; a footnote
+for the review-carefully rule. Still, apart from the usual reveal and a row tint on hover.
+Wording follows `docs/SPEC.md`.
+
 ### Closing section and footer
-One night block, edge to edge. The closing section: the cloud without its tile, bobbing with
-its threads swinging, the two-voice heading, one sentence, the light Download button and the
+One night block, edge to edge. The closing section: the mark in its light colours, bobbing
+gently, the two-voice heading, one sentence, the light Download button and the
 requirement line, with 160px of air above and below. The footer, a shade darker: brand with
 profile icons, three link columns (two per row on phones), a hairline, the build line and
 tagline, trademarks, then the name in very large Instrument Serif italic, cut off by the
@@ -245,7 +253,7 @@ bottom of the page.
 ### Motion
 Motion explains: files gather into a group, a flag appears, a revert leaves a backup, one
 diff leaves only when AI review is switched on. Around that, quieter movement: section
-reveals, backdrop light, a rule ticker, drawn underlines, rotating borders.
+reveals, backdrop light, drawn underlines, rotating borders.
 
 - **Resting is finished.** An element's un-animated style is the completed picture, so
   pausing, reduced motion and no script all show something whole. Add motion as keyframes
@@ -260,7 +268,8 @@ reveals, backdrop light, a rule ticker, drawn underlines, rotating borders.
 
 ### Do:
 - **Do** show the product with legible HTML views and demo data.
-- **Do** mark anything not yet built ("Soon", "In development").
+- **Do** say what is not yet built ("In development", "First build coming soon"). Codex
+  carries no label of its own, at the owner's request.
 - **Do** keep a visible focus ring on every control.
 
 ### Don't:

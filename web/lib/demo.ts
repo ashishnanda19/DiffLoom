@@ -67,7 +67,6 @@ export const sessions = [
   {
     id: "A",
     agent: "Claude Code",
-    soon: false,
     prompt: "add applyCoupon to the cart",
     edit: "Edit coupon.js",
     lines: "+38",
@@ -77,7 +76,6 @@ export const sessions = [
   {
     id: "B",
     agent: "Codex",
-    soon: true,
     prompt: "add a coupon box at checkout",
     edit: "Edit checkout.js",
     lines: "+34",
@@ -87,7 +85,6 @@ export const sessions = [
   {
     id: "C",
     agent: "Claude Code",
-    soon: false,
     prompt: "write tests for coupons",
     edit: "Write coupon.test.js",
     lines: "+29",

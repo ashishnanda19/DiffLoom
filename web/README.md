@@ -31,7 +31,8 @@ npm run lighthouse   # fails below 90 / 95 / 95 / 95
 | Demo data shown in the product views | `lib/demo.ts` |
 | FAQ | `lib/faq.ts` |
 | Hero walkthrough timing and captions | `components/mockups/hero/timeline.ts` |
-| Diffloom logo | `components/ui/Logo.tsx`, `app/icon.svg`, `public/brand/` |
+| Diffloom logo | `components/ui/Logo.tsx`, `components/ui/logoPaths.ts`, `app/icon.svg`, `public/brand/` |
+| Risk rules panel | `components/sections/RiskRules.tsx` |
 | Agent marks | `public/logos/` |
 | Animations | `components/motion/fx.css`, `app/chrome.css`, `app/sections.css` |
 | Download button | `components/ui/DownloadButton.tsx`, `app/globals.css` |

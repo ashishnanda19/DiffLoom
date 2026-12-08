@@ -4,7 +4,6 @@ import { HeroDemo } from "../mockups/hero/HeroDemo";
 import { AgentLogo } from "../ui/AgentLogo";
 import { DownloadButton } from "../ui/DownloadButton";
 import { LaptopIcon, NoAccountIcon, NoSignalIcon } from "../ui/icons";
-import { Tag } from "../ui/Tag";
 
 const trust = [
   { label: "Runs on your Mac", Icon: LaptopIcon },
@@ -28,7 +27,6 @@ export function Hero() {
             <AgentLogo agent="Codex" size={22} />
             Codex
           </span>
-          <Tag>Codex soon</Tag>
         </p>
         <h1 id="hero-title" className="display mt-6 text-[clamp(48px,8vw,96px)]">
           Your agents wrote it.{" "}

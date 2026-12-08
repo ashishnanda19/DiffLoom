@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { coupon, docsGroup } from "@/lib/demo";
 import { DiffIcon, FlagIcon, GroupsIcon, SessionsIcon } from "../../ui/icons";
-import { LogoMark } from "../../ui/Logo";
+import { LogoGlyph } from "../../ui/Logo";
 import { Dot } from "../../ui/Tag";
 
 export const views = [
@@ -27,7 +27,7 @@ export function Window({ active, title, sub, children }: Props) {
       <div className="grid flex-1 gap-2 md:grid-cols-[196px_1fr]">
         <div className="hidden px-2 pb-3 md:block">
           <p className="flex items-center gap-2 px-2 text-[15px] font-bold tracking-[-0.02em]">
-            <LogoMark size={20} />
+            <LogoGlyph height={14} />
             Diffloom
           </p>
           <ul className="mt-4 space-y-1">

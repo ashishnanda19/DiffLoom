@@ -4,7 +4,7 @@ import { CheckIcon, CrossIcon, DashIcon } from "../ui/icons";
 import { Tag } from "../ui/Tag";
 
 type Mark = "yes" | "part" | "no";
-type Cell = { mark: Mark; note?: string; soon?: boolean };
+type Cell = { mark: Mark; note?: string };
 type Row = { label: string; cells: [Cell, Cell, Cell] };
 
 const columns = ["git diff in each terminal", "Per-session diff views in agent tools", "Diffloom"] as const;
@@ -14,7 +14,7 @@ const rows: Row[] = [
   { label: "Groups related changes across sessions", cells: [{ mark: "no" }, { mark: "no", note: "Not documented" }, { mark: "yes", note: "And says why" }] },
   { label: "Flags two agents editing the same file", cells: [{ mark: "no" }, { mark: "no", note: "Worktrees can separate them" }, { mark: "yes" }] },
   { label: "Risk rules for secrets, skipped tests and pushes", cells: [{ mark: "no" }, { mark: "part", note: "AI review and permission prompts" }, { mark: "yes" }] },
-  { label: "Works across Claude Code and Codex", cells: [{ mark: "yes", note: "Any tool" }, { mark: "part", note: "Some tools, not vendor apps" }, { mark: "part", note: "Claude Code first, Codex", soon: true }] },
+  { label: "Works across Claude Code and Codex", cells: [{ mark: "yes", note: "Any tool" }, { mark: "part", note: "Some tools, not vendor apps" }, { mark: "yes" }] },
   { label: "Revert with an automatic backup", cells: [{ mark: "no", note: "Back up by hand" }, { mark: "part", note: "Checkpoints in some tools" }, { mark: "yes" }] },
   { label: "Stays on your Mac", cells: [{ mark: "yes" }, { mark: "part", note: "Varies by tool" }, { mark: "yes", note: "AI review is opt-in" }] },
 ];
@@ -36,7 +36,7 @@ function Value({ cell, ours }: { cell: Cell; ours: boolean }) {
       </span>
       {cell.note ? (
         <span className="mt-1.5 block text-[11.5px] leading-4 text-muted md:text-[12.5px]">
-          {cell.note} {cell.soon ? <Tag className="!bg-surface">Soon</Tag> : null}
+          {cell.note}
         </span>
       ) : null}
     </>

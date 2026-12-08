@@ -149,6 +149,12 @@ test("the hero names no fixed number of agents and shows both agent marks", asyn
   }
 });
 
+test("Codex carries no coming-soon label, and headings carry no dot", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.getByText(/Codex soon|Codex support|^Soon$/)).toHaveCount(0);
+  await expect(page.locator(".eyebrow-pill > *, .announce .live-dot")).toHaveCount(0);
+});
+
 const demo = (page: Page) => page.getByTestId("hero-demo");
 const beat = async (page: Page) => Number(await demo(page).getAttribute("data-beat"));
 const intoView = (page: Page) => demo(page).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));

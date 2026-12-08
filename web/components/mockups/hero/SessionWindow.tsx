@@ -1,7 +1,6 @@
 import type { sessions } from "@/lib/demo";
 import { AgentLogo } from "../../ui/AgentLogo";
 import { CheckIcon } from "../../ui/icons";
-import { Tag } from "../../ui/Tag";
 import { at, doneAt } from "./timeline";
 
 type Props = { session: (typeof sessions)[number]; beat: number; loop: number };
@@ -23,7 +22,6 @@ export function SessionWindow({ session, beat, loop }: Props) {
         <AgentLogo agent={session.agent} size={session.agent === "Codex" ? 18 : 15} className="sm:ml-2" />
         <span className="font-semibold whitespace-nowrap">{session.agent}</span>
         <span className="hidden truncate text-white/55 sm:inline">~/shop · Agent {session.id}</span>
-        {session.soon ? <Tag>Soon</Tag> : null}
         <span className="ml-auto flex items-center gap-1.5 text-[11.5px] font-semibold whitespace-nowrap">
           {done ? (
             <>
