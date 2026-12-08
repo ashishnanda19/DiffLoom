@@ -16,7 +16,7 @@ THESIS: Several agent threads become one review. Show that happening in the firs
 not a feature list under a slogan.
 OWN-WORLD: Cool white ground, ink, one indigo accent; red, amber and green only for risk
 and session state. White 24px cards, 16px inner panels, round buttons, soft deep shadow.
-Inter 700 with an Instrument Serif italic second line. A woven-thread mark and threads.
+Inter 700 with an Instrument Serif italic second line. The owner's cloud-and-threads mark, and threads.
 STORY: Agents change things apart; Diffloom joins them and shows why; setup is short;
 code stays local.
 FIRST VIEWPORT: centred pill, two-line headline up to 96px, one sentence, Download and

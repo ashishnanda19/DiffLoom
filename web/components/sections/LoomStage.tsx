@@ -28,18 +28,18 @@ function Weave({ sources, viewBox, className }: { sources: Source[]; viewBox: st
     <svg aria-hidden="true" viewBox={viewBox} fill="none" className={className}>
       {sources.map((source, i) => (
         <g key={source.d}>
-          <path d={source.d} stroke="#ffffff" strokeOpacity="0.16" strokeWidth="1.5" />
+          <path d={source.d} stroke="#4f46e5" strokeOpacity="0.2" strokeWidth="1.5" />
           <path
             d={source.d}
             pathLength={100}
-            stroke="#a5b4fc"
+            stroke="#6366f1"
             strokeWidth="3"
             strokeLinecap="round"
             className="thread-pulse"
             style={{ "--run": "2.6s", "--d": `${(i * 0.45) % 2.6}s` } as CSSProperties}
           />
           <g className="loom-float" style={{ animationDelay: `${i * -0.8}s` }}>
-            <rect x={source.x - 25} y={source.y - 25} width="50" height="50" rx="15" fill="#ffffff" />
+            <rect x={source.x - 25} y={source.y - 25} width="50" height="50" rx="15" fill="#ffffff" stroke="#e4e7ef" className="loom-tile" />
             <image href={file[source.agent]} x={source.x - 15} y={source.y - 15} width="30" height="30" />
           </g>
         </g>
@@ -48,27 +48,30 @@ function Weave({ sources, viewBox, className }: { sources: Source[]; viewBox: st
   );
 }
 
-/** Many agents' threads run into one place. */
-export function LoomStage() {
-  const core = (
+/** The mark the threads run into. A component, so each copy gets its own gradient id. */
+function Core() {
+  return (
     <span className="relative grid place-items-center">
-      <span className="loom-ring absolute size-[76px] rounded-[22px]" />
-      <span className="loom-ring absolute size-[76px] rounded-[22px] [animation-delay:1.3s]" />
-      <span className="relative rounded-[20px] shadow-[0_0_60px_18px_rgba(99,102,241,0.55)]">
-        <LogoMark size={72} />
+      <span className="loom-ring absolute size-[84px] rounded-[24px]" />
+      <span className="loom-ring absolute size-[84px] rounded-[24px] [animation-delay:1.3s]" />
+      <span className="relative rounded-[20px] shadow-[0_18px_44px_rgba(79,70,229,0.28)]">
+        <LogoMark size={80} />
       </span>
     </span>
   );
+}
 
+/** Many agents' threads run into one place. */
+export function LoomStage() {
   return (
     <>
       <div className="relative mx-auto hidden max-w-[1040px] md:block">
         <Weave sources={wide} viewBox="0 0 1040 260" className="block h-auto w-full" />
-        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">{core}</span>
+        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"><Core /></span>
       </div>
       <div className="relative mx-auto max-w-[340px] md:hidden">
         <Weave sources={narrow} viewBox="0 0 340 180" className="block h-auto w-full" />
-        <span className="absolute top-[78%] left-1/2 -translate-x-1/2 -translate-y-1/2">{core}</span>
+        <span className="absolute top-[78%] left-1/2 -translate-x-1/2 -translate-y-1/2"><Core /></span>
       </div>
     </>
   );

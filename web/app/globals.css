@@ -2,6 +2,7 @@
 @import "../components/motion/fx.css";
 @import "./chrome.css";
 @import "./sections.css";
+@import "./button.css";
 
 @theme {
   --color-bg: #f5f6fa;
@@ -151,13 +152,6 @@
   .btn-secondary:hover {
     background: #fafbff;
     box-shadow: var(--shadow-chip);
-  }
-  .btn-light {
-    background: #ffffff;
-    color: var(--color-ink);
-  }
-  .btn-light:hover {
-    background: var(--color-tint);
   }
 }
 

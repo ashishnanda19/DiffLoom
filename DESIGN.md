@@ -82,12 +82,6 @@ components:
     rounded: "{rounded.pill}"
     padding: "0 24px"
     height: "48px"
-  button-light:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-  button-light-hover:
-    backgroundColor: "{colors.tint}"
   card:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.card}"
@@ -120,7 +114,7 @@ around them.
 **Key Characteristics:**
 - Cool off-white ground, deep ink, one indigo accent.
 - Two-voice headings: heavy Inter, then an italic serif line.
-- Soft, deep shadows and generous corners. Dark windows for terminals and the closing stage.
+- Soft, deep shadows and generous corners. Dark is for terminals and the app icon.
 - Pictures move to explain what happens, and one switch stops them all.
 
 ## Colors
@@ -135,7 +129,7 @@ A cool neutral field with a single accent and a separate set of status hues.
 - **Cool paper** (`bg`): page ground and the inner panels of cards.
 - **White** (`surface`): cards and popovers.
 - **Ink** (`ink`), **Slate** (`muted`), **Hairline** (`line`): text, secondary text, borders.
-- **Night** (`dark`): terminals and the closing stage.
+- **Night** (`dark`): terminals.
 
 ### Status
 - **Red, amber, green**: dots and fills for risk and session state. Their `-ink` shades
@@ -143,7 +137,8 @@ A cool neutral field with a single accent and a separate set of status hues.
 
 ### Named Rules
 **The Status-Only Rule.** Red, amber and green appear only where they report risk or
-session state. Window buttons stay grey, and decorative live dots are indigo.
+session state. Window buttons stay grey, and decorative live dots are indigo. The one
+exception is the logo, whose three threads are red, amber and green.
 
 ## Typography
 
@@ -188,9 +183,17 @@ The nav is a pill that floats 12px below the top edge. Borders are 1px hairlines
 ## Components
 
 ### Buttons
-Round and tactile. Primary is a 135 degree gradient from ink to indigo with white text;
-it lifts 1px on hover and presses 1px on click. Secondary is white with a hairline. Light
-is for dark backgrounds. The main action always reads "Download".
+Round and tactile. **Download** is the one lively control: a flowing ink-to-indigo face, a
+light circling its edge, a soft halo that breathes, and an arrow landing in a tray inside a
+white circle. On hover it lifts, grows 3% and glows. 56px high; 42px in the navigation,
+where the circle goes below 360px. Primary (the email form) is the plain gradient with a
+sweep. Secondary is white with a hairline and matches Download's height beside it. The main
+action always reads "Download".
+
+### Logo
+The owner's mark: a smiling cloud holding three threads tied into one, on a night tile
+(`components/ui/Logo.tsx`; files in `web/public/brand/`). Threads get heavier below 56px.
+The eyes blink now and then. The one-colour silhouette is for the Mac menu bar.
 
 ### Cards
 White, hairline border, soft shadow, 8px padding around an inner paper panel that holds
@@ -230,9 +233,10 @@ a caption. It waits while off screen. With reduced motion it rests on the flagge
 and does not start by itself.
 
 ### Closing stage
-A dark stage with drifting indigo and blue light and a dot grid. Agent tiles float at the
-sides (above, on phones) and send pulses along threads into the mark. The headline strikes
-through "terminals."
+A light card in the page's own colours: white fading to `tint`, a faint indigo dot grid and
+two pale washes. Agent tiles float at the sides (above, on phones) and send pulses along
+thin threads into the logo. The headline strikes through "terminals." It stays light so it
+belongs to the page.
 
 ### Motion
 Motion explains: files gather into a group, a flag appears, a revert leaves a backup, one

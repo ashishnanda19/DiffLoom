@@ -4,7 +4,7 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 
 | Phase | State |
 | --- | --- |
-| W: Landing page | Built 2026-12-09, revised after the owner's two reviews. Not deployed. |
+| W: Landing page | Built 2026-12-09, revised after the owner's three reviews. Not deployed. |
 | 0 onwards | Not started |
 
 ## Phase W: Landing page
@@ -16,14 +16,14 @@ Design record: `DESIGN.md`. How to run: `web/README.md`.
 ### Check results
 
 - Lint, type check and build pass.
-- Playwright tests: 29 passed, 0 failed.
+- Playwright tests: 31 passed, 0 failed.
 - Screenshots at 375, 768 and 1440: `web/screenshots/` (not committed;
-  `npm run screenshots` rebuilds them). No horizontal overflow.
+  `npm run screenshots` rebuilds them). No horizontal overflow (tests also cover 320).
 - Lighthouse, performance / accessibility / best practices / SEO:
 
 | Page | Mobile | Desktop |
 | --- | --- | --- |
-| `/` | 93 / 97 / 100 / 100 | 100 / 97 / 100 / 100 |
+| `/` | 92 / 97 / 100 / 100 | 100 / 97 / 100 / 100 |
 | `/download` | 98 / 96 / 100 / 100 | 100 / 96 / 100 / 100 |
 
 The accessibility points lost are contrast on the faded footer wordmark, which is
@@ -50,6 +50,17 @@ time). Later runs, including 7 cold ones, scored 93 or more. Treated as a one-of
 - Added a hero backdrop, a ticker of the planned risk rules, section reveals and a large
   footer wordmark.
 - One "Pause animations" switch; reduced motion removes all animation.
+
+### Changes from the owner's third review
+
+- New logo, supplied by the owner, redrawn as vectors: nav, footer, product pictures,
+  favicon, sharing image. The hero's menu bar uses the black silhouette.
+- Download button rebuilt (`web/app/button.css`).
+- Closing box is now light, matching the page.
+
+For the app phases: use `web/public/brand/diffloom-icon.svg` for the app icon and
+`diffloom-mono.svg` as the menu bar template image. At menu bar size the threads need to
+be heavier, or they vanish.
 
 ### Departures from the plan
 

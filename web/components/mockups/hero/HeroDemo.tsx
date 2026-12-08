@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { sessions } from "@/lib/demo";
 import { BatteryIcon, PauseIcon, PlayIcon, WifiIcon } from "../../ui/icons";
-import { LogoMark } from "../../ui/Logo";
+import { LogoMono } from "../../ui/Logo";
 import { Collector } from "./Collector";
 import "./demo.css";
 import { Flights } from "./Flights";
@@ -24,8 +24,8 @@ function MenuBar({ ready }: { ready: boolean }) {
       </div>
       <div className="flex items-center gap-4">
         <span className="relative flex items-center">
-          <LogoMark size={18} />
-          <span className="absolute -top-1.5 -right-2.5 grid size-4 place-items-center rounded-full bg-ink text-[10px] font-bold text-white">
+          <LogoMono size={21} />
+          <span className="absolute -top-2 -right-3 grid size-3.5 place-items-center rounded-full bg-ink text-[9px] font-bold text-white">
             {ready ? 1 : 0}
           </span>
         </span>

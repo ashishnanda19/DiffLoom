@@ -13,7 +13,7 @@ export default async function Image() {
   const [bold, serif, mark] = await Promise.all([
     font("inter/files/inter-latin-700-normal.woff"),
     font("instrument-serif/files/instrument-serif-latin-400-italic.woff"),
-    readFile(join(process.cwd(), "app/icon.svg")),
+    readFile(join(process.cwd(), "public/brand/diffloom-icon.svg")),
   ]);
   const logo = `data:image/svg+xml;base64,${mark.toString("base64")}`;
 

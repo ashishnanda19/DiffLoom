@@ -1,0 +1,189 @@
+/* The Download button: a breathing halo, a light circling the edge, an arrow landing. */
+
+.dl {
+  position: relative;
+  display: inline-flex;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dl:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+.dl:active {
+  transform: scale(0.97);
+}
+
+.dl-halo {
+  position: absolute;
+  inset: 8px 12px -4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #38bdf8);
+  filter: blur(14px);
+  opacity: 0.55;
+  animation: dl-breathe 3.2s ease-in-out infinite;
+  transition: inset 300ms ease-out;
+}
+.dl:hover .dl-halo {
+  inset: 4px 2px -8px;
+  animation: none;
+  opacity: 0.9;
+}
+@keyframes dl-breathe {
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05, 1.18);
+  }
+}
+
+.dl-body {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 56px;
+  overflow: hidden;
+  padding: 0 26px 0 8px;
+  border-radius: inherit;
+  background: linear-gradient(110deg, #141a31 0%, #2a2670 30%, #4f46e5 50%, #2a2670 70%, #141a31 100%);
+  background-size: 260% 100%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  animation: dl-flow 6s ease-in-out infinite alternate;
+}
+@keyframes dl-flow {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+/* The light on the edge. */
+.dl-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--turn), rgba(255, 255, 255, 0.16) 0 55%, #a5b4fc 72%, #ffffff 80%, #7dd3fc 87%, rgba(255, 255, 255, 0.16) 97%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: orbit 3.4s linear infinite;
+}
+/* A sweep across the face. */
+.dl-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.3) 50%, transparent 62%);
+  transform: translateX(-110%);
+  animation: sheen 3.8s ease-in-out infinite;
+}
+
+.dl-chip {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #4338ca;
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dl:hover .dl-chip {
+  transform: rotate(-8deg) scale(1.08);
+}
+.dl-arrow {
+  animation: dl-drop 1.8s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+.dl:hover .dl-arrow {
+  animation-duration: 0.9s;
+}
+.dl-tray {
+  animation: dl-catch 1.8s ease-out infinite;
+}
+.dl:hover .dl-tray {
+  animation-duration: 0.9s;
+}
+@keyframes dl-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-13px);
+  }
+  24%,
+  76% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+@keyframes dl-catch {
+  25% {
+    transform: translateY(0);
+  }
+  36% {
+    transform: translateY(2px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+
+/* The compact one in the navigation. */
+.dl-small {
+  font-size: 14px;
+}
+.dl-small .dl-body {
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px 0 5px;
+}
+.dl-small .dl-chip {
+  width: 32px;
+  height: 32px;
+}
+.dl-small .dl-halo {
+  opacity: 0.4;
+}
+
+@media (max-width: 359px) {
+  .dl-small .dl-chip {
+    display: none;
+  }
+  .dl-small .dl-body {
+    padding: 0 14px;
+  }
+}
+
+/* Full width, as in the pricing card. */
+.dl-wide {
+  display: flex;
+}
+
+/* Buttons that sit beside Download match its height. */
+.btn-tall {
+  min-height: 56px;
+}
+@media (max-width: 400px) {
+  .btn-tall {
+    padding-inline: 18px;
+  }
+  .dl:not(.dl-small) .dl-body {
+    padding-right: 20px;
+  }
+}

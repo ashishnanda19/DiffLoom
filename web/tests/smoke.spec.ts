@@ -107,7 +107,7 @@ test("/download is honest while there is no file, and validates the email", asyn
   await expect(page.locator("#email-help")).toContainText("mail app should have opened");
 });
 
-for (const width of [375, 768, 1440]) {
+for (const width of [320, 375, 768, 1440]) {
   test(`no horizontal scroll at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const path of ["/", "/download", "/privacy", "/terms"]) {
@@ -207,6 +207,15 @@ test("reduced motion shows the flagged review without autoplay", async ({ page }
   await page.waitForTimeout(3500);
   await expect(demo(page)).toHaveAttribute("data-beat", "6");
   await expect(page.locator("[data-reveal='pending']")).toHaveCount(0);
+});
+
+// A repeated id can leave a drawing unpainted when the first copy is hidden.
+test("no id is used twice, so every drawing paints", async ({ page }) => {
+  for (const path of ["/", "/download"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    const repeated = await page.locator("[id]").evaluateAll((els) => els.map((el) => el.id).filter((id, i, all) => all.indexOf(id) !== i));
+    expect(repeated, path).toEqual([]);
+  }
 });
 
 test("search and sharing files are served", async ({ page, request }) => {

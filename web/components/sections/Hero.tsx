@@ -46,9 +46,9 @@ export function Hero() {
           Diffloom lives in your Mac&apos;s menu bar. It gathers what your coding agents changed, groups the pieces that belong
           together, and flags what needs a second look.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <DownloadButton />
-          <a href="#how" className="btn btn-secondary">
+          <a href="#how" className="btn btn-secondary btn-tall">
             See how it works
           </a>
         </div>
