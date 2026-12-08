@@ -7,6 +7,9 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | W: Landing page | Built 2026-12-09, revised after the owner's six reviews. Not deployed. |
 | 0 onwards | Not started |
 
+Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
+directory to `web`.
+
 ## Phase W: Landing page
 
 Built in `web/` (Next.js 16, React 19, TypeScript, Tailwind CSS 4). The thirteen
