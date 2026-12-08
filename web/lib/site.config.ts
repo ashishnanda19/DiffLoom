@@ -45,7 +45,7 @@ export const siteUrl: string =
 
 export const navLinks = [
   { label: "Features", href: "/#features" },
-  { label: "Review window", href: "/#review" },
+  { label: "Review", href: "/#review" },
   { label: "How it works", href: "/#how" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },

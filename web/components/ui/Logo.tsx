@@ -1,27 +1,25 @@
 import { useId } from "react";
 import { lettering, mark, markInLockup } from "./logoPaths";
 
-type Tone = "ink" | "light";
-
-/* Gradient stops for each stroke: deep blue into black, or into white on dark grounds. */
+/* Gradient stops for each stroke: deep blue into black. */
 const paint = {
-  left: { from: [272, 204], to: [520, 390], ink: ["#1511d0", "#0b0a7e", "#060540", "#03040f"], light: ["#7c83ff", "#a5b4fc", "#c7d2fe", "#e0e7ff"] },
-  middle: { from: [-90, 43], to: [594, -284], ink: ["#1514d4", "#0e0c95", "#07074e", "#040510"], light: ["#6366f1", "#818cf8", "#c7d2fe", "#eef0ff"] },
-  bowl: { from: [527, 0], to: [960, 0], ink: ["#1210cc", "#0c0b92", "#06043b", "#030305"], light: ["#6366f1", "#a5b4fc", "#e0e7ff", "#ffffff"] },
+  left: { from: [272, 204], to: [520, 390], colors: ["#1511d0", "#0b0a7e", "#060540", "#03040f"] },
+  middle: { from: [-90, 43], to: [594, -284], colors: ["#1514d4", "#0e0c95", "#07074e", "#040510"] },
+  bowl: { from: [527, 0], to: [960, 0], colors: ["#1210cc", "#0c0b92", "#06043b", "#030305"] },
 } as const;
 
 const strokes = ["left", "middle", "bowl"] as const;
 const stops = [0, 0.32, 0.71, 1];
 
 /** The three strokes of the mark, in the mark's own units. */
-function Strokes({ tone }: { tone: Tone }) {
+function Strokes() {
   const id = useId();
   return strokes.map((name) => {
-    const { from, to, ...colors } = paint[name];
+    const { from, to, colors } = paint[name];
     return (
       <g key={name}>
         <linearGradient id={`${id}${name}`} gradientUnits="userSpaceOnUse" x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]}>
-          {colors[tone].map((color, i) => (
+          {colors.map((color, i) => (
             <stop key={color} offset={stops[i]} stopColor={color} />
           ))}
         </linearGradient>
@@ -32,22 +30,22 @@ function Strokes({ tone }: { tone: Tone }) {
 }
 
 /** Mark and name together, as supplied. */
-export function LogoLockup({ height = 28, tone = "ink" }: { height?: number; tone?: Tone }) {
+export function LogoLockup({ height = 28 }: { height?: number }) {
   return (
     <svg width={(height * 939) / 199} height={height} viewBox="297.5 284.5 939 199" role="img" aria-label="Diffloom">
       <g transform={markInLockup}>
-        <Strokes tone={tone} />
+        <Strokes />
       </g>
-      <path d={lettering} fill={tone === "ink" ? "#05060d" : "#ffffff"} fillRule="evenodd" />
+      <path d={lettering} fill="#05060d" fillRule="evenodd" />
     </svg>
   );
 }
 
 /** The mark alone. */
-export function LogoGlyph({ height = 16, tone = "ink" }: { height?: number; tone?: Tone }) {
+export function LogoGlyph({ height = 16 }: { height?: number }) {
   return (
     <svg width={(height * 1186) / 793} height={height} viewBox="38 59 1186 793" aria-hidden="true" focusable="false">
-      <Strokes tone={tone} />
+      <Strokes />
     </svg>
   );
 }
@@ -58,7 +56,7 @@ export function LogoMark({ size = 40 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
       <rect x="8" y="8" width="984" height="984" rx="224" fill="#ffffff" stroke="#e4e7ef" strokeWidth="16" />
       <g transform="translate(138 239) scale(0.573)">
-        <Strokes tone="ink" />
+        <Strokes />
       </g>
     </svg>
   );

@@ -13,8 +13,6 @@
   --color-accent: #4f46e5;
   --color-tint: #eef0ff;
   --color-dark: #0b0e17;
-  --color-night-muted: #b3bace;
-  --color-night-dim: #8a92aa;
   /* Status colours: only for risk and session state. */
   --color-red: #e5484d;
   --color-amber: #f5a524;
@@ -142,15 +140,6 @@
     transform: translateY(-1px);
     background: #4338ca;
     box-shadow: 0 10px 24px rgba(79, 70, 229, 0.3);
-  }
-  .btn-light {
-    color: #171d2e;
-    background: #f4f5f9;
-  }
-  .btn-light:hover {
-    transform: translateY(-1px);
-    background: #ffffff;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   }
   .btn-secondary {
     background: var(--color-surface);

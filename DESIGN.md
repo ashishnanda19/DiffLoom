@@ -115,8 +115,8 @@ around them.
 **Key Characteristics:**
 - Cool off-white ground, deep ink, one indigo accent.
 - Two-voice headings: heavy Inter, then an italic serif line.
-- Soft, deep shadows and generous corners. Dark is for terminals, the app icon and the
-  end of the page.
+- Soft, deep shadows and generous corners. Dark is for terminals and the announcement
+  strip; the page ends as light as it starts.
 - Pictures move to explain what happens, and one switch stops them all.
 
 ## Colors
@@ -131,9 +131,7 @@ A cool neutral field with a single accent and a separate set of status hues.
 - **Cool paper** (`bg`): page ground and the inner panels of cards.
 - **White** (`surface`): cards and popovers.
 - **Ink** (`ink`), **Slate** (`muted`), **Hairline** (`line`): text, secondary text, borders.
-- **Night** (`dark`): terminals. The page ends on two navy shades taken from the app icon,
-  `#1b2136` (closing section) and `#131829` (footer), with `night-muted` and `night-dim`
-  text and a periwinkle `#a5b4fc` serif line.
+- **Night** (`dark`): terminals.
 
 ### Status
 - **Red, amber, green**: dots and fills for risk and session state. Their `-ink` shades
@@ -187,7 +185,7 @@ The nav is a pill that floats 12px below the top edge. Borders are 1px hairlines
 
 ### Buttons
 Flat pills. Primary is solid `accent` with white text; it darkens and lifts 1px on hover.
-Light is `#f4f5f9` with ink text, for the night sections. Secondary is white with a
+Secondary is white with a
 hairline. The main action always reads "Download", with the Apple logo: 48px high, 40px in
 the navigation (no icon below 360px), 52px in the closing section.
 
@@ -195,8 +193,7 @@ the navigation (no icon below 360px), 52px in the closing section.
 The owner's mark and lettering: two slanted bars and a D in deep blue fading to black, beside
 "Diffloom" (`components/ui/Logo.tsx`, `logoPaths.ts`; files in `web/public/brand/`). The
 lockup goes in the navigation, footer and sharing image; the mark alone in small product
-views; on a white tile as the app icon; in one colour in the menu bar. On the night sections
-the strokes run periwinkle to white. The lettering is part of the logo, not a font: never
+views; on a white tile as the app icon; in one colour in the menu bar. The lettering is part of the logo, not a font: never
 retype it.
 
 ### Cards
@@ -215,7 +212,8 @@ every 5s, with a line filling the selected tab, until the visitor focuses or cli
 Pill, 48px high, grey border that turns red when invalid, with the message underneath.
 
 ### Navigation
-A floating glass pill: logo, 14px slate links, Download. On scroll it narrows from 1120px to
+A floating glass pill: logo, 14px slate links of one short phrase at most (the review
+window is "Review"), Download. On scroll it narrows from 1120px to
 900px and its shadow deepens. A tint highlight slides to the hovered or current section, a
 2px line shows reading progress, and the logo turns on hover. The phone menu drops under
 the bar, closes on Escape, and holds the pause control below 640px.
@@ -226,8 +224,8 @@ session chips above the review group, which states why it was grouped. Product t
 always sharp: no blur filters and no faded windows.
 
 ### Agent marks
-Claude and Codex marks are used as their owners ship them, always beside the written name,
-with a trademark note in the footer. Sources: `web/public/logos/README.md`.
+Claude and Codex marks are used as their owners ship them, always beside the written name.
+The footer carries no trademark note, at the owner's request. Sources: `web/public/logos/README.md`.
 
 ### Hero walkthrough
 The one authored motion on the page, in five steps: agents work, changes arrive, files
@@ -243,12 +241,11 @@ for the review-carefully rule. Still, apart from the usual reveal and a row tint
 Wording follows `docs/SPEC.md`.
 
 ### Closing section and footer
-One night block, edge to edge. The closing section: the mark in its light colours, bobbing
-gently, the two-voice heading, one sentence, the light Download button and the
-requirement line, with 160px of air above and below. The footer, a shade darker: brand with
-profile icons, three link columns (two per row on phones), a hairline, the build line and
-tagline, trademarks, then the name in very large Instrument Serif italic, cut off by the
-bottom of the page.
+Both sit on the page's own background, with one hairline between them. The closing section:
+the mark, bobbing gently, the two-voice heading, one sentence, the Download button at 52px
+and the requirement line. The footer: brand with profile icons, three link columns (two per
+row on phones), a hairline, the build line and tagline, then the name in very large
+Instrument Serif italic in a pale `#e8eaf3`, cut off by the bottom of the page.
 
 ### Motion
 Motion explains: files gather into a group, a flag appears, a revert leaves a backup, one

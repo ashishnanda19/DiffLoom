@@ -30,19 +30,19 @@ const profiles = [
   { label: "GitHub", href: site.links.github, Icon: GitHubIcon },
 ];
 
-const linkClass = "inline-block py-1.5 text-[15px] text-night-muted hover:text-white hover:underline";
+const linkClass = "inline-block py-1.5 text-[15px] text-muted hover:text-ink hover:underline";
 
 export function Footer() {
   return (
-    <footer className="footer-night on-dark overflow-hidden">
+    <footer className="overflow-hidden border-t border-line">
       <div className="shell grid grid-cols-2 gap-x-6 gap-y-10 pt-16 pb-14 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div className="col-span-2 md:col-span-1">
-          <LogoLockup height={30} tone="light" />
-          <p className="mt-4 max-w-[32ch] text-[15px] leading-7 text-night-muted">{site.footerLine}</p>
+          <LogoLockup height={30} />
+          <p className="mt-4 max-w-[32ch] text-[15px] leading-7 text-muted">{site.footerLine}</p>
           <ul className="mt-4 flex gap-1">
             {profiles.map(({ label, href, Icon }) => (
               <li key={label}>
-                <a href={href} rel="me noopener" aria-label={label} title={label} className="grid size-11 place-items-center rounded-full text-night-muted hover:bg-white/10 hover:text-white">
+                <a href={href} rel="me noopener" aria-label={label} title={label} className="grid size-11 place-items-center rounded-full text-muted hover:bg-line hover:text-ink">
                   <Icon size={19} />
                 </a>
               </li>
@@ -66,15 +66,9 @@ export function Footer() {
       </div>
 
       <div className="shell">
-        <div className="border-t border-white/10 pt-7 text-[13.5px] text-night-dim">
-          <div className="flex flex-wrap justify-between gap-x-8 gap-y-2">
-            <p>© 2026 · Built by {site.owner}</p>
-            <p>Made for people who run more agents than they can watch.</p>
-          </div>
-          <p className="mt-4 text-[12.5px] leading-5">
-            Claude and Claude Code are trademarks of Anthropic. Codex is a trademark of OpenAI. Apple, Mac and the Apple logo are trademarks of
-            Apple Inc. {site.name} is independent and is not affiliated with or endorsed by any of these companies.
-          </p>
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line pt-7 text-[13.5px] text-muted">
+          <p>© 2026 · Built by {site.owner}</p>
+          <p>Made for people who run more agents than they can watch.</p>
         </div>
       </div>
 

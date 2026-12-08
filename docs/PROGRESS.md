@@ -4,7 +4,7 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 
 | Phase | State |
 | --- | --- |
-| W: Landing page | Built 2026-12-09, revised after the owner's five reviews. Not deployed. |
+| W: Landing page | Built 2026-12-09, revised after the owner's six reviews. Not deployed. |
 | 0 onwards | Not started |
 
 ## Phase W: Landing page
@@ -55,12 +55,23 @@ time). Later runs, including 7 cold ones, scored 93 or more. Treated as a one-of
 - Download button rebuilt (`web/app/button.css`).
 - Closing box is now light, matching the page.
 
+### Changes from the owner's fourth review
+
+- Footer rebuilt in the style of a reference the owner chose, with its own copy and artwork.
+- Download button is a flat indigo pill.
+
 ### Changes from the owner's fifth review
 
 - New logo (mark and lettering), replacing the cloud everywhere.
 - Codex is shown like Claude Code: every "Soon" label is gone.
 - No dots before section headings or in the announcement.
 - The scrolling rule ticker is now a two-column risk rules panel.
+
+### Changes from the owner's sixth review
+
+- Closing section and footer use the page's own background, not navy.
+- The trademark and non-affiliation paragraph is removed from the footer.
+- The "Review window" navigation link is now "Review".
 
 For the app phases: use `web/public/brand/diffloom-icon.svg` for the app icon and
 `diffloom-mono.svg` as the menu bar template image.
@@ -83,7 +94,8 @@ For the app phases: use `web/public/brand/diffloom-icon.svg` for the app icon an
 - **Codex support is not built.** The site shows it as supported, at the owner's request.
   Ship it before launch, or put the labels back.
 - Domain: set `url` in `web/lib/site.config.ts`.
-- Check Anthropic's, OpenAI's and Apple's brand guidelines for the marks.
+- Check Anthropic's, OpenAI's and Apple's brand guidelines for the marks. The footer no
+  longer says they are trademarks or that Diffloom is unaffiliated (owner's request).
 - Privacy and terms are drafts and need legal review.
 - "Your code never leaves your Mac." is absolute, but the optional AI review sends a diff.
 - Tested in Chromium only, with no physical phone. Motion was judged from captured frames.

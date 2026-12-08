@@ -14,11 +14,11 @@ const running = (page: Page) =>
 const jumpTo = (page: Page, selector: string) =>
   page.locator(selector).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
 
-test("the navigation names the review window and marks the section you are in", async ({ page }) => {
+test("the navigation names the review section and marks the section you are in", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(nav.getByRole("link", { name: "Tour" })).toHaveCount(0);
-  const review = nav.getByRole("link", { name: "Review window" });
+  const review = nav.getByRole("link", { name: "Review", exact: true });
   await expect(review).not.toHaveAttribute("aria-current", "location");
   await review.click();
   await expect(page.locator("#review")).toBeInViewport();

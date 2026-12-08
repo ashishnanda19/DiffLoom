@@ -1,16 +1,4 @@
-/* The end of the page: the closing section and the footer, one night sky in two shades. */
-
-.cta-night {
-  background: #1b2136;
-  color: #f4f5f9;
-}
-.footer-night {
-  background: #131829;
-  color: #f4f5f9;
-}
-.cta-accent {
-  color: #a5b4fc;
-}
+/* The end of the page: the floating mark and the footer's giant name. */
 
 .mark-float {
   animation: float 5s ease-in-out infinite;
@@ -29,7 +17,7 @@
   font-style: italic;
   line-height: 0.92;
   letter-spacing: -0.02em;
-  color: #232839; /* opaque, or overlapping letters show bright joins */
+  color: #e8eaf3; /* opaque, or overlapping letters show darker joins */
   overflow: hidden;
   user-select: none;
 }
