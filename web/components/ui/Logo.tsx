@@ -21,6 +21,33 @@ const weight = (size: number) => (size >= 56 ? 15 : size >= 36 ? 22 : 32);
 /** Small marks also fill more of the tile. */
 const zoom = "translate(569.5 1040) scale(1.13) translate(-569.5 -1040)";
 
+/** Threads, cloud and face. */
+function Figure({ stroke }: { stroke: number }) {
+  return (
+    <>
+      <g className="logo-threads" fill="none" strokeLinecap="round" strokeWidth={stroke}>
+        {[...threads, ...knot].map((line) => (
+          <path key={line.d} d={line.d} stroke={line.color} />
+        ))}
+      </g>
+      <path d={cloud} transform="translate(0 16)" fill="#05070d" fillOpacity="0.28" />
+      <path d={cloud} fill="#f4f5f9" />
+      <path d={shade} fill="#d8dde7" />
+      <g className="logo-eyes" fill="#192030">
+        <ellipse cx="472" cy="906" rx="27" ry="35" />
+        <ellipse cx="668" cy="906" rx="27" ry="35" />
+        <ellipse cx="465" cy="894" rx="8.5" ry="10" fill="#fff" />
+        <ellipse cx="661" cy="894" rx="8.5" ry="10" fill="#fff" />
+      </g>
+      <g fill="#4f46e5">
+        <ellipse cx="427" cy="961" rx="29" ry="17" />
+        <ellipse cx="713" cy="961" rx="29" ry="17" />
+      </g>
+      <path d="M533 947C548 969 591 969 606 947" fill="none" stroke="#192030" strokeWidth={Math.max(11, stroke * 0.8)} strokeLinecap="round" />
+    </>
+  );
+}
+
 /** The app icon: a cloud holding three threads tied into one. */
 export function LogoMark({ size = 24 }: { size?: number }) {
   const night = useId();
@@ -34,26 +61,17 @@ export function LogoMark({ size = 24 }: { size?: number }) {
       </linearGradient>
       <path d={tile} transform="translate(99.5 554)" fill={`url(#${night})`} />
       <g transform={size < 36 ? zoom : undefined}>
-        <g fill="none" strokeLinecap="round" strokeWidth={stroke}>
-          {[...threads, ...knot].map((line) => (
-            <path key={line.d} d={line.d} stroke={line.color} />
-          ))}
-        </g>
-        <path d={cloud} transform="translate(0 16)" fill="#05070d" fillOpacity="0.28" />
-        <path d={cloud} fill="#f4f5f9" />
-        <path d={shade} fill="#d8dde7" />
-        <g className="logo-eyes" fill="#192030">
-          <ellipse cx="472" cy="906" rx="27" ry="35" />
-          <ellipse cx="668" cy="906" rx="27" ry="35" />
-          <ellipse cx="465" cy="894" rx="8.5" ry="10" fill="#fff" />
-          <ellipse cx="661" cy="894" rx="8.5" ry="10" fill="#fff" />
-        </g>
-        <g fill="#4f46e5">
-          <ellipse cx="427" cy="961" rx="29" ry="17" />
-          <ellipse cx="713" cy="961" rx="29" ry="17" />
-        </g>
-        <path d="M533 947C548 969 591 969 606 947" fill="none" stroke="#192030" strokeWidth={Math.max(11, stroke * 0.8)} strokeLinecap="round" />
+        <Figure stroke={stroke} />
       </g>
+    </svg>
+  );
+}
+
+/** The cloud without its tile, for dark backgrounds. */
+export function LogoCloud({ width = 128 }: { width?: number }) {
+  return (
+    <svg width={width} height={(width * 750) / 720} viewBox="210 665 720 750" aria-hidden="true" focusable="false">
+      <Figure stroke={16} />
     </svg>
   );
 }

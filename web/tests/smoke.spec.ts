@@ -35,7 +35,7 @@ test("every nav anchor exists and scrolls to its section", async ({ page }) => {
 test("every Download control reaches /download", async ({ page }) => {
   await page.goto("/");
   const count = await page.getByRole("link", { name: "Download", exact: true }).count();
-  expect(count).toBe(4); // nav, hero, pricing, closing band
+  expect(count).toBe(5); // nav, hero, pricing, closing section, footer
   for (let i = 0; i < count; i++) {
     await page.goto("/");
     await page.getByRole("link", { name: "Download", exact: true }).nth(i).click();
@@ -93,7 +93,7 @@ test("/download is honest while there is no file, and validates the email", asyn
   expect(site.downloadUrl).toBe("");
   await page.goto("/download");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The first build is not ready yet");
-  await expect(page.locator(`a[href="mailto:${site.contactEmail}"]`)).toBeVisible();
+  await expect(page.locator(`main a[href="mailto:${site.contactEmail}"]`)).toBeVisible();
   await expect(page.locator("a[href$='.dmg'], a[href$='.zip']")).toHaveCount(0);
 
   const field = page.getByLabel("Your email");

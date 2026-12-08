@@ -113,7 +113,7 @@ export function Nav() {
           </ul>
 
           <span className="relative flex items-center gap-1.5">
-            <DownloadButton size="small" />
+            <DownloadButton className="!min-h-10 !gap-2 !px-5 !text-[14px] max-[359px]:!px-3.5 max-[359px]:[&>svg]:hidden" />
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}

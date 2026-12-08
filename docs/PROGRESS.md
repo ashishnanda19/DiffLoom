@@ -4,7 +4,7 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 
 | Phase | State |
 | --- | --- |
-| W: Landing page | Built 2026-12-09, revised after the owner's three reviews. Not deployed. |
+| W: Landing page | Built 2026-12-09, revised after the owner's four reviews. Not deployed. |
 | 0 onwards | Not started |
 
 ## Phase W: Landing page
@@ -23,11 +23,8 @@ Design record: `DESIGN.md`. How to run: `web/README.md`.
 
 | Page | Mobile | Desktop |
 | --- | --- | --- |
-| `/` | 92 / 97 / 100 / 100 | 100 / 97 / 100 / 100 |
-| `/download` | 98 / 96 / 100 / 100 | 100 / 96 / 100 / 100 |
-
-The accessibility points lost are contrast on the faded footer wordmark, which is
-decoration and hidden from screen readers.
+| `/` | 93 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| `/download` | 98 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
 
 The first Lighthouse run scored 64 for mobile performance on `/` (3,330 ms of blocking
 time). Later runs, including 7 cold ones, scored 93 or more. Treated as a one-off.
@@ -62,11 +59,18 @@ For the app phases: use `web/public/brand/diffloom-icon.svg` for the app icon an
 `diffloom-mono.svg` as the menu bar template image. At menu bar size the threads need to
 be heavier, or they vanish.
 
+### Changes from the owner's fourth review
+
+- The page now ends as in the owner's reference: a full-width night section running into a
+  darker footer with a giant clipped wordmark. It replaces the light card and its weaving
+  threads, and the plan's "dark rounded band".
+- Download is a flat indigo pill with the Apple logo, replacing the animated button.
+- New copy to check: the closing sentence, the footer tagline and the "Why Diffloom" links.
+
 ### Departures from the plan
 
 - Tour heading is "A review window / for the whole change." The plan's second line
   matched a reference site word for word.
-- The main button says "Download", with a download arrow rather than the Apple logo.
 - Nothing unbuilt is presented as built: new announcement text, "First build coming
   soon", Codex marked "Soon", the comparison column marked "In development", the demo
   files really overlap, and the negative-total finding is tagged "Optional AI review".
@@ -79,7 +83,7 @@ be heavier, or they vanish.
 ### Open before launch
 
 - Domain: set `url` in `web/lib/site.config.ts`.
-- Check Anthropic's and OpenAI's brand guidelines for the marks.
+- Check Anthropic's, OpenAI's and Apple's brand guidelines for the marks.
 - Privacy and terms are drafts and need legal review.
 - "Your code never leaves your Mac." is absolute, but the optional AI review sends a diff.
 - Tested in Chromium only, with no physical phone. Motion was judged from captured frames.

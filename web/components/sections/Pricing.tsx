@@ -31,7 +31,7 @@ export function Pricing() {
                   </li>
                 ))}
               </ul>
-              <DownloadButton className="dl-wide mt-7" />
+              <DownloadButton className="mt-7 w-full" />
               <p className="mt-3 text-center text-[12.5px] text-muted">
                 {site.requirement} · {site.buildStatus}
               </p>

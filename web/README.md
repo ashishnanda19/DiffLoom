@@ -34,7 +34,8 @@ npm run lighthouse   # fails below 90 / 95 / 95 / 95
 | Diffloom logo | `components/ui/Logo.tsx`, `app/icon.svg`, `public/brand/` |
 | Agent marks | `public/logos/` |
 | Animations | `components/motion/fx.css`, `app/chrome.css`, `app/sections.css` |
-| Download button | `components/ui/DownloadButton.tsx`, `app/button.css` |
+| Download button | `components/ui/DownloadButton.tsx`, `app/globals.css` |
+| Closing section and footer | `components/sections/FinalCta.tsx`, `components/site/Footer.tsx`, `app/ending.css` |
 | Colours, radii, shadows | `app/globals.css` |
 
 If `npm run dev` keeps reporting a stylesheet it cannot resolve although the file exists,

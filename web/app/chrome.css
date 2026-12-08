@@ -119,38 +119,6 @@
   }
 }
 
-/* A light sweep across the main button. */
-.btn-primary {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.34) 50%, transparent 65%);
-  transform: translateX(-110%);
-  animation: sheen 4.5s ease-in-out infinite;
-}
-@keyframes sheen {
-  0%,
-  60% {
-    transform: translateX(-110%);
-  }
-  90%,
-  100% {
-    transform: translateX(110%);
-  }
-}
-.btn svg {
-  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.btn:hover svg {
-  transform: translateY(2px);
-}
-
 /* Behind the headline: drifting colour and threads with light running along them. */
 .aurora {
   position: absolute;

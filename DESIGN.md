@@ -72,6 +72,7 @@ spacing:
   section: "120px"
 components:
   button-primary:
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.surface}"
     rounded: "{rounded.pill}"
     padding: "0 24px"
@@ -114,7 +115,8 @@ around them.
 **Key Characteristics:**
 - Cool off-white ground, deep ink, one indigo accent.
 - Two-voice headings: heavy Inter, then an italic serif line.
-- Soft, deep shadows and generous corners. Dark is for terminals and the app icon.
+- Soft, deep shadows and generous corners. Dark is for terminals, the app icon and the
+  end of the page.
 - Pictures move to explain what happens, and one switch stops them all.
 
 ## Colors
@@ -129,7 +131,9 @@ A cool neutral field with a single accent and a separate set of status hues.
 - **Cool paper** (`bg`): page ground and the inner panels of cards.
 - **White** (`surface`): cards and popovers.
 - **Ink** (`ink`), **Slate** (`muted`), **Hairline** (`line`): text, secondary text, borders.
-- **Night** (`dark`): terminals.
+- **Night** (`dark`): terminals. The page ends on two navy shades taken from the app icon,
+  `#1b2136` (closing section) and `#131829` (footer), with `night-muted` and `night-dim`
+  text and a periwinkle `#a5b4fc` serif line.
 
 ### Status
 - **Red, amber, green**: dots and fills for risk and session state. Their `-ink` shades
@@ -183,12 +187,10 @@ The nav is a pill that floats 12px below the top edge. Borders are 1px hairlines
 ## Components
 
 ### Buttons
-Round and tactile. **Download** is the one lively control: a flowing ink-to-indigo face, a
-light circling its edge, a soft halo that breathes, and an arrow landing in a tray inside a
-white circle. On hover it lifts, grows 3% and glows. 56px high; 42px in the navigation,
-where the circle goes below 360px. Primary (the email form) is the plain gradient with a
-sweep. Secondary is white with a hairline and matches Download's height beside it. The main
-action always reads "Download".
+Flat pills. Primary is solid `accent` with white text; it darkens and lifts 1px on hover.
+Light is `#f4f5f9` with ink text, for the night sections. Secondary is white with a
+hairline. The main action always reads "Download", with the Apple logo: 48px high, 40px in
+the navigation (no icon below 360px), 52px in the closing section.
 
 ### Logo
 The owner's mark: a smiling cloud holding three threads tied into one, on a night tile
@@ -232,11 +234,13 @@ threads, and rows land as they arrive. It has Pause, five step buttons with prog
 a caption. It waits while off screen. With reduced motion it rests on the flagged review
 and does not start by itself.
 
-### Closing stage
-A light card in the page's own colours: white fading to `tint`, a faint indigo dot grid and
-two pale washes. Agent tiles float at the sides (above, on phones) and send pulses along
-thin threads into the logo. The headline strikes through "terminals." It stays light so it
-belongs to the page.
+### Closing section and footer
+One night block, edge to edge. The closing section: the cloud without its tile, bobbing with
+its threads swinging, the two-voice heading, one sentence, the light Download button and the
+requirement line, with 160px of air above and below. The footer, a shade darker: brand with
+profile icons, three link columns (two per row on phones), a hairline, the build line and
+tagline, trademarks, then the name in very large Instrument Serif italic, cut off by the
+bottom of the page.
 
 ### Motion
 Motion explains: files gather into a group, a flag appears, a revert leaves a backup, one

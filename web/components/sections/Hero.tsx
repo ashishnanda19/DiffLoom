@@ -48,7 +48,7 @@ export function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <DownloadButton />
-          <a href="#how" className="btn btn-secondary btn-tall">
+          <a href="#how" className="btn btn-secondary">
             See how it works
           </a>
         </div>
