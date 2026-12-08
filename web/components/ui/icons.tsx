@@ -47,4 +47,6 @@ export const DiffIcon = icon(<path d="M12 4v8M8 8h8M8 18h8" />);
 export const SessionsIcon = icon(<path d="M4 7h16M4 12h16M4 17h10" />);
 export const WifiIcon = icon(<path d="M4.5 10a11 11 0 0 1 15 0M8 13.7a6 6 0 0 1 8 0M12 17.5h.01" />);
 export const BatteryIcon = icon(<path d="M3 8.500h15v7H3zM21 10.500v3M5.500 11h8v2h-8z" />);
-export const FileIcon = icon(<path d="M7 3.500h7l4 4v13H7zM14 3.500v4h4" />);
+export const PauseIcon = icon(<path d="M9 6v12M15 6v12" />);
+export const PlayIcon = icon(<path d="M8 5.5v13l10.5-6.5z" />);
+export const FileIcon =icon(<path d="M7 3.500h7l4 4v13H7zM14 3.500v4h4" />);

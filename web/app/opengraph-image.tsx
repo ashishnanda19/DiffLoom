@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site.config";
 
-export const alt = "Diffloom. Three agents wrote it. Review it once.";
+export const alt = "Diffloom. Your agents wrote it. Review it once.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,7 +24,7 @@ export default async function Image() {
           <img src={logo} alt="" width={60} height={60} />
           {site.name}
         </div>
-        <div style={{ marginTop: 48, fontSize: 92, letterSpacing: "-0.03em" }}>Three agents wrote it.</div>
+        <div style={{ marginTop: 48, fontSize: 92, letterSpacing: "-0.03em" }}>Your agents wrote it.</div>
         <div style={{ fontFamily: "Instrument Serif", fontSize: 108, lineHeight: 1.1 }}>Review it once.</div>
         <div style={{ marginTop: 40, fontSize: 26, color: "#5b6173" }}>A Mac menu bar app, in development</div>
       </div>

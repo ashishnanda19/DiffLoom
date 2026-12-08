@@ -1,5 +1,6 @@
-import { terminals } from "@/lib/demo";
+import { sessions } from "@/lib/demo";
 import { Terminal } from "../mockups/Terminal";
+import { AgentLogo } from "../ui/AgentLogo";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { FlagIcon } from "../ui/icons";
@@ -19,9 +20,15 @@ function Today() {
     <div className="card flex h-full flex-col p-5 sm:p-7">
       <h3 className="text-[17px] font-semibold">Today</h3>
       <div className="mt-4 space-y-3">
-        {terminals.map((term, i) => (
-          <Terminal key={term.prompt} title={`Terminal ${i + 1}`} className="!shadow-chip">
-            <p className="truncate">{term.done}</p>
+        {sessions.map((session) => (
+          <Terminal
+            key={session.id}
+            title={`${session.agent} · shop`}
+            icon={<AgentLogo agent={session.agent} size={14} />}
+            badge={session.soon ? <Tag className="ml-auto">Soon</Tag> : null}
+            className="!shadow-chip"
+          >
+            <p className="truncate">{session.done}</p>
             <p>
               <span className="text-white/45">$ </span>
               <span className="text-white">git diff</span>
@@ -29,7 +36,7 @@ function Today() {
           </Terminal>
         ))}
       </div>
-      <p className="mt-auto pt-5 text-[15px] text-muted">Three terminals, three diffs, one head to connect them.</p>
+      <p className="mt-auto pt-5 text-[15px] text-muted">A terminal each, a diff each, and one head to connect them.</p>
     </div>
   );
 }
@@ -44,10 +51,11 @@ function WithDiffloom() {
           <p className="text-[15px] font-semibold">Coupon feature</p>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
-          {["Agent A", "Agent B", "Agent C"].map((name) => (
-            <span key={name} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium">
+          {sessions.map((session) => (
+            <span key={session.id} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-medium">
+              <AgentLogo agent={session.agent} size={13} />
+              Agent {session.id}
               <Dot tone="green" />
-              {name}
             </span>
           ))}
         </div>

@@ -30,6 +30,8 @@ npm run lighthouse   # fails below 90 / 95 / 95 / 95
 | Name, links, email, price, download URL, domain | `lib/site.config.ts` |
 | Demo data shown in the product views | `lib/demo.ts` |
 | FAQ | `lib/faq.ts` |
+| Hero walkthrough timing and captions | `components/mockups/hero/timeline.ts` |
+| Agent marks | `public/logos/` |
 | Colours, radii, shadows | `app/globals.css` |
 
 ## Before deploying

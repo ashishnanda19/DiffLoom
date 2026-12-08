@@ -58,7 +58,7 @@ export function Features() {
   return (
     <section id="features" aria-labelledby="features-title" className="section">
       <div className="shell">
-        <SectionHeading id="features-title" eyebrow="Features" first="Know what your agents changed." second="Without opening three terminals." />
+        <SectionHeading id="features-title" eyebrow="Features" first="Know what your agents changed." second="Without opening every terminal." />
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-12">
           {cards.map(({ title, body, Mock, span, optional, grows }) => (
             <Reveal key={title} className={span}>

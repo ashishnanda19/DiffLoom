@@ -12,14 +12,14 @@ export const site = {
   /** Leave empty until a real, signed file exists. The site never links to a missing file. */
   downloadUrl: "",
   requirement: "macOS 14 Sonoma or later",
-  buildStatus: "First build not ready yet",
+  buildStatus: "First build coming soon",
   links: {
     linkedin: "https://www.linkedin.com/in/ashishnanda19/",
     github: "https://github.com/ashishnanda19",
   },
   announcement: {
-    text: "In development. Local-first, no account.",
-    linkLabel: "What is next",
+    text: "Early access is on the way. Local-first, no account.",
+    linkLabel: "See how it works",
     href: "/#how",
   },
   pricing: {

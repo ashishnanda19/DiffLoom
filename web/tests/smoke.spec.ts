@@ -137,11 +137,74 @@ test("sections fade in on scroll and none stays hidden", async ({ page }) => {
   await expect(page.locator("[data-reveal='pending']")).toHaveCount(0);
 });
 
-test("reduced motion shows the hero popover at once and hides nothing", async ({ page }) => {
+test("the hero names no fixed number of agents and shows both agent marks", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your agents wrote it. Review it once.");
+  const pill = page.getByText("Built for").first();
+  for (const src of ["/logos/claude.svg", "/logos/codex.png"]) {
+    const logo = pill.locator(`img[src="${src}"]`);
+    await expect(logo).toBeVisible();
+    expect(await logo.evaluate((img) => (img as HTMLImageElement).naturalWidth), src).toBeGreaterThan(0);
+  }
+});
+
+const demo = (page: Page) => page.getByTestId("hero-demo");
+const beat = async (page: Page) => Number(await demo(page).getAttribute("data-beat"));
+const intoView = (page: Page) => demo(page).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+
+test("the walkthrough plays by itself, and Pause holds it", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await intoView(page);
+  await expect.poll(() => beat(page), { timeout: 10_000 }).toBeGreaterThanOrEqual(2);
+  await page.getByRole("button", { name: "Pause demo" }).click();
+  const held = await beat(page);
+  await page.waitForTimeout(3500);
+  expect(await beat(page)).toBe(held);
+  await page.getByRole("button", { name: "Play demo" }).click();
+  await expect.poll(() => beat(page), { timeout: 10_000 }).not.toBe(held);
+});
+
+test("the walkthrough types the prompts once it is on screen", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await intoView(page);
+  const prompt = demo(page).locator(".demo-type").first();
+  // Fully typed means nothing is clipped off the right-hand side.
+  await expect.poll(() => prompt.evaluate((el) => getComputedStyle(el).clipPath), { timeout: 5_000 }).toBe("inset(0px 0% 0px 0px)");
+});
+
+test("each walkthrough step can be chosen by keyboard", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await intoView(page);
+  await page.getByRole("button", { name: "Pause demo" }).click();
+  const flagged = page.getByRole("button", { name: "Risk flagged", exact: true });
+  await flagged.focus();
+  await page.keyboard.press("Enter");
+  await expect(flagged).toHaveAttribute("aria-current", "step");
+  await expect(demo(page)).toHaveAttribute("data-beat", "6");
+  await expect(demo(page).getByText("Overlap", { exact: true })).toBeVisible();
+});
+
+test("nothing in the walkthrough is blurred or half faded", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const soft = await demo(page).evaluate((root) =>
+    [root, ...root.querySelectorAll("*")].filter((el) => {
+      const style = getComputedStyle(el);
+      const opacity = Number(style.opacity);
+      return style.filter.includes("blur") || (opacity > 0 && opacity < 1 && !el.matches(".demo-pulse, .demo-fly, .demo-drop, [data-show]"));
+    }).length,
+  );
+  expect(soft).toBe(0);
+});
+
+test("reduced motion shows the flagged review without autoplay", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect(page.locator(".hero-popover")).toHaveCSS("opacity", "1");
-  await expect(page.locator(".hero-popover")).toHaveCSS("animation-name", "none");
+  await page.goto("/", { waitUntil: "networkidle" });
+  await intoView(page);
+  await expect(demo(page)).toHaveAttribute("data-beat", "6");
+  await expect(page.getByRole("button", { name: "Play demo" })).toBeVisible();
+  await page.waitForTimeout(3500);
+  await expect(demo(page)).toHaveAttribute("data-beat", "6");
   await expect(page.locator("[data-reveal='pending']")).toHaveCount(0);
 });
 

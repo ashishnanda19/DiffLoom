@@ -62,10 +62,46 @@ export const sessionList: { name: string; task: string; state: "Working" | "Need
   { name: "Image upload spike", task: "shop-media", state: "Stale", when: "41 min ago" },
 ];
 
-export const terminals = [
-  { agent: "Claude Code", soon: false, prompt: "add applyCoupon to the cart", done: "Added applyCoupon() in coupon.js", file: "coupon.js" },
-  { agent: "Codex", soon: true, prompt: "add a coupon box at checkout", done: "checkout.js now calls applyCoupon()", file: "checkout.js" },
-  { agent: "Claude Code", soon: false, prompt: "write tests for coupons", done: "Wrote coupon.test.js, 6 passing", file: "coupon.test.js" },
+/** What each session types, edits and hands over, in the order the hero demo plays it. */
+export const sessions = [
+  {
+    id: "A",
+    agent: "Claude Code",
+    soon: false,
+    prompt: "add applyCoupon to the cart",
+    edit: "Edit coupon.js",
+    lines: "+38",
+    done: "Added applyCoupon() in coupon.js",
+    files: ["coupon.js", "cart.js"],
+  },
+  {
+    id: "B",
+    agent: "Codex",
+    soon: true,
+    prompt: "add a coupon box at checkout",
+    edit: "Edit checkout.js",
+    lines: "+34",
+    done: "checkout.js now calls applyCoupon()",
+    files: ["cart.js", "checkout.js", "CouponBox.js", "package.json"],
+  },
+  {
+    id: "C",
+    agent: "Claude Code",
+    soon: false,
+    prompt: "write tests for coupons",
+    edit: "Write coupon.test.js",
+    lines: "+29",
+    done: "Wrote coupon.test.js, 6 passing",
+    files: ["coupon.test.js", "checkout.test.js"],
+  },
+] as const;
+
+/** The clash in cart.js: session B replaced the line session A wrote. */
+export const cartClash = [
+  { kind: "ctx", line: 18, by: "", text: "export function total(cart) {" },
+  { kind: "del", line: 19, by: "A", text: "  return sum - cart.discount;" },
+  { kind: "add", line: 19, by: "B", text: "  return sum + cart.shipping;" },
+  { kind: "ctx", line: 20, by: "", text: "}" },
 ] as const;
 
 export const sendBackPrompt =

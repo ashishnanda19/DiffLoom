@@ -169,54 +169,6 @@
     transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Hero: badge counts 0 to 1, popover drops after 600ms, then the threads draw in. */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-popover {
-    animation: drop 520ms cubic-bezier(0.16, 1, 0.3, 1) 600ms both;
-  }
-  .hero-badge-zero {
-    animation: zero-out 1ms linear 600ms both;
-  }
-  .hero-badge-one {
-    animation: one-in 360ms cubic-bezier(0.16, 1, 0.3, 1) 600ms both;
-  }
-  .hero-thread {
-    stroke-dasharray: 1;
-    animation: weave 900ms cubic-bezier(0.65, 0, 0.35, 1) 900ms both;
-  }
-}
-.hero-badge-zero {
-  opacity: 0;
-}
-@keyframes drop {
-  from {
-    opacity: 0;
-    transform: translateY(-14px) scale(0.98);
-  }
-}
-@keyframes zero-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@keyframes one-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-@keyframes weave {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 details > summary {
   list-style: none;
 }

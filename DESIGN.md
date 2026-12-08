@@ -211,13 +211,23 @@ Pill, 48px high, grey border that turns red when invalid, with the message under
 Dark pill, 14px links at 72% white that brighten on a faint fill. Focus rings turn white.
 
 ### Product windows
-Dark terminals with grey window buttons; a white popover with session chips above review
-groups, each group stating why it was grouped.
+Dark terminals with grey window buttons and the agent's own mark; a white popover with
+session chips above the review group, which states why it was grouped. Product text is
+always sharp: no blur filters and no faded windows.
+
+### Agent marks
+Claude and Codex marks are used as their owners ship them, always beside the written name,
+with a trademark note in the footer. Sources: `web/public/logos/README.md`.
+
+### Hero walkthrough
+The one authored motion on the page, in five steps: agents work, changes arrive, files
+group, the clash is flagged, the fix is sent back. Prompts type, file chips travel the
+threads, and rows land as they arrive. It has Pause, five step buttons with progress, and
+a caption. It waits while off screen. With reduced motion it rests on the flagged review
+and does not start by itself.
 
 ### Motion
-Sections fade and rise 16px once, 400ms. In the hero the popover drops at 600ms, the menu
-bar badge counts from 0 to 1, then the threads draw. With reduced motion everything is
-shown at once. Content is visible without script.
+Sections fade and rise 16px once, 400ms. Content is visible without script.
 
 ## Do's and Don'ts
 
@@ -230,3 +240,4 @@ shown at once. Content is visible without script.
 - **Don't** add a second accent or use status colours as decoration.
 - **Don't** add testimonials, user counts or company logos that do not exist.
 - **Don't** copy text, icons, artwork or code from reference sites.
+- **Don't** write a fixed number of agents into headlines; people run one or many.

@@ -56,6 +56,10 @@ export function Footer() {
           <a href={site.links.github} rel="me noopener" className="inline-block py-1 font-medium text-ink underline">
             GitHub
           </a>
+          <p className="mt-3 text-[12.5px] leading-5">
+            Claude and Claude Code are trademarks of Anthropic. Codex is a trademark of OpenAI. {site.name} is independent and is not
+            affiliated with or endorsed by either company.
+          </p>
         </div>
       </div>
     </footer>

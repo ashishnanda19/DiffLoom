@@ -21,6 +21,7 @@ STORY: Agents change things apart; Diffloom joins them and shows why; setup is s
 code stays local.
 FIRST VIEWPORT: centred pill, two-line headline up to 96px, one sentence, Download and
 See how it works, then a wide desktop scene starting above the fold: menu bar badge,
-dropping popover, three blurred terminals feeding it by threads.
+walkthrough that plays the process: sharp terminals with agent marks, files travelling
+threads into the popover, grouping, the flagged clash, the fix sent back.
 FORM: seed: none (pinned) "Use only the original copy, colours and components specified below."
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

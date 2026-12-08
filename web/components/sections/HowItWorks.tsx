@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { site } from "@/lib/site.config";
+import { AgentLogo } from "../ui/AgentLogo";
 import { ArrowRightIcon } from "../ui/icons";
 import { LogoMark } from "../ui/Logo";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
-import { Dot, Tag } from "../ui/Tag";
+import { Tag } from "../ui/Tag";
 
 function InstallMock() {
   return (
@@ -31,12 +32,12 @@ function ConnectMock() {
   return (
     <ul className="w-full space-y-2">
       <li className="flex items-center gap-2 rounded-[12px] border border-line bg-surface px-2.5 py-3 text-[13px] font-semibold whitespace-nowrap shadow-chip lg:gap-2.5 lg:px-3">
-        <Dot tone="green" />
+        <AgentLogo agent="Claude Code" />
         Claude Code
         <span className="ml-auto text-[11.5px] text-green-ink">Connected</span>
       </li>
       <li className="flex items-center gap-2.5 rounded-[12px] border border-line bg-surface px-3 py-3 text-[13px] font-semibold text-muted">
-        <Dot tone="grey" />
+        <AgentLogo agent="Codex" className="opacity-60" />
         Codex
         <Tag className="ml-auto">Soon</Tag>
       </li>
