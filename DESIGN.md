@@ -1,0 +1,232 @@
+---
+name: Diffloom
+description: Several agent threads become one review.
+colors:
+  bg: "#f5f6fa"
+  surface: "#ffffff"
+  ink: "#0e1220"
+  muted: "#5b6173"
+  line: "#e4e7ef"
+  accent: "#4f46e5"
+  tint: "#eef0ff"
+  dark: "#0b0e17"
+  red: "#e5484d"
+  amber: "#f5a524"
+  green: "#30a46c"
+  red-ink: "#a91e25"
+  amber-ink: "#805000"
+  green-ink: "#176540"
+  red-soft: "#fdebec"
+  amber-soft: "#fef2dc"
+  green-soft: "#e4f4ec"
+typography:
+  display:
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(48px, 8vw, 96px)"
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(34px, 5vw, 56px)"
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: "-0.03em"
+  serif-line:
+    fontFamily: "Instrument Serif, ui-serif, Georgia, serif"
+    fontSize: "1.08em"
+    fontWeight: 400
+    lineHeight: 1.02
+    letterSpacing: "-0.012em"
+  title:
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    letterSpacing: "-0.01em"
+  body:
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "17px"
+    lineHeight: "28px"
+  body-small:
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "14.5px"
+    lineHeight: "24px"
+  label:
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    letterSpacing: "0.12em"
+  code:
+    fontFamily: "JetBrains Mono, ui-monospace, Menlo, monospace"
+    fontSize: "11.5px"
+    lineHeight: 1.75
+rounded:
+  panel: "16px"
+  card: "24px"
+  pill: "999px"
+spacing:
+  grid-gap: "12px"
+  gutter-small: "16px"
+  gutter: "24px"
+  section-small: "72px"
+  section: "120px"
+components:
+  button-primary:
+    textColor: "{colors.surface}"
+    rounded: "{rounded.pill}"
+    padding: "0 24px"
+    height: "48px"
+  button-secondary:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0 24px"
+    height: "48px"
+  button-light:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+  button-light-hover:
+    backgroundColor: "{colors.tint}"
+  card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.card}"
+  inner-panel:
+    backgroundColor: "{colors.bg}"
+    rounded: "{rounded.panel}"
+  tag-accent:
+    backgroundColor: "{colors.tint}"
+    textColor: "{colors.accent}"
+    rounded: "{rounded.pill}"
+    padding: "2px 8px"
+  tag-risk:
+    backgroundColor: "{colors.red-soft}"
+    textColor: "{colors.red-ink}"
+    rounded: "{rounded.pill}"
+    padding: "2px 8px"
+---
+
+# Design System: Diffloom
+
+## Overview
+
+**Creative North Star: "Many threads, one cloth"**
+
+Separate agent sessions are threads; one review is what they are woven into. The surface
+is calm and cool so that the few coloured signals mean something. Product views are drawn
+in HTML with demo data, large and legible, and sit inside white cards with plenty of air
+around them.
+
+**Key Characteristics:**
+- Cool off-white ground, deep ink, one indigo accent.
+- Two-voice headings: heavy Inter, then an italic serif line.
+- Soft, deep shadows and generous corners. Dark windows for terminals and the nav.
+- Motion is short and happens once.
+
+## Colors
+
+A cool neutral field with a single accent and a separate set of status hues.
+
+### Primary
+- **Indigo thread** (`accent`): links, focus rings, check marks, threads, the logo, and the
+  bright end of the primary button gradient. `tint` is its soft fill.
+
+### Neutral
+- **Cool paper** (`bg`): page ground and the inner panels of cards.
+- **White** (`surface`): cards and popovers.
+- **Ink** (`ink`), **Slate** (`muted`), **Hairline** (`line`): text, secondary text, borders.
+- **Night** (`dark`): the nav pill, terminals and the privacy block.
+
+### Status
+- **Red, amber, green**: dots and fills for risk and session state. Their `-ink` shades
+  are for text on the matching `-soft` fill, so small labels pass AA contrast.
+
+### Named Rules
+**The Status-Only Rule.** Red, amber and green appear only where they report risk or
+session state. Window buttons stay grey.
+
+## Typography
+
+**Display and body:** Inter. **Second voice:** Instrument Serif italic. **Code:** JetBrains Mono.
+
+### Hierarchy
+- **Display**: the hero headline only.
+- **Headline**: section headings, each followed by its serif line.
+- **Title**: card and plan names.
+- **Body / body-small**: prose, capped near 36 to 44rem; `text-wrap: pretty`.
+- **Label**: the uppercase eyebrow above a section heading.
+- **Code**: terminals, file names and diffs.
+
+### Named Rules
+**The Two-Voice Rule.** The serif italic is the second line of a heading. It is never used
+for body text, buttons or labels.
+
+## Layout
+
+One centred column, 1168px including gutters (16px on phones, 24px from 640px). Sections
+are 72px apart in padding on phones and 120px from 768px. Section headings are centred.
+Features use a 12-column bento from 1024px (8+4, 4+4+4, 4+8), two columns from 768px,
+one on phones, with 12px gaps. Thread lines around the hero popover appear from 1200px;
+below that the terminals stack under the popover. The nav shows only logo and Download
+below 1024px. No page scrolls sideways at 375px.
+
+## Elevation & Depth
+
+Hybrid: tonal layering (paper, white, paper again inside a card) plus soft shadows.
+
+### Shadow Vocabulary
+- **Soft** (`0 24px 60px rgba(14,18,32,0.08)`): resting cards.
+- **Float** (`0 32px 70px rgba(14,18,32,0.28)`): terminals and the popover.
+- **Chip** (`0 6px 16px rgba(14,18,32,0.08)`): selected tab, secondary button hover.
+- **Glow** (`0 10px 26px rgba(79,70,229,0.34)`): the primary button, with a white inset top edge.
+
+## Shapes
+
+Cards are 24px, inner panels 16px, and every button, tag, chip and tab is a full pill.
+The nav is a dark shape attached to the top edge with only its bottom corners rounded.
+Borders are 1px hairlines.
+
+## Components
+
+### Buttons
+Round and tactile. Primary is a 135 degree gradient from ink to indigo with white text;
+it lifts 1px on hover and presses 1px on click. Secondary is white with a hairline. Light
+is for dark backgrounds. The main action always reads "Download".
+
+### Cards
+White, hairline border, soft shadow, 8px padding around an inner paper panel that holds
+the product view. Feature cards lift 4px on hover.
+
+### Tags and dots
+11px semibold pills on soft fills; 8px dots for state.
+
+### Tabs
+A pill track with a white selected pill. Arrow, Home and End keys move. Panels share one
+grid cell and cross-fade in 300ms, so the height never jumps.
+
+### Inputs
+Pill, 48px high, grey border that turns red when invalid, with the message underneath.
+
+### Navigation
+Dark pill, 14px links at 72% white that brighten on a faint fill. Focus rings turn white.
+
+### Product windows
+Dark terminals with grey window buttons; a white popover with session chips above review
+groups, each group stating why it was grouped.
+
+### Motion
+Sections fade and rise 16px once, 400ms. In the hero the popover drops at 600ms, the menu
+bar badge counts from 0 to 1, then the threads draw. With reduced motion everything is
+shown at once. Content is visible without script.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** show the product with legible HTML views and demo data.
+- **Do** mark anything not yet built ("Soon", "In development").
+- **Do** keep a visible focus ring on every control.
+
+### Don't:
+- **Don't** add a second accent or use status colours as decoration.
+- **Don't** add testimonials, user counts or company logos that do not exist.
+- **Don't** copy text, icons, artwork or code from reference sites.

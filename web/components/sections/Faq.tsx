@@ -1,0 +1,27 @@
+import { faq } from "@/lib/faq";
+import { PlusIcon } from "../ui/icons";
+import { Reveal } from "../ui/Reveal";
+import { SectionHeading } from "../ui/SectionHeading";
+
+export function Faq() {
+  return (
+    <section id="faq" aria-labelledby="faq-title" className="section">
+      <div className="shell max-w-[808px]">
+        <SectionHeading id="faq-title" eyebrow="FAQ" first="Questions," second="answered." />
+        <Reveal>
+          <div className="card divide-y divide-line px-5 sm:px-7">
+            {faq.map((item) => (
+              <details key={item.q} className="group">
+                <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-4 text-[16px] font-semibold">
+                  {item.q}
+                  <PlusIcon className="shrink-0 text-muted transition-transform duration-200 group-open:rotate-45" />
+                </summary>
+                <p className="max-w-[62ch] pb-5 text-[15px] leading-7 text-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

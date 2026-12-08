@@ -1,0 +1,25 @@
+.DS_Store
+
+# web
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+test-results/
+playwright-report/
+
+web/screenshots/
+
+# design tool cache
+.impeccable/hook.cache.json
+.impeccable/review/
+
+# swift
+.build/
+DerivedData/
+*.xcodeproj/
+
+# nested scratch repo used by the simulator
+sandbox-shop/

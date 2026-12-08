@@ -1,0 +1,228 @@
+# Diffloom specification
+
+Taken from docs/Diffloom-build-plan.pdf (product, architecture, core logic and agent
+integrations). Where the "Amendments" section at the end differs from the text above it,
+the amendment wins.
+
+## What we are building
+
+Diffloom is a macOS menu bar app that collects everything your Claude Code and Codex
+sessions changed, groups the related changes into one review, and flags the risky or
+conflicting ones. You review one group in one window instead of opening a terminal per
+agent and running `git diff` in each.
+
+**The problem.** Each agent is correct inside its own slice, but nobody checks the slices
+against each other.
+
+**Worked example.** Agent A builds `applyCoupon()` in `coupon.js`. Agent B adds a coupon
+box to `checkout.js` that calls it. Agent C writes `coupon.test.js`. The menu bar shows
+one badge. One group, "Coupon feature", shows A, B and C side by side, with the link from
+B's call to A's function. The negative-discount catch needs the optional AI review
+(Phase 9). Rules alone catch the cheaper problems: a touched `.env`, a disabled test, a
+file two agents both edited.
+
+### Version 1 scope
+- Receive events from Claude Code first, Codex second, through their hooks.
+- Show per-session status: working, needs you, done, ended.
+- Show changed files per session and group related changes across sessions.
+- Detect files edited by more than one session and flag them.
+- Apply risk rules and show red, yellow or green on each group.
+- Actions: mark reviewed, revert a file or hunk with an automatic backup, copy a
+  ready-made "send back" prompt.
+
+### Not in version 1
+No IDE, no code editing, no kanban board. No launching or orchestrating agents. No cloud,
+accounts or telemetry. No Windows or Linux.
+
+It must also be useful with one agent: show exactly what it touched, flag a disabled test
+or a changed `.env`, and say when it ran `git push`.
+
+## Architecture
+
+Hooks feed events and git feeds diffs; two pure functions make the review.
+
+Agents -> Hook shim -> Event listener -> Normalizer -> Store -> Git service -> Grouper ->
+Risk engine -> Menu bar UI -> Actions
+
+| Component | Job | Lives in |
+|---|---|---|
+| Hook shim | Forwards event JSON to the app, always exits 0 quickly | scripts/diffloom-hook |
+| Event listener | HTTP on 127.0.0.1, token protected; replays the spool on launch | App |
+| Normalizer | Both vendors' payloads into one event schema | Core, pure |
+| Store | SQLite: sessions, events, file touches, review state | Core |
+| Session tracker | Events to working, needs you, done, ended, stale | Core, pure |
+| Git service | Repos, worktrees, baselines, diffs via `git` | Core |
+| Grouper | Clusters changed files into review groups | Core, pure |
+| Risk engine | Rules returning flags per file and per group | Core, pure |
+| Actions | Mark reviewed, revert with backup, send-back prompt | Core |
+| UI | Menu bar badge, group list, group detail, diff view | App |
+| AI reviewer (optional) | One group's diff to `claude -p` | Core, Phase 9 |
+
+**Attribution.** A hook says session S edited a file: that is a touch. When the session
+stops, diff the touched files against its baseline. For shell commands, compare
+`git status` before and after and attribute new changes to that session. `git diff` alone
+cannot separate two sessions in one working tree; the touch ledger does.
+
+**Project, workspace, session.** A project is a git repository (its common git dir). A
+workspace is one working tree of it. A session is one agent run in a workspace. Grouping
+works across workspaces of the same project.
+
+**Stack.** Swift 6, SwiftUI `MenuBarExtra`, macOS 14+. XcodeGen plus a local Swift
+package. SQLite through GRDB (the only dependency). The `git` binary. Network.framework
+listener on loopback. Developer ID signed and notarized DMG, not the App Store.
+
+## Core logic
+
+### Baseline
+At `SessionStart` record `git rev-parse HEAD`. The review diff is baseline against the
+working tree, limited to touched files. (Amended: see A1 to A3.)
+
+### Grouping
+Each changed file is a node. Edges of weight 3 or more merge files (union-find). Files
+with no strong edge go into "Other changes".
+
+| Signal | Weight |
+|---|---|
+| Same user prompt (`prompt_id` or `turn_id`) touched both | 4 |
+| File A references a symbol added or changed in file B | 4 |
+| Test and source by naming (`coupon.test.js`, `tests/test_coupon.py`) | 3 |
+| Same session touched both | 3 (amended: 2, see A7) |
+| Same folder, edited within 10 minutes | 1 |
+
+Group label: first line of the earliest user prompt among the group's sessions, cut to 60
+characters. Every group lists why files were joined ("checkout.js references applyCoupon
+from coupon.js"). References are found with simple regular expressions for JavaScript,
+TypeScript, Python and Swift.
+
+### Overlap detection
+- **Yellow:** same file, different regions.
+- **Red:** overlapping lines.
+- **Red, undo:** a later session's edit removes text an earlier one just added
+  (`old_string` / `new_string` chain).
+
+### Risk rules
+
+| Id | Trigger | Severity |
+|---|---|---|
+| R1 | Sensitive file: `.env*`, `*.pem`, `*.key`, `id_rsa*`, `credentials*`, `secrets*` | Critical |
+| R2 | Secret-looking text added: `AKIA`, `sk-` keys, `BEGIN PRIVATE KEY` | Critical |
+| R3 | Tests weakened: assertions removed, `.skip`, `xit`, `@pytest.mark.skip`, `#[ignore]` added, test file deleted | Critical |
+| R4 | Publishing or pushing command: `git push`, `npm publish`, `terraform apply` | Critical |
+| R5 | CI or infrastructure: `.github/workflows`, `Dockerfile`, Terraform, Kubernetes | Warning |
+| R6 | Dependencies: `package.json`, `requirements*.txt`, `Package.swift`, large lockfile change | Warning |
+| R7 | Migration or schema file touched | Warning |
+| R8 | Destructive pattern added: `rm -rf`, `DROP TABLE`, `chmod 777`, curl piped into sh | Warning |
+| R9 | Large deletion: over 200 lines or over 40 percent of a file | Warning |
+| R10 | Money-sensitive: payment, billing, price, discount, coupon, checkout | Review carefully |
+
+Group colour: **red** on any critical flag or red overlap, **yellow** if only warnings
+(amended: also R10, see A5), **green** if nothing fired and every session is done.
+
+### Session status
+
+| State | Entered by |
+|---|---|
+| Working | `UserPromptSubmit`, `PreToolUse`, `PostToolUse` |
+| Needs you | `Notification` or `PermissionRequest` (amended: see A6) |
+| Done | `Stop` |
+| Ended | `SessionEnd` |
+| Stale | No event for 15 minutes and not ended |
+
+A group is ready for review when every session in it is done, ended or stale. A running
+session's diff shows as "in progress".
+
+## Agent integrations
+
+### Claude Code
+Events: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Notification`,
+`Stop`, `SubagentStop`, `SessionEnd`. Common fields include `session_id`, `prompt_id`
+(absent until the first user input), `transcript_path`, `cwd`, `hook_event_name`; tool
+events add `tool_name`, `tool_input`, `tool_use_id`. Settings: `~/.claude/settings.json`
+or `.claude/settings.json`; shape is event, then matcher group, then handlers. Command:
+`$HOME/.diffloom/bin/diffloom-hook claude`. Do not trust tool names from memory: capture
+real payloads first (Phase 1).
+
+### Codex
+Events include `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`,
+`PostToolUse`, `Stop`, `SubagentStop`, `SessionEnd`. Common fields: `session_id`,
+`transcript_path`, `cwd`, `hook_event_name`, `model`; turn-scoped events add `turn_id`.
+File edits arrive as `apply_patch`, shell as `Bash`. Hooks come from
+`~/.codex/hooks.json`, `config.toml` and the repo's `.codex/`; new or changed hooks must
+be trusted with `/hooks`. Tell the user; never bypass it. Hooks are on by default
+(`[features] hooks = false` disables them). There is no `Notification` event.
+
+### Normalized event
+
+```json
+{
+  "v": 1, "agent": "claude", "session_id": "abc123", "turn_id": "550e8400",
+  "event": "post_tool_use", "ts": "2026-12-09T10:15:00Z",
+  "cwd": "/Users/me/shop", "repo_root": "/Users/me/shop",
+  "tool": "edit", "tool_name": "Edit", "files": ["src/coupon.js"],
+  "command": null, "prompt": null, "edit": { "old": "...", "new": "..." }
+}
+```
+
+`event`: `session_start`, `prompt`, `pre_tool_use`, `post_tool_use`, `needs_input`,
+`stop`, `session_end`. `tool`: `edit`, `shell`, `other`. `repo_root` is resolved by the
+app, not the shim.
+
+### Shim (reference, before amendment A4)
+
+```bash
+#!/bin/bash
+AGENT="${1:-claude}"
+DIR="$HOME/Library/Application Support/Diffloom"
+PAYLOAD="$(cat)"
+mkdir -p "$DIR/spool"
+if [ -f "$DIR/port" ] && [ -f "$DIR/token" ]; then
+  printf '%s' "$PAYLOAD" | curl -s -m 1 -X POST \
+    -H "X-DL-Agent: $AGENT" -H "X-DL-Token: $(cat "$DIR/token")" \
+    -H "Content-Type: application/json" --data-binary @- \
+    "http://127.0.0.1:$(cat "$DIR/port")/event" >/dev/null 2>&1 && exit 0
+fi
+printf '{"agent":"%s","payload":%s}\n' "$AGENT" "$(printf '%s' "$PAYLOAD" | tr -d '\n')" >> "$DIR/spool/events.jsonl"
+exit 0
+```
+
+### Installer rules
+1. Back up the settings file with a timestamp before any change.
+2. Merge, never overwrite. Our entries are those whose command contains `diffloom-hook`.
+3. Preview the exact change and ask before writing.
+4. One-click uninstall.
+
+## Amendments
+
+Accepted on 2026-12-09 after the plan review.
+
+- **A1 Revert safety.** Copy each file before its first edit by a session. Back up by
+  copying the affected files; never rely on `git stash create` (it skips untracked and
+  ignored files). Never delete a file as "agent-created" without proof it did not exist.
+- **A2 Baseline content.** The pre-edit copy is the baseline, so the user's own
+  uncommitted work is not attributed to an agent.
+- **A3 Baseline once.** Set it once per session. `SessionStart` also fires on resume,
+  clear, compact and fork.
+- **A4 Shim.** Use `curl -f --noproxy '*'`; stamp spooled events with a time; rename the
+  spool file before replaying it.
+- **A5 R10.** A group with only R10 flags is yellow.
+- **A6 Needs you.** Only permission and input requests count. The idle notification
+  (about 60 seconds after finishing) must not change a done session.
+- **A7 Weights.** "Same session" is 2. Weights for the same pair of files add up; the
+  merge threshold stays 3.
+- **A8 Overlap data.** Record line ranges at each edit; `git diff` cannot attribute lines
+  to sessions.
+- **A9 AI review.** Run with `--settings '{"disableAllHooks": true}'` and no tools, and
+  never send files flagged by R1 or R2.
+- **A12 Validation.** Interview questions 1 to 5 before Phase 6; question 6 and the gate
+  after Phase 7.
+- **A13 Landing page honesty.** Say the app is in development; demo data must match what
+  the rules would really produce.
+- **A14 Email.** No backend; the download page uses a mailto link only.
+
+(A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
+
+## Open questions, to settle at the named phase
+- Phase 2: register `StopFailure` (fires instead of `Stop` on API errors)?
+- Phase 2: is a group green when sessions are ended rather than done?
+- Phase 3: identify files by workspace plus path (worktrees); handle a repo with no commits.
+- Phase 7 and 9: GUI apps do not inherit the shell PATH; resolve `claude`, `code`, `git`.
