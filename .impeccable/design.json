@@ -4,25 +4,106 @@
   "title": "Design System: Diffloom",
   "extensions": {
     "colorMeta": {
-      "accent": { "role": "primary", "displayName": "Indigo thread", "tonalRamp": ["#17144a", "#262463", "#3730a3", "#4f46e5", "#7c75ee", "#a9a4f5", "#d9dbff", "#eef0ff"] },
-      "ink": { "role": "neutral", "displayName": "Ink", "tonalRamp": ["#0b0e17", "#0e1220", "#2a2f40", "#5b6173", "#8a90a3", "#c3c7d4", "#e4e7ef", "#f5f6fa"] }
+      "accent": {
+        "role": "primary",
+        "displayName": "Indigo thread",
+        "tonalRamp": [
+          "#17144a",
+          "#262463",
+          "#3730a3",
+          "#4f46e5",
+          "#7c75ee",
+          "#a9a4f5",
+          "#d9dbff",
+          "#eef0ff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#0b0e17",
+          "#0e1220",
+          "#2a2f40",
+          "#5b6173",
+          "#8a90a3",
+          "#c3c7d4",
+          "#e4e7ef",
+          "#f5f6fa"
+        ]
+      }
     },
     "shadows": [
-      { "name": "soft", "value": "0 24px 60px rgba(14,18,32,0.08)", "purpose": "Resting cards." },
-      { "name": "float", "value": "0 32px 70px rgba(14,18,32,0.28)", "purpose": "Terminals and the popover." },
-      { "name": "chip", "value": "0 6px 16px rgba(14,18,32,0.08)", "purpose": "Selected tab, secondary hover." },
-      { "name": "glow", "value": "0 10px 26px rgba(79,70,229,0.34)", "purpose": "Primary button." }
+      {
+        "name": "soft",
+        "value": "0 24px 60px rgba(14,18,32,0.08)",
+        "purpose": "Resting cards."
+      },
+      {
+        "name": "float",
+        "value": "0 32px 70px rgba(14,18,32,0.28)",
+        "purpose": "Terminals and the popover."
+      },
+      {
+        "name": "chip",
+        "value": "0 6px 16px rgba(14,18,32,0.08)",
+        "purpose": "Selected tab, secondary hover."
+      },
+      {
+        "name": "glow",
+        "value": "0 10px 26px rgba(79,70,229,0.34)",
+        "purpose": "Primary button."
+      }
     ],
     "motion": [
-      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Reveals, popover drop, button lift." },
-      { "name": "reveal", "value": "400ms", "purpose": "One-time fade and rise on scroll." },
-      { "name": "weave", "value": "900ms cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "Hero threads drawing in." }
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Reveals, popover drop, button lift."
+      },
+      {
+        "name": "reveal",
+        "value": "400ms",
+        "purpose": "One-time fade and rise on scroll."
+      },
+      {
+        "name": "weave",
+        "value": "900ms cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Hero threads drawing in."
+      },
+      {
+        "name": "nav-tighten",
+        "value": "500ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Navigation narrows on scroll."
+      },
+      {
+        "name": "story-loop",
+        "value": "8s",
+        "purpose": "Shared cycle for looping product pictures."
+      },
+      {
+        "name": "tab-turn",
+        "value": "5s",
+        "purpose": "Review tabs advance until touched."
+      }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "threads", "value": "1200px" }
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "threads",
+        "value": "1200px"
+      }
     ]
   },
   "components": [
@@ -61,20 +142,41 @@
     {
       "name": "Navigation Pill",
       "kind": "nav",
-      "description": "Dark shape attached to the top edge.",
+      "description": "Floating glass pill.",
       "html": "<nav class=\"ds-nav\"><b>Diffloom</b><a href=\"#\">Features</a><a href=\"#\">Pricing</a></nav>",
-      "css": ".ds-nav{display:inline-flex;gap:16px;align-items:center;padding:12px 20px;border-radius:0 0 22px 22px;background:#0b0e17;color:#fff;font:14px Inter,system-ui,sans-serif}.ds-nav a{color:rgba(255,255,255,.72);text-decoration:none}.ds-nav a:hover{color:#fff}"
+      "css": ".ds-nav{display:inline-flex;gap:16px;align-items:center;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid #e4e7ef;box-shadow:0 16px 40px rgba(14,18,32,.14);color:#0e1220;font:14px Inter,system-ui,sans-serif}.ds-nav a{color:#5b6173;text-decoration:none}.ds-nav a:hover{color:#0e1220}"
     }
   ],
   "narrative": {
     "northStar": "Many threads, one cloth",
     "overview": "Separate agent sessions are threads; one review is what they are woven into. The surface is calm and cool so that the few coloured signals mean something.",
-    "keyCharacteristics": ["Cool off-white ground, deep ink, one indigo accent.", "Two-voice headings: heavy Inter, then an italic serif line.", "Soft, deep shadows and generous corners.", "Motion is short and happens once."],
-    "rules": [
-      { "name": "The Status-Only Rule", "body": "Red, amber and green appear only where they report risk or session state.", "section": "colors" },
-      { "name": "The Two-Voice Rule", "body": "The serif italic is the second line of a heading. It is never used for body text, buttons or labels.", "section": "typography" }
+    "keyCharacteristics": [
+      "Cool off-white ground, deep ink, one indigo accent.",
+      "Two-voice headings: heavy Inter, then an italic serif line.",
+      "Soft, deep shadows and generous corners.",
+      "Pictures move to explain what happens, and one switch stops them all."
     ],
-    "dos": ["Do show the product with legible HTML views and demo data.", "Do mark anything not yet built.", "Do keep a visible focus ring on every control."],
-    "donts": ["Don't add a second accent or use status colours as decoration.", "Don't add testimonials, user counts or company logos that do not exist.", "Don't copy text, icons, artwork or code from reference sites."]
+    "rules": [
+      {
+        "name": "The Status-Only Rule",
+        "body": "Red, amber and green appear only where they report risk or session state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "The serif italic is the second line of a heading. It is never used for body text, buttons or labels.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do show the product with legible HTML views and demo data.",
+      "Do mark anything not yet built.",
+      "Do keep a visible focus ring on every control."
+    ],
+    "donts": [
+      "Don't add a second accent or use status colours as decoration.",
+      "Don't add testimonials, user counts or company logos that do not exist.",
+      "Don't copy text, icons, artwork or code from reference sites."
+    ]
   }
 }

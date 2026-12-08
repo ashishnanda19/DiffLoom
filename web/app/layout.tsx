@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/site/Footer";
-import { Announcement, Nav } from "@/components/site/Header";
+import { MotionToggle } from "@/components/motion/MotionToggle";
+import { Announcement } from "@/components/site/Header";
+import { Nav } from "@/components/site/Nav";
 import { site, siteUrl } from "@/lib/site.config";
 import "./globals.css";
 
@@ -35,8 +37,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <Announcement />
         <Nav />
-        <main id="main">{children}</main>
+        <main id="main" className="overflow-x-clip pt-[84px]">
+          {children}
+        </main>
         <Footer />
+        <MotionToggle />
       </body>
     </html>
   );

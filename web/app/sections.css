@@ -1,0 +1,349 @@
+/* Per-section motion. */
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-chip);
+}
+
+/* The serif line of a heading is written in from the left as it arrives. */
+[data-reveal="pending"] .serif-line {
+  clip-path: inset(-10% 100% -20% -5%);
+}
+[data-reveal="done"] .serif-line {
+  clip-path: inset(-10% -8% -20% -5%);
+  transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1) 250ms;
+}
+
+.spot {
+  position: relative;
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease-out,
+    box-shadow 300ms ease-out;
+}
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 70, 229, 0.11), transparent 70%);
+}
+.spot:hover {
+  transform: translateY(-5px);
+  border-color: rgba(79, 70, 229, 0.38);
+  box-shadow: 0 30px 70px rgba(79, 70, 229, 0.17);
+}
+.spot:hover::after {
+  opacity: 1;
+}
+
+.shimmer {
+  display: block;
+  background: linear-gradient(90deg, #e4e7ef 25%, #c7d2fe 50%, #e4e7ef 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Review window */
+.tab-fill {
+  transform-origin: left;
+  animation: tab-fill linear both;
+}
+@keyframes tab-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.panel {
+  transition:
+    opacity 350ms ease-out,
+    visibility 350ms;
+}
+.panel[data-active="true"] .row-in {
+  animation: row-in 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.panel[data-active="true"] .flag-line {
+  animation:
+    row-in 560ms cubic-bezier(0.16, 1, 0.3, 1) backwards,
+    flag-pulse 2.2s ease-in-out 1s infinite;
+}
+[data-reveal="pending"] .panel .row-in {
+  animation: none;
+  opacity: 0;
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+@keyframes flag-pulse {
+  50% {
+    outline-color: transparent;
+  }
+}
+
+/* Comparison: rows arrive in order, then their ticks draw. */
+.tick path {
+  stroke-dasharray: 24;
+}
+[data-reveal="pending"] .cmp-row {
+  opacity: 0;
+  transform: translateY(14px);
+}
+[data-reveal="pending"] .tick path {
+  stroke-dashoffset: 24;
+}
+[data-reveal="done"] .cmp-row {
+  transition:
+    opacity 500ms ease-out,
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal="done"] .tick path {
+  transition: stroke-dashoffset 600ms ease-out 400ms;
+}
+[data-reveal="done"] .cmp-row:nth-child(2) .tick path {
+  transition-delay: 510ms;
+}
+[data-reveal="done"] .cmp-row:nth-child(3) .tick path {
+  transition-delay: 620ms;
+}
+[data-reveal="done"] .cmp-row:nth-child(4) .tick path {
+  transition-delay: 730ms;
+}
+[data-reveal="done"] .cmp-row:nth-child(5) .tick path {
+  transition-delay: 840ms;
+}
+[data-reveal="done"] .cmp-row:nth-child(6) .tick path {
+  transition-delay: 950ms;
+}
+[data-reveal="done"] .cmp-row:nth-child(7) .tick path {
+  transition-delay: 1060ms;
+}
+
+/* How it works */
+.step-line {
+  transform-origin: left;
+}
+[data-reveal="pending"] .step-line {
+  transform: scaleX(0);
+}
+[data-reveal="done"] .step-line {
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1) 200ms;
+}
+.step-runner {
+  opacity: 0;
+  animation: runner 4.5s ease-in-out infinite;
+}
+@keyframes runner {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  8%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+.install-drag {
+  animation: drag 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes drag {
+  0%,
+  12% {
+    transform: none;
+    opacity: 1;
+  }
+  48% {
+    transform: translate(100px, 0) scale(0.6);
+    opacity: 1;
+  }
+  58% {
+    transform: translate(108px, 4px) scale(0.45);
+    opacity: 0;
+  }
+  70% {
+    transform: none;
+    opacity: 0;
+  }
+  82%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.install-folder {
+  animation: receive 5s ease-out infinite;
+}
+@keyframes receive {
+  0%,
+  46%,
+  72%,
+  100% {
+    transform: none;
+  }
+  58% {
+    transform: scale(1.12);
+  }
+}
+
+/* A light travelling round a card's edge. */
+@property --turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.orbit-ring,
+.price-ring {
+  padding: 2px;
+  border-radius: 26px;
+  background: conic-gradient(from var(--turn), transparent 0 55%, rgba(79, 70, 229, 0.9) 74%, #a5b4fc 82%, transparent 94%);
+  animation: orbit 5s linear infinite;
+}
+@keyframes orbit {
+  to {
+    --turn: 360deg;
+  }
+}
+[data-reveal="pending"] .price-row {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+[data-reveal="done"] .price-row {
+  transition:
+    opacity 450ms ease-out,
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Privacy: the one packet that can leave. */
+.send-packet {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: send-down 1.8s ease-in-out infinite;
+}
+@keyframes send-down {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@media (min-width: 768px) {
+  .send-packet {
+    top: 50%;
+    animation-name: send-across;
+  }
+  @keyframes send-across {
+    0% {
+      left: 0%;
+      opacity: 0;
+    }
+    15%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+}
+
+/* Smooth FAQ, where the browser can animate the answer's height. */
+@supports selector(::details-content) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+  .faq::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 350ms cubic-bezier(0.16, 1, 0.3, 1),
+      content-visibility 350ms allow-discrete;
+  }
+  .faq[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Closing stage */
+.loom-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(70% 70% at 50% 30%, #000, transparent);
+}
+.loom-float {
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.loom-ring {
+  border: 2px solid rgba(165, 180, 252, 0.7);
+  opacity: 0;
+  animation: ring-out 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ring-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+.strike {
+  stroke-dasharray: 1;
+}
+[data-reveal="pending"] .strike {
+  stroke-dashoffset: 1;
+}
+[data-reveal="done"] .strike {
+  transition: stroke-dashoffset 700ms cubic-bezier(0.65, 0, 0.35, 1) 1.3s;
+}
+.btn-ghost {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Footer wordmark */
+.wordmark {
+  font-size: clamp(76px, 19vw, 250px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  color: #eceef6;
+  user-select: none;
+}

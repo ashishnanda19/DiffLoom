@@ -12,9 +12,9 @@ const items: TabItem[] = [
 
 export function Tour() {
   return (
-    <section id="tour" aria-labelledby="tour-title" className="section">
+    <section id="review" aria-labelledby="review-title" className="section">
       <div className="shell">
-        <SectionHeading id="tour-title" eyebrow="A look inside" first="A review window" second="for the whole change." />
+        <SectionHeading id="review-title" eyebrow="A look inside" first="A review window" second="for the whole change." />
         <Reveal>
           <Tabs items={items} label="Parts of the review window" />
         </Reveal>

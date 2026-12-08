@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-/** Fade and rise once when scrolled into view. Without script, content just shows. */
-export function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+type Props = { children: ReactNode; className?: string; from?: "up" | "left" | "right" | "scale"; delay?: number };
+
+/** Moves into place once when scrolled into view. Without script, content just shows. */
+export function Reveal({ children, className = "", from = "up", delay = 0 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export function Reveal({ children, className = "" }: { children: ReactNode; clas
   }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} data-from={from} style={{ "--reveal-delay": `${delay}ms` } as CSSProperties} className={className}>
       {children}
     </div>
   );

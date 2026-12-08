@@ -4,7 +4,7 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 
 | Phase | State |
 | --- | --- |
-| W: Landing page | Built 2026-12-09, revised after the owner's first review. Not deployed. |
+| W: Landing page | Built 2026-12-09, revised after the owner's two reviews. Not deployed. |
 | 0 onwards | Not started |
 
 ## Phase W: Landing page
@@ -16,15 +16,18 @@ Design record: `DESIGN.md`. How to run: `web/README.md`.
 ### Check results
 
 - Lint, type check and build pass.
-- Playwright smoke tests: 22 passed, 0 failed.
+- Playwright tests: 29 passed, 0 failed.
 - Screenshots at 375, 768 and 1440: `web/screenshots/` (not committed;
   `npm run screenshots` rebuilds them). No horizontal overflow.
 - Lighthouse, performance / accessibility / best practices / SEO:
 
 | Page | Mobile | Desktop |
 | --- | --- | --- |
-| `/` | 93 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
-| `/download` | 98 / 100 / 100 / 100 | 100 / 100 / 100 / 100 |
+| `/` | 93 / 97 / 100 / 100 | 100 / 97 / 100 / 100 |
+| `/download` | 98 / 96 / 100 / 100 | 100 / 96 / 100 / 100 |
+
+The accessibility points lost are contrast on the faded footer wordmark, which is
+decoration and hidden from screen readers.
 
 The first Lighthouse run scored 64 for mobile performance on `/` (3,330 ms of blocking
 time). Later runs, including 7 cold ones, scored 93 or more. Treated as a one-off.
@@ -37,6 +40,17 @@ time). Later runs, including 7 cold ones, scored 93 or more. Treated as a one-of
   step buttons (`web/components/mockups/hero/`).
 - Announcement and build line read "Early access is on the way" and "First build coming soon".
 
+### Changes from the owner's second review
+
+- Navigation rebuilt as a floating glass bar with a sliding highlight, progress line and
+  phone menu. "Tour" is now "Review window" (`/#review`).
+- Feature, problem, setup and privacy pictures animate to show what happens. The review
+  tabs turn by themselves until touched.
+- Closing box rebuilt: agent threads weaving into the mark, headline strike-through.
+- Added a hero backdrop, a ticker of the planned risk rules, section reveals and a large
+  footer wordmark.
+- One "Pause animations" switch; reduced motion removes all animation.
+
 ### Departures from the plan
 
 - Tour heading is "A review window / for the whole change." The plan's second line
@@ -48,6 +62,8 @@ time). Later runs, including 7 cold ones, scored 93 or more. Treated as a one-of
 - `/download` stores nothing; the email field opens the visitor's mail app.
 - Copy the plan did not give (card sentences, captions, FAQ answers, footer line) is new.
 - `next.config.ts` stops `next dev` writing agent instruction files into the repo.
+- Phones get a menu button; the plan had only logo and Download there.
+- The rule ticker is not one of the plan's sections.
 
 ### Open before launch
 
@@ -55,7 +71,9 @@ time). Later runs, including 7 cold ones, scored 93 or more. Treated as a one-of
 - Check Anthropic's and OpenAI's brand guidelines for the marks.
 - Privacy and terms are drafts and need legal review.
 - "Your code never leaves your Mac." is absolute, but the optional AI review sends a diff.
-- Tested in Chromium only. The mail app opening was not verified.
+- Tested in Chromium only, with no physical phone. Motion was judged from captured frames.
+- No independent design or motion review was run.
+- The mail app opening was not verified.
 
 ## Before Phase 0
 

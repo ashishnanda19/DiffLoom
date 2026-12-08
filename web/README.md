@@ -15,7 +15,7 @@ npm run dev          # http://localhost:3000, or the next free port it prints
 npm run lint
 npm run typecheck
 npm run build
-npm test             # Playwright smoke tests; needs a build first
+npm test             # Playwright tests; needs a build first
 npm run screenshots  # writes screenshots/ at 375, 768 and 1440
 npm run lighthouse   # fails below 90 / 95 / 95 / 95
 ```
@@ -32,7 +32,11 @@ npm run lighthouse   # fails below 90 / 95 / 95 / 95
 | FAQ | `lib/faq.ts` |
 | Hero walkthrough timing and captions | `components/mockups/hero/timeline.ts` |
 | Agent marks | `public/logos/` |
+| Animations | `components/motion/fx.css`, `app/chrome.css`, `app/sections.css` |
 | Colours, radii, shadows | `app/globals.css` |
+
+If `npm run dev` keeps reporting a stylesheet it cannot resolve although the file exists,
+stop it, delete `.next/dev` and start it again.
 
 ## Before deploying
 

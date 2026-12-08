@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { setMotion, useInView, useMotion } from "../../motion/motionStore";
 import { at, beats, stepRest, stepStart } from "./timeline";
 
 /**
@@ -9,9 +10,12 @@ import { at, beats, stepRest, stepStart } from "./timeline";
  */
 export function useTimeline(stage: RefObject<HTMLElement | null>) {
   const [state, setState] = useState({ beat: 0, loop: 0, jumped: false });
-  const [playing, setPlaying] = useState(false);
-  const [onScreen, setOnScreen] = useState(false);
+  const [wanted, setWanted] = useState(false);
+  const motionOn = useMotion();
+  const onScreen = useInView(stage) ?? false;
   const left = useRef<{ key: string; ms: number } | null>(null);
+  // The demo's own button and the page-wide switch both have to agree.
+  const playing = wanted && motionOn;
   const running = playing && onScreen;
 
   useEffect(() => {
@@ -19,30 +23,10 @@ export function useTimeline(stage: RefObject<HTMLElement | null>) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const frame = requestAnimationFrame(() => {
       if (reduced) setState({ beat: at.flagged, loop: 0, jumped: true });
-      else setPlaying(true);
+      else setWanted(true);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
-
-  useEffect(() => {
-    const el = stage.current;
-    if (!el) return;
-    let visible = false;
-    const update = () => setOnScreen(visible && !document.hidden);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        update();
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(el);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", update);
-    };
-  }, [stage]);
 
   useEffect(() => {
     if (!running) return;
@@ -66,5 +50,11 @@ export function useTimeline(stage: RefObject<HTMLElement | null>) {
     setState(({ loop }) => ({ beat: playing ? stepStart[step] : stepRest[step], loop: loop + 1, jumped: !playing }));
   }
 
-  return { ...state, playing, running, jump, toggle: () => setPlaying((value) => !value) };
+  function toggle() {
+    if (motionOn) return setWanted((value) => !value);
+    setMotion(true);
+    setWanted(true);
+  }
+
+  return { ...state, playing, running, jump, toggle };
 }

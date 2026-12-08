@@ -120,8 +120,8 @@ around them.
 **Key Characteristics:**
 - Cool off-white ground, deep ink, one indigo accent.
 - Two-voice headings: heavy Inter, then an italic serif line.
-- Soft, deep shadows and generous corners. Dark windows for terminals and the nav.
-- Motion is short and happens once.
+- Soft, deep shadows and generous corners. Dark windows for terminals and the closing stage.
+- Pictures move to explain what happens, and one switch stops them all.
 
 ## Colors
 
@@ -135,7 +135,7 @@ A cool neutral field with a single accent and a separate set of status hues.
 - **Cool paper** (`bg`): page ground and the inner panels of cards.
 - **White** (`surface`): cards and popovers.
 - **Ink** (`ink`), **Slate** (`muted`), **Hairline** (`line`): text, secondary text, borders.
-- **Night** (`dark`): the nav pill, terminals and the privacy block.
+- **Night** (`dark`): terminals and the closing stage.
 
 ### Status
 - **Red, amber, green**: dots and fills for risk and session state. Their `-ink` shades
@@ -143,7 +143,7 @@ A cool neutral field with a single accent and a separate set of status hues.
 
 ### Named Rules
 **The Status-Only Rule.** Red, amber and green appear only where they report risk or
-session state. Window buttons stay grey.
+session state. Window buttons stay grey, and decorative live dots are indigo.
 
 ## Typography
 
@@ -154,7 +154,7 @@ session state. Window buttons stay grey.
 - **Headline**: section headings, each followed by its serif line.
 - **Title**: card and plan names.
 - **Body / body-small**: prose, capped near 36 to 44rem; `text-wrap: pretty`.
-- **Label**: the uppercase eyebrow above a section heading.
+- **Label**: the uppercase eyebrow, in a white pill with an indigo dot, above a section heading.
 - **Code**: terminals, file names and diffs.
 
 ### Named Rules
@@ -167,8 +167,8 @@ One centred column, 1168px including gutters (16px on phones, 24px from 640px). 
 are 72px apart in padding on phones and 120px from 768px. Section headings are centred.
 Features use a 12-column bento from 1024px (8+4, 4+4+4, 4+8), two columns from 768px,
 one on phones, with 12px gaps. Thread lines around the hero popover appear from 1200px;
-below that the terminals stack under the popover. The nav shows only logo and Download
-below 1024px. No page scrolls sideways at 375px.
+below that the terminals stack under the popover. Below 1024px the nav links move behind
+a menu button beside Download. No page scrolls sideways at 375px.
 
 ## Elevation & Depth
 
@@ -183,8 +183,7 @@ Hybrid: tonal layering (paper, white, paper again inside a card) plus soft shado
 ## Shapes
 
 Cards are 24px, inner panels 16px, and every button, tag, chip and tab is a full pill.
-The nav is a dark shape attached to the top edge with only its bottom corners rounded.
-Borders are 1px hairlines.
+The nav is a pill that floats 12px below the top edge. Borders are 1px hairlines.
 
 ## Components
 
@@ -202,13 +201,17 @@ the product view. Feature cards lift 4px on hover.
 
 ### Tabs
 A pill track with a white selected pill. Arrow, Home and End keys move. Panels share one
-grid cell and cross-fade in 300ms, so the height never jumps.
+grid cell and cross-fade in 300ms, so the height never jumps. While on screen they turn
+every 5s, with a line filling the selected tab, until the visitor focuses or clicks one.
 
 ### Inputs
 Pill, 48px high, grey border that turns red when invalid, with the message underneath.
 
 ### Navigation
-Dark pill, 14px links at 72% white that brighten on a faint fill. Focus rings turn white.
+A floating glass pill: logo, 14px slate links, Download. On scroll it narrows from 1120px to
+900px and its shadow deepens. A tint highlight slides to the hovered or current section, a
+2px line shows reading progress, and the logo turns on hover. The phone menu drops under
+the bar, closes on Escape, and holds the pause control below 640px.
 
 ### Product windows
 Dark terminals with grey window buttons and the agent's own mark; a white popover with
@@ -226,8 +229,24 @@ threads, and rows land as they arrive. It has Pause, five step buttons with prog
 a caption. It waits while off screen. With reduced motion it rests on the flagged review
 and does not start by itself.
 
+### Closing stage
+A dark stage with drifting indigo and blue light and a dot grid. Agent tiles float at the
+sides (above, on phones) and send pulses along threads into the mark. The headline strikes
+through "terminals."
+
 ### Motion
-Sections fade and rise 16px once, 400ms. Content is visible without script.
+Motion explains: files gather into a group, a flag appears, a revert leaves a backup, one
+diff leaves only when AI review is switched on. Around that, quieter movement: section
+reveals, backdrop light, a rule ticker, drawn underlines, rotating borders.
+
+- **Resting is finished.** An element's un-animated style is the completed picture, so
+  pausing, reduced motion and no script all show something whole. Add motion as keyframes
+  from a starting state, never by hiding the resting state.
+- **Only on screen.** `<Motion>` pauses everything inside it while out of view.
+- **One switch.** "Pause animations" (bottom right; in the menu on phones) stops every
+  animation. The nav progress line stays, since the visitor's own scroll drives it.
+- **Reduced motion** removes every animation and the switch.
+- CSS and IntersectionObserver only; no animation library.
 
 ## Do's and Don'ts
 

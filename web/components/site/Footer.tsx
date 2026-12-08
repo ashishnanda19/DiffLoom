@@ -11,7 +11,7 @@ const linkClass = "inline-block py-1 text-[14px] text-muted hover:text-ink hover
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-surface">
+    <footer className="overflow-hidden border-t border-line bg-surface">
       <div className="shell grid gap-10 py-14 sm:grid-cols-[1fr_auto_auto] sm:gap-16">
         <div>
           <p className="flex items-center gap-2.5 font-semibold">
@@ -62,6 +62,9 @@ export function Footer() {
           </p>
         </div>
       </div>
+      <p aria-hidden="true" className="wordmark mt-2 pb-6 text-center">
+        {site.name}
+      </p>
     </footer>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DownloadForm } from "@/components/DownloadForm";
+import { HeroBackdrop } from "@/components/sections/HeroBackdrop";
 import { DownloadIcon } from "@/components/ui/icons";
 import { LogoMark } from "@/components/ui/Logo";
 import { site } from "@/lib/site.config";
@@ -59,12 +60,15 @@ function NotReady() {
 export default function DownloadPage() {
   const url: string = site.downloadUrl;
   return (
-    <div className="shell max-w-[720px] py-[72px] md:py-[104px]">
+    <div className="relative isolate">
+      <HeroBackdrop />
+      <div className="shell max-w-[720px] py-12 md:py-20">
       <div className="card px-5 py-10 text-center sm:px-12 sm:py-14">
-        <span className="inline-block rounded-[18px] shadow-chip">
+        <span className="loom-float inline-block rounded-[18px] shadow-chip">
           <LogoMark size={64} />
         </span>
         {url ? <Ready url={url} /> : <NotReady />}
+      </div>
       </div>
     </div>
   );

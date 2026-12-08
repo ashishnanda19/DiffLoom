@@ -31,7 +31,7 @@ function Value({ cell, ours }: { cell: Cell; ours: boolean }) {
   return (
     <>
       <span className={`mx-auto grid size-6 place-items-center rounded-full ${ours && cell.mark === "yes" ? "bg-accent text-white" : style}`}>
-        <Icon size={14} />
+        <Icon size={14} className={ours ? "tick" : undefined} />
         <span className="sr-only">{label}</span>
       </span>
       {cell.note ? (
@@ -48,7 +48,7 @@ export function Comparison() {
     <section aria-labelledby="compare-title" className="section">
       <div className="shell">
         <SectionHeading id="compare-title" eyebrow="Don't I already have this?" first="Isn't this just" second="git diff?" />
-        <Reveal>
+        <Reveal from="scale">
           <div className="card overflow-hidden">
             {/* On small screens each row stacks; explicit roles keep it a table. */}
             <table role="table" className="block w-full md:table md:table-fixed">
@@ -67,8 +67,8 @@ export function Comparison() {
                 </tr>
               </thead>
               <tbody role="rowgroup" className="block md:table-row-group">
-                {rows.map((row) => (
-                  <tr key={row.label} role="row" className="grid grid-cols-3 border-b border-line last:border-0 md:table-row">
+                {rows.map((row, n) => (
+                  <tr key={row.label} role="row" style={{ transitionDelay: `${n * 110}ms` }} className="cmp-row grid grid-cols-3 border-b border-line last:border-0 md:table-row">
                     <th role="rowheader" scope="row" className="col-span-3 px-4 pt-4 pb-2 text-left text-[14px] font-semibold md:px-6 md:py-4">
                       {row.label}
                     </th>

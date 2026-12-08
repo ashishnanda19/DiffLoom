@@ -11,10 +11,10 @@ export function Faq() {
         <Reveal>
           <div className="card divide-y divide-line px-5 sm:px-7">
             {faq.map((item) => (
-              <details key={item.q} className="group">
-                <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-4 text-[16px] font-semibold">
+              <details key={item.q} className="faq group">
+                <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-4 text-[16px] font-semibold transition-colors hover:text-accent">
                   {item.q}
-                  <PlusIcon className="shrink-0 text-muted transition-transform duration-200 group-open:rotate-45" />
+                  <PlusIcon className="shrink-0 text-muted transition-transform duration-300 group-open:rotate-45 group-open:text-accent" />
                 </summary>
                 <p className="max-w-[62ch] pb-5 text-[15px] leading-7 text-muted">{item.a}</p>
               </details>

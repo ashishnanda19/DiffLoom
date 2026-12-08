@@ -1,0 +1,511 @@
+/*
+ * Looping product animations. Every element's resting style is the finished picture, so
+ * with reduced motion (animation: none) each view still reads correctly. Elements share a
+ * cycle length and are offset with --d.
+ */
+/* Off screen: hold still. Switched off by the visitor: show every picture finished. */
+[data-live="false"] *,
+[data-live="false"] *::before,
+[data-live="false"] *::after {
+  animation-play-state: paused !important;
+}
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+}
+
+.fx-pop,
+.fx-side,
+.fx-grow,
+.fx-draw,
+.fx-type,
+.fx-wipe,
+.fx-ring,
+.fx-cursor,
+.fx-press,
+.fx-after,
+.fx-gone,
+.fx-scan,
+.fx-gather,
+.fx-hop,
+.fx-travel,
+.fx-march,
+.fx-late,
+.fx-draw-late,
+.fx-grow-late,
+.fx-s1,
+.fx-s2,
+.fx-s3,
+.fx-wait {
+  animation-duration: var(--cycle, 8s);
+  animation-delay: var(--d, 0s);
+  animation-iteration-count: infinite;
+  animation-fill-mode: backwards;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fx-pop {
+  animation-name: fx-pop;
+}
+.fx-side {
+  animation-name: fx-side;
+}
+.fx-grow {
+  animation-name: fx-grow;
+  transform-origin: left;
+}
+.fx-draw {
+  animation-name: fx-draw;
+  stroke-dasharray: 1;
+}
+.fx-type {
+  animation-name: fx-type;
+  animation-timing-function: steps(24, end);
+}
+.fx-wipe {
+  animation-name: fx-wipe;
+  animation-timing-function: linear;
+}
+.fx-ring {
+  animation-name: fx-ring;
+}
+.fx-cursor {
+  animation-name: fx-cursor;
+  opacity: 0;
+}
+.fx-press {
+  animation-name: fx-press;
+}
+.fx-after {
+  animation-name: fx-after;
+}
+.fx-gone {
+  animation-name: fx-gone;
+}
+.fx-scan {
+  animation-name: fx-scan;
+  opacity: 0;
+}
+.fx-gather {
+  animation-name: fx-gather;
+}
+.fx-hop {
+  animation-name: fx-hop;
+  opacity: 0;
+}
+.fx-travel {
+  animation-name: fx-travel;
+  animation-timing-function: ease-in-out;
+  opacity: 0;
+}
+.fx-march {
+  animation-name: fx-march;
+}
+
+/* Steps of one story share the cycle, so they stay in order on every loop. */
+.fx-late {
+  animation-name: fx-late;
+}
+.fx-draw-late {
+  animation-name: fx-draw-late;
+  stroke-dasharray: 1;
+}
+.fx-grow-late {
+  animation-name: fx-grow-late;
+  transform-origin: left;
+}
+.fx-s1 {
+  animation-name: fx-s1;
+  opacity: 0;
+}
+.fx-s2 {
+  animation-name: fx-s2;
+  opacity: 0;
+}
+.fx-s3 {
+  animation-name: fx-s3;
+}
+
+@keyframes fx-late {
+  0%,
+  33% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  40%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fx-draw-late {
+  0%,
+  28% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  42%,
+  90% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  95%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes fx-grow-late {
+  0%,
+  16% {
+    transform: scaleX(0);
+  }
+  32%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes fx-s1 {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  22% {
+    opacity: 1;
+  }
+  26%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fx-s2 {
+  0%,
+  26% {
+    opacity: 0;
+  }
+  30%,
+  54% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fx-s3 {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  62%,
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.fx-wait {
+  animation-name: fx-wait;
+  opacity: 0;
+}
+@keyframes fx-wait {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  30% {
+    opacity: 1;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fx-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  7%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes fx-side {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  8%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fx-grow {
+  0% {
+    transform: scaleX(0);
+  }
+  18%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes fx-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  16%,
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  95%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes fx-type {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  12%,
+  90% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fx-wipe {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  20%,
+  90% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fx-ring {
+  0%,
+  10% {
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0);
+  }
+  14% {
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.55);
+  }
+  30%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(229, 72, 77, 0);
+  }
+}
+@keyframes fx-cursor {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translate(-90px, 46px);
+  }
+  13% {
+    opacity: 1;
+  }
+  28% {
+    transform: translate(0, 0);
+  }
+  31% {
+    transform: translate(0, 0) scale(0.82);
+  }
+  35%,
+  50% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  58%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+@keyframes fx-press {
+  0%,
+  29% {
+    transform: scale(1);
+  }
+  32% {
+    transform: scale(0.9);
+  }
+  37%,
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes fx-after {
+  0%,
+  33% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  40%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes fx-gone {
+  0%,
+  33% {
+    opacity: 1;
+  }
+  40%,
+  88% {
+    opacity: 0.35;
+  }
+  95%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes fx-scan {
+  0% {
+    opacity: 0;
+    top: 6%;
+  }
+  4%,
+  34% {
+    opacity: 1;
+  }
+  38%,
+  100% {
+    opacity: 0;
+    top: 92%;
+  }
+}
+/* Starts scattered at (--x, --y) and settles into place. */
+@keyframes fx-gather {
+  0%,
+  8% {
+    transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+  }
+  30%,
+  90% {
+    transform: none;
+  }
+  100% {
+    transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+  }
+}
+/* A marker that visits three stacked windows in turn. */
+@keyframes fx-hop {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  6%,
+  28% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  36%,
+  60% {
+    opacity: 1;
+    transform: translateY(calc(100% + 12px));
+  }
+  68%,
+  92% {
+    opacity: 1;
+    transform: translateY(calc(200% + 24px));
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(200% + 24px));
+  }
+}
+@keyframes fx-travel {
+  0%,
+  22% {
+    opacity: 0;
+    left: var(--from-x, 0%);
+    top: var(--from-y, 0%);
+  }
+  26% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 1;
+  }
+  48%,
+  100% {
+    opacity: 0;
+    left: var(--to-x, 100%);
+    top: var(--to-y, 0%);
+  }
+}
+/* A session card walking from Working to Needs you to Done. */
+@keyframes fx-march {
+  0%,
+  18% {
+    transform: translateX(0);
+  }
+  28%,
+  50% {
+    transform: translateX(calc(100% + 8px));
+  }
+  60%,
+  92% {
+    transform: translateX(calc(200% + 16px));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}

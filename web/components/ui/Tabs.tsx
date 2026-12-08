@@ -1,16 +1,36 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useInView, useMotion, useReducedMotion } from "../motion/motionStore";
 
 export type TabItem = { id: string; label: string; caption: string; panel: ReactNode };
 
+const turn = 5000;
+
 /**
- * Tabs with arrow, Home and End keys. Panels share one grid cell, so the height stays
- * steady and switching cross-fades.
+ * Tabs with arrow, Home and End keys. Until the visitor touches them they turn over by
+ * themselves. Panels share one grid cell, so the height stays steady.
  */
 export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
   const [active, setActive] = useState(0);
+  const [auto, setAuto] = useState(true);
+  const root = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const inView = useInView(root, 0.35);
+  const motionOn = useMotion();
+  const reduced = useReducedMotion();
+  const turning = auto && motionOn && !reduced && Boolean(inView);
+
+  useEffect(() => {
+    if (!turning) return;
+    const timer = window.setTimeout(() => setActive((now) => (now + 1) % items.length), turn);
+    return () => window.clearTimeout(timer);
+  }, [turning, active, items.length]);
+
+  function choose(index: number) {
+    setAuto(false);
+    setActive(index);
+  }
 
   function onKeyDown(event: KeyboardEvent) {
     const moves: Record<string, number> = {
@@ -22,13 +42,19 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
     const next = moves[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    setActive(next);
+    choose(next);
     buttons.current[next]?.focus();
   }
 
   return (
-    <div>
-      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="mx-auto mb-7 flex w-fit max-w-full gap-1 rounded-full border border-line bg-[#eceef5] p-1">
+    <div ref={root} data-turning={turning}>
+      <div
+        role="tablist"
+        aria-label={label}
+        onKeyDown={onKeyDown}
+        onFocus={() => setAuto(false)}
+        className="mx-auto mb-7 flex w-fit max-w-full gap-1 rounded-full border border-line bg-[#eceef5] p-1"
+      >
         {items.map((item, i) => (
           <button
             key={item.id}
@@ -41,10 +67,13 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
             aria-selected={i === active}
             aria-controls={`panel-${item.id}`}
             tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-            className={`min-h-10 cursor-pointer rounded-full px-3.5 text-[14px] font-semibold transition-colors sm:px-5 ${i === active ? "bg-surface text-ink shadow-chip" : "text-muted hover:text-ink"}`}
+            onClick={() => choose(i)}
+            className={`relative min-h-10 cursor-pointer overflow-hidden rounded-full px-3.5 text-[14px] font-semibold transition-colors sm:px-5 ${i === active ? "bg-surface text-ink shadow-chip" : "text-muted hover:text-ink"}`}
           >
             {item.label}
+            {i === active && turning ? (
+              <span aria-hidden="true" className="tab-fill absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-accent" style={{ animationDuration: `${turn}ms` } as CSSProperties} />
+            ) : null}
           </button>
         ))}
       </div>
@@ -56,13 +85,15 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
             id={`panel-${item.id}`}
             aria-labelledby={`tab-${item.id}`}
             tabIndex={i === active ? 0 : -1}
-            className={`col-start-1 row-start-1 min-w-0 rounded-card transition-[opacity,visibility] duration-300 ${i === active ? "visible opacity-100" : "invisible opacity-0"}`}
+            data-active={i === active}
+            className={`panel col-start-1 row-start-1 min-w-0 rounded-card ${i === active ? "visible opacity-100" : "invisible opacity-0"}`}
           >
             {item.panel}
           </div>
         ))}
       </div>
-      <p aria-live="polite" className="mx-auto mt-5 max-w-[44rem] text-center text-[15px] text-muted">
+      {/* Announced only when the visitor is the one changing it. */}
+      <p aria-live={auto ? "off" : "polite"} className="mx-auto mt-5 max-w-[44rem] text-center text-[15px] text-muted">
         {items[active].caption}
       </p>
     </div>

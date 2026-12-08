@@ -118,13 +118,14 @@ for (const width of [375, 768, 1440]) {
   });
 }
 
-test("mobile navigation shows only the logo and Download", async ({ page }) => {
+test("mobile navigation keeps the links behind a menu button", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(nav.getByRole("link", { name: "Diffloom" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "Download" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "Features" })).toBeHidden();
+  await expect(nav.getByRole("button", { name: "Open menu" })).toBeVisible();
 });
 
 test("sections fade in on scroll and none stays hidden", async ({ page }) => {

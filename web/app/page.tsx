@@ -8,6 +8,7 @@ import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Pricing } from "@/components/sections/Pricing";
 import { PrivacyBlock } from "@/components/sections/PrivacyBlock";
 import { Problem } from "@/components/sections/Problem";
+import { RuleTicker } from "@/components/sections/RuleTicker";
 import { Tour } from "@/components/sections/Tour";
 import { site, siteUrl } from "@/lib/site.config";
 
@@ -30,6 +31,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Hero />
+      <RuleTicker />
       <Problem />
       <Features />
       <Tour />

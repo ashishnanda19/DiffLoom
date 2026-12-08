@@ -23,5 +23,7 @@ FIRST VIEWPORT: centred pill, two-line headline up to 96px, one sentence, Downlo
 See how it works, then a wide desktop scene starting above the fold: menu bar badge,
 walkthrough that plays the process: sharp terminals with agent marks, files travelling
 threads into the popover, grouping, the flagged clash, the fix sent back.
+MOTION (owner, second review): the whole page should feel animated, with pictures that
+explain by moving. Rules in DESIGN.md under Motion.
 FORM: seed: none (pinned) "Use only the original copy, colours and components specified below."
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
 import { AiReviewMock, RevertMock, SendBackMock } from "../mockups/bento/Actions";
 import { GroupedMock, OverlapMock, RiskMock, SessionsMock } from "../mockups/bento/Overview";
+import { Motion } from "../motion/Motion";
+import { Spotlight } from "../motion/Spotlight";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Tag } from "../ui/Tag";
@@ -59,12 +61,14 @@ export function Features() {
     <section id="features" aria-labelledby="features-title" className="section">
       <div className="shell">
         <SectionHeading id="features-title" eyebrow="Features" first="Know what your agents changed." second="Without opening every terminal." />
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-12">
-          {cards.map(({ title, body, Mock, span, optional, grows }) => (
-            <Reveal key={title} className={span}>
-              <article className="card flex h-full flex-col p-2 transition-transform duration-200 ease-out hover:-translate-y-1">
+        <Spotlight className="grid gap-3 md:grid-cols-2 lg:grid-cols-12">
+          {cards.map(({ title, body, Mock, span, optional, grows }, i) => (
+            <Reveal key={title} className={span} from="scale" delay={(i % 3) * 90}>
+              <article className="spot card flex h-full flex-col p-2">
                 <div role="presentation" aria-hidden="true" className={`overflow-hidden rounded-panel bg-bg ${grows ? "min-h-[232px] py-4 sm:h-[232px] sm:py-0" : "h-[232px]"}`}>
-                  <Mock />
+                  <Motion className="h-full">
+                    <Mock />
+                  </Motion>
                 </div>
                 <div className="px-3.5 pt-4 pb-3">
                   <h3 className="flex flex-wrap items-center gap-2 text-[17px] font-semibold tracking-[-0.01em]">
@@ -76,7 +80,7 @@ export function Features() {
               </article>
             </Reveal>
           ))}
-        </div>
+        </Spotlight>
       </div>
     </section>
   );
