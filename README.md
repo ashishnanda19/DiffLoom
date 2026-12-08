@@ -3,9 +3,6 @@
 A macOS menu bar app that gathers what your Claude Code and Codex sessions changed into
 one review.
 
-> In development. This repository holds the [landing page](web/) and the
-> [specification](docs/SPEC.md). The app itself is not built yet.
-
 When several coding agents work at once, each can be right on its own while nobody checks
 their changes against each other. Diffloom is for that check: one review, instead of a
 `git diff` in every terminal.
