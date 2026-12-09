@@ -132,7 +132,8 @@ Before Xcode was installed, `swift test` failed on the Command Line Tools alone
 
 - Nothing stops two copies of the app running (Xcode's Run beside an opened build). It
   matters from Phase 1, when each copy would write the listener's port and token.
-- No app icon. The bundle id is the plan's placeholder, `com.example.diffloom`.
+- The bundle id is the plan's placeholder, `com.example.diffloom`.
+- Opening the app from Spotlight or Finder shows nothing: it lives only in the menu bar.
 - The popover's message and Quit button were not confirmed by eye.
 
 ### Try it
