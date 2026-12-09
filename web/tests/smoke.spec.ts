@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { faq } from "../lib/faq";
 import { site } from "../lib/site.config";
 
 function collectErrors(page: Page) {
@@ -80,7 +81,7 @@ test("tabs work by keyboard", async ({ page }) => {
 test("accordion works by keyboard", async ({ page }) => {
   await page.goto("/");
   const items = page.locator("#faq details");
-  await expect(items).toHaveCount(9);
+  await expect(items).toHaveCount(faq.length);
   await items.first().locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(items.first()).toHaveAttribute("open", "");

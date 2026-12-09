@@ -17,6 +17,13 @@ const firstOpen = [
   "Connect Claude Code. You see the exact change to its settings before it is written.",
 ];
 
+const openAnyway = [
+  "Open Diffloom. When macOS shows the warning, click Done (not Move to Trash).",
+  "Open System Settings, then Privacy & Security, and scroll down to Security.",
+  "Next to \u201cDiffloom was blocked to protect your Mac\u201d, click Open Anyway.",
+  "Confirm with your password or Touch ID, then click Open Anyway once more.",
+];
+
 function Ready({ url }: { url: string }) {
   return (
     <>
@@ -32,6 +39,23 @@ function Ready({ url }: { url: string }) {
           <li key={step}>{step}</li>
         ))}
       </ol>
+      <h2 className="mt-10 text-[18px] font-semibold">If macOS says it cannot verify Diffloom</h2>
+      <p className="mt-3 text-left text-[15px] leading-7 text-muted">
+        {site.name} is not notarized by Apple yet, so the first time you open it macOS shows a warning. This is expected. You
+        approve it once and macOS remembers.
+      </p>
+      <ol className="mt-3 list-decimal space-y-2 pl-5 text-left text-[15px] leading-7 text-muted">
+        {openAnyway.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+      <p className="mt-3 text-left text-[15px] leading-7 text-muted">
+        On macOS 14 you can instead right-click Diffloom in Applications and choose Open. Or run this in Terminal, only for a
+        copy you downloaded from this page:
+      </p>
+      <pre className="mt-3 overflow-x-auto rounded-lg border border-line px-4 py-3 text-left font-mono text-[13px] leading-6">
+        xattr -dr com.apple.quarantine /Applications/Diffloom.app
+      </pre>
     </>
   );
 }

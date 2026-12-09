@@ -34,6 +34,10 @@ export const faq: { q: string; a: string }[] = [
     a: "It is off by default. Nothing is sent unless you turn it on and click to review a group.",
   },
   {
+    q: "macOS says it cannot verify Diffloom. How do I open it?",
+    a: "Diffloom is not notarized by Apple yet, so macOS warns the first time you open it. Click Done, open System Settings, then Privacy & Security, scroll to Security and click Open Anyway next to the Diffloom message, then confirm. On macOS 14 you can right-click the app and choose Open instead. You only do this once per download.",
+  },
+  {
     q: "Which macOS version do I need?",
     a: `${site.requirement}.`,
   },

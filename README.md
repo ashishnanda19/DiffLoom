@@ -42,7 +42,43 @@ early access, with a paid plan later.
    for notification permission. Nothing is written until you press Install.
 3. Start an agent session in a repository. Its first group appears in the menu bar.
 
+### First launch: macOS may block it
+
+Diffloom is not yet notarized by Apple (that needs a paid Apple Developer account), so the
+first time you open a downloaded copy, macOS shows a warning such as "Apple could not
+verify Diffloom is free of malware". This is expected. It is not a sign the app is broken.
+You approve it once and macOS remembers.
+
+**macOS 15 (Sequoia) and later**
+
+1. Drag Diffloom to Applications and open it. When the warning appears, click **Done**
+   (not "Move to Trash").
+2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
+3. Next to "Diffloom was blocked to protect your Mac", click **Open Anyway**.
+4. Confirm with your password or Touch ID, then click **Open Anyway** once more.
+
+**macOS 14 (Sonoma)**
+
+1. In Applications, right-click (or Control-click) Diffloom and choose **Open**.
+2. In the dialog, click **Open**. If there is no Open button, use the steps above.
+
+**From Terminal (any version)**
+
+```
+xattr -dr com.apple.quarantine /Applications/Diffloom.app
+```
+
+Then open the app as usual. This only clears the "downloaded from the internet" mark on
+Diffloom. Do it only for a copy you downloaded from the official Diffloom page or release.
+
+After it opens once, you will not see the warning again for that copy. A new version
+that you download may show it once more.
+
 To remove it: Preferences, "Uninstall Diffloom…", then drag the app to the Trash.
 
 To build a DMG yourself: `scripts/build-release.sh --adhoc` (this Mac only), or with
 `DEVELOPER_ID` and `NOTARY_PROFILE` set, `scripts/build-release.sh` (signed and notarized).
+
+Until the app is notarized, ship the `--adhoc` DMG and keep the "First launch" note above
+next to every download link. Once it is notarized, delete that note here, on the download
+page (`web/app/download/page.tsx`) and in the FAQ (`web/lib/faq.ts`).
