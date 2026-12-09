@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/site/Footer";
+import { ScrollFx } from "@/components/motion/ScrollFx";
 import { MotionToggle } from "@/components/motion/MotionToggle";
 import { Announcement } from "@/components/site/Header";
 import { Nav } from "@/components/site/Nav";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </main>
         <Footer />
         <MotionToggle />
+        <ScrollFx />
       </body>
     </html>
   );

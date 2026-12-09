@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import { Words } from "./Words";
 
 type Props = { id: string; eyebrow: string; first: string; second: string; className?: string };
 
@@ -10,7 +11,8 @@ export function SectionHeading({ id, eyebrow, first, second, className = "" }: P
         {eyebrow}
       </p>
       <h2 id={id} className="display text-[clamp(34px,5vw,56px)]">
-        {first} <span className="serif-line">{second}</span>
+        <Words text={first} />{" "}
+        <span className="serif-line">{second}</span>
       </h2>
     </Reveal>
   );

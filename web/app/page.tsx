@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Connector } from "@/components/ui/Connector";
 import { Comparison } from "@/components/sections/Comparison";
 import { Faq } from "@/components/sections/Faq";
 import { Features } from "@/components/sections/Features";
@@ -31,14 +32,23 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Hero />
+      <Connector className="mt-0!" />
       <RiskRules />
+      <Connector />
       <Problem />
+      <Connector />
       <Features />
+      <Connector />
       <Tour />
+      <Connector />
       <Comparison />
+      <Connector />
       <HowItWorks />
+      <Connector />
       <PrivacyBlock />
+      <Connector />
       <Pricing />
+      <Connector />
       <Faq />
       <FinalCta />
     </>

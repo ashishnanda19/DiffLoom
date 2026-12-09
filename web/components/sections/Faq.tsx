@@ -9,7 +9,7 @@ export function Faq() {
       <div className="shell max-w-[808px]">
         <SectionHeading id="faq-title" eyebrow="FAQ" first="Questions," second="answered." />
         <Reveal>
-          <div className="card divide-y divide-line px-5 sm:px-7">
+          <div className="glow card divide-y divide-line px-5 sm:px-7">
             {faq.map((item) => (
               <details key={item.q} className="faq group">
                 <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 py-4 text-[16px] font-semibold transition-colors hover:text-accent">

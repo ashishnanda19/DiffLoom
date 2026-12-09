@@ -3,6 +3,8 @@
 @import "./chrome.css";
 @import "./sections.css";
 @import "./ending.css";
+@import "./polish.css";
+@import "./interact.css";
 
 @theme {
   --color-bg: #f5f6fa;

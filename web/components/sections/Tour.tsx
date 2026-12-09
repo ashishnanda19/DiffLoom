@@ -16,7 +16,9 @@ export function Tour() {
       <div className="shell">
         <SectionHeading id="review-title" eyebrow="A look inside" first="A review window" second="for the whole change." />
         <Reveal>
-          <Tabs items={items} label="Parts of the review window" />
+          <div data-scrub className="scrub">
+            <Tabs items={items} label="Parts of the review window" />
+          </div>
         </Reveal>
       </div>
     </section>

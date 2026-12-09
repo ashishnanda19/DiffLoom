@@ -256,6 +256,20 @@ reveals, backdrop light, drawn underlines, rotating borders.
   pausing, reduced motion and no script all show something whole. Add motion as keyframes
   from a starting state, never by hiding the resting state.
 - **Only on screen.** `<Motion>` pauses everything inside it while out of view.
+- **Startup polish (web/app/polish.css).** Hero parts arrive once in order (`.hero-in`); a drawn
+  thread with an end node (`<Connector />`) joins each pair of sections (none runs into the closing
+  logo); the risk panel gets a slow scan line; How it works fills its nodes in order; the privacy
+  wire touches both cards; the closing section runs light along threads into the mark. The primary
+  button glints every few seconds.
+- **Interaction layer (web/app/interact.css, `ScrollFx`).** Cards carry a pointer-following light
+  and a ring of colour that circles the edge on hover (`.spot` lifts, `.glow` does not); the
+  pricing card leans towards the pointer (`data-tilt`); the hero walkthrough, review window and
+  privacy diagram rise and flatten as they scroll in (`data-scrub`); background light moves at its
+  own pace (`data-parallax`); headline words rise from masks; a soft light trails the pointer
+  across the hero. Existing animations were enriched, not added to: reveals clear a soft blur,
+  feature mocks swell on hover and keep moving between beats (bobbing chips, beating dots, sheen on
+  bars, glowing session card, waving flags), risk rows and privacy lines arrive one by one, review
+  panels slide as they trade places. All of it is driven by data attributes, with finished fallbacks.
 - **One switch.** "Pause animations" (bottom right; in the menu on phones) stops every
   animation. The nav progress line stays, since the visitor's own scroll drives it.
 - **Reduced motion** removes every animation and the switch.

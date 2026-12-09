@@ -245,3 +245,11 @@ test("search and sharing files are served", async ({ page, request }) => {
   expect(data["@type"]).toBe("SoftwareApplication");
   await expect(page.locator("meta[property='og:image']")).toHaveCount(1);
 });
+
+test("sections are joined by drawn threads, and reduced motion keeps them whole", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(await page.locator(".conn").count()).toBeGreaterThanOrEqual(8);
+  const node = page.locator(".conn-node").first();
+  await expect(node).toHaveCSS("transform", "none");
+});

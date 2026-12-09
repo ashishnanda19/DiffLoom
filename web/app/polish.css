@@ -1,0 +1,180 @@
+/*
+ * Startup polish: hero entrance, a live proof band, threads that connect the sections.
+ * Same rules as fx.css: the resting style is the finished picture, and motion starts
+ * from a hidden state (keyframes, or [data-reveal="pending"]), never by hiding the rest.
+ */
+
+/* Hero: the page arrives in order, once. `backwards` means nothing is held afterwards. */
+.hero-in {
+  animation: hero-in 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--hd, 0ms) backwards;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+}
+
+/* A faint dot grid behind the hero, fading out towards the edges. */
+.hero-grid {
+  background-image: radial-gradient(rgba(14, 18, 32, 0.16) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(60% 55% at 50% 38%, #000 10%, transparent 75%);
+}
+
+/* The primary button gets a slow glint, so the call to action keeps catching the eye. */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-20deg) translateX(-120%);
+  animation: glint 6.5s cubic-bezier(0.65, 0, 0.35, 1) 1.8s infinite;
+  pointer-events: none;
+}
+@keyframes glint {
+  0%,
+  72% {
+    transform: skewX(-20deg) translateX(-120%);
+  }
+  100% {
+    transform: skewX(-20deg) translateX(520%);
+  }
+}
+
+/* Risk panel: a scan line passes over the rules, once in a while. */
+.risk-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 80%, rgba(79, 70, 229, 0.09) 97%, rgba(79, 70, 229, 0.55) 100%);
+  animation: scan-down 9s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite;
+  transform: translateY(-101%);
+}
+@keyframes scan-down {
+  0% {
+    transform: translateY(-101%);
+  }
+  38%,
+  100% {
+    transform: translateY(101%);
+  }
+}
+
+/* Section connector: draws down from the section above, then its node lands. */
+.conn {
+  position: relative;
+  width: 24px;
+  height: 104px;
+  margin-inline: auto;
+}
+.conn-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 12px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, rgba(79, 70, 229, 0), var(--color-accent));
+  transform-origin: top;
+}
+.conn-node {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  background: var(--color-bg);
+  box-shadow: 0 0 0 5px rgba(79, 70, 229, 0.1);
+}
+[data-reveal="pending"] .conn-line {
+  transform: scaleY(0);
+}
+[data-reveal="pending"] .conn-node {
+  transform: scale(0);
+}
+[data-reveal="done"] .conn-line {
+  transition: transform 800ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+[data-reveal="done"] .conn-node {
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 700ms;
+}
+
+/* How it works: nodes fill in order along the line, and stubs run down into the cards. */
+.step-stub {
+  transform-origin: top;
+}
+[data-reveal="pending"] .step-node {
+  background-color: var(--color-surface);
+  transform: scale(0.6);
+}
+[data-reveal="pending"] .step-stub {
+  transform: scaleY(0);
+}
+[data-reveal="done"] .step-node {
+  transition:
+    background-color 300ms ease-out calc(300ms + var(--i, 0) * 560ms),
+    transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(300ms + var(--i, 0) * 560ms);
+}
+[data-reveal="done"] .step-stub {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1) calc(500ms + var(--i, 0) * 560ms);
+}
+
+/* Privacy: the wire between the two cards, with an end node on each side. */
+.wire-end {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 999px;
+  transition: background-color 300ms ease-out;
+}
+.wire-end[data-side="left"] {
+  left: 0;
+  margin-left: -4.5px;
+}
+.wire-end[data-side="right"] {
+  right: 0;
+  margin-right: -4.5px;
+}
+
+/* Closing section: light running in along the threads towards the mark. */
+.cta-glow {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 520px;
+  height: 320px;
+  margin-left: -260px;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(126, 112, 255, 0.28), transparent);
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.18);
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after {
+    display: none;
+  }
+}
+html[data-motion="off"] .btn-primary::after {
+  display: none;
+}

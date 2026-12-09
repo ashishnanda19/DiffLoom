@@ -49,7 +49,7 @@ export function Comparison() {
       <div className="shell">
         <SectionHeading id="compare-title" eyebrow="Don't I already have this?" first="Isn't this just" second="git diff?" />
         <Reveal from="scale">
-          <div className="card overflow-hidden">
+          <div className="glow card overflow-hidden">
             {/* On small screens each row stacks; explicit roles keep it a table. */}
             <table role="table" className="block w-full md:table md:table-fixed">
               <caption className="sr-only">git diff, agent tool diff views and Diffloom compared</caption>

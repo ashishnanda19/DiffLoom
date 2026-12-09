@@ -3,6 +3,7 @@ import { sessions } from "@/lib/demo";
 import { Terminal } from "../mockups/Terminal";
 import { Motion } from "../motion/Motion";
 import { AgentLogo } from "../ui/AgentLogo";
+import { Ambient } from "./Ambient";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { FlagIcon } from "../ui/icons";
@@ -22,7 +23,7 @@ function FileNode({ name, by, d }: { name: string; by: string; d: number }) {
 /** One reader hopping between windows, one diff at a time. */
 function Today() {
   return (
-    <div className="card flex h-full flex-col p-5 sm:p-7">
+    <div className="spot card flex h-full flex-col p-5 sm:p-7">
       <h3 className="text-[17px] font-semibold">Today</h3>
       <Motion className="mt-4 [--cycle:9s]">
         <div className="relative space-y-3">
@@ -55,7 +56,7 @@ function Today() {
 /** The same work arriving as one group, with the link and the problem drawn in. */
 function WithDiffloom() {
   return (
-    <div className="card flex h-full flex-col p-5 sm:p-7">
+    <div className="spot card flex h-full flex-col p-5 sm:p-7">
       <h3 className="text-[17px] font-semibold">With Diffloom</h3>
       <Motion className="mt-4 flex flex-1 flex-col rounded-panel border border-line bg-bg p-4 sm:p-5">
         <div className="flex items-center gap-2">
@@ -105,7 +106,8 @@ function WithDiffloom() {
 
 export function Problem() {
   return (
-    <section aria-labelledby="problem-title" className="section">
+    <section aria-labelledby="problem-title" className="section relative isolate">
+      <Ambient side="right" />
       <div className="shell">
         <SectionHeading
           id="problem-title"

@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { site } from "@/lib/site.config";
 import { AgentLogo } from "../ui/AgentLogo";
 import { ArrowRightIcon } from "../ui/icons";
 import { Motion } from "../motion/Motion";
 import { LogoMark } from "../ui/Logo";
+import { Ambient } from "./Ambient";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -79,7 +80,8 @@ const steps: { title: string; note?: string; mock: ReactNode }[] = [
 
 export function HowItWorks() {
   return (
-    <section id="how" aria-labelledby="how-title" className="section">
+    <section id="how" aria-labelledby="how-title" className="section relative isolate">
+      <Ambient side="left" />
       <div className="shell">
         <SectionHeading id="how-title" eyebrow="How it works" first="Two minutes to set up." second="Then it just collects." />
         <Reveal className="mb-5 hidden md:block">
@@ -88,8 +90,11 @@ export function HowItWorks() {
             <Motion className="absolute inset-0">
               <span className="step-runner absolute top-0 size-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_12px_4px_rgba(79,70,229,0.45)]" />
             </Motion>
-            {[0, 50, 100].map((left) => (
-              <span key={left} style={{ left: `${left}%` }} className="absolute top-0 size-3 -translate-x-1/2 rounded-full border-2 border-accent bg-surface" />
+            {[0, 50, 100].map((left, i) => (
+              <span key={left} style={{ left: `${left}%`, "--i": i } as CSSProperties} className="absolute top-0 size-3 -translate-x-1/2">
+                <span className="step-node absolute inset-0 rounded-full border-2 border-accent bg-accent" />
+                <span className="step-stub absolute top-3 left-1/2 h-5 w-0.5 -translate-x-1/2 bg-accent/40" />
+              </span>
             ))}
           </div>
         </Reveal>
@@ -97,7 +102,7 @@ export function HowItWorks() {
           {steps.map((step, i) => (
             <li key={step.title}>
               <Reveal className="h-full" delay={i * 160}>
-                <div className="card flex h-full flex-col p-2">
+                <div className="spot card flex h-full flex-col p-2">
                   <div aria-hidden="true" className="h-[168px] overflow-hidden rounded-panel bg-bg">
                     <Motion className="flex h-full items-center justify-center px-4 md:px-2 lg:px-4">{step.mock}</Motion>
                   </div>

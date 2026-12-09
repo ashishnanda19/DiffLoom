@@ -627,3 +627,18 @@ Rules: SPEC A32.
   the first 400 characters of each session's prompt, file names, agent names and flags; added what is
   stored and for how long (30 days, backups until uninstall), the agents' own providers, GitHub
   downloads, and a full list of what the app can change. Still marked "Draft. Needs legal review."
+
+## Website polish pass (2026-12-09)
+- New: proof band with count-up stats and a rule belt, section connector threads, hero entrance,
+  risk-panel scan line, How it works node and stub animation, privacy wire end nodes, closing
+  section threads and glow, primary button glint. CSS in `web/app/polish.css`; rules data moved to
+  `web/lib/rules.ts`.
+- Checks: lint, typecheck, build clean; Playwright 34 passed, 1 skipped.
+- Not done: the motion-reviewer subagent pass from the design skill (not requested), and no commit.
+
+## Website interaction pass (2026-12-09)
+- Added `ScrollFx`, `Words`, `FloatChips`, `Ambient` and `web/app/interact.css`: hover rings and pointer light on cards, pricing tilt, scroll-linked rise on the big panels, parallax light, word-by-word headings, cursor glow, floating labels, closing-mark rings, animated FAQ.
+- No new dependencies. Lint, typecheck, build clean; Playwright 34 passed, 1 skipped. Not committed.
+
+## Website tidy (2026-12-09)
+- Removed the floating corner labels and the stats band with the rule belt (and `CountUp`); removed the thread into the closing logo and its rings. Enriched existing animations instead (see DESIGN.md "Interaction layer"). Lint clean; Playwright 33 passed, 1 skipped. Not committed.

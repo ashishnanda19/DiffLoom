@@ -2,18 +2,20 @@ import { site } from "@/lib/site.config";
 import { DownloadButton } from "../ui/DownloadButton";
 import { CheckIcon } from "../ui/icons";
 import { LogoMark } from "../ui/Logo";
+import { Ambient } from "./Ambient";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
 export function Pricing() {
   const { plan, price, line, features } = site.pricing;
   return (
-    <section id="pricing" aria-labelledby="pricing-title" className="section">
+    <section id="pricing" aria-labelledby="pricing-title" className="section relative isolate">
+      <Ambient side="left" />
       <div className="shell">
         <SectionHeading id="pricing-title" eyebrow="Pricing" first="One plan." second="Simple." />
         <Reveal from="scale" className="mx-auto max-w-[420px]">
-          <div className="price-ring">
-          <div className="card relative overflow-hidden">
+          <div className="price-ring" data-tilt>
+          <div className="glow card relative overflow-hidden">
             <div className="border-b border-line bg-[linear-gradient(170deg,#e3f1ff_0%,#e6e8ff_55%,#eef0ff_100%)] px-7 pt-7 pb-6">
               <div className="flex items-center gap-3">
                 <LogoMark size={40} />

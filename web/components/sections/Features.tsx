@@ -3,6 +3,7 @@ import { AiReviewMock, RevertMock, SendBackMock } from "../mockups/bento/Actions
 import { GroupedMock, OverlapMock, RiskMock, SessionsMock } from "../mockups/bento/Overview";
 import { Motion } from "../motion/Motion";
 import { Spotlight } from "../motion/Spotlight";
+import { Ambient } from "./Ambient";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Tag } from "../ui/Tag";
@@ -58,12 +59,13 @@ const cards: Card[] = [
 
 export function Features() {
   return (
-    <section id="features" aria-labelledby="features-title" className="section">
+    <section id="features" aria-labelledby="features-title" className="section relative isolate">
+      <Ambient side="left" />
       <div className="shell">
         <SectionHeading id="features-title" eyebrow="Features" first="Know what your agents changed." second="Without opening every terminal." />
         <Spotlight className="grid gap-3 md:grid-cols-2 lg:grid-cols-12">
           {cards.map(({ title, body, Mock, span, optional, grows }, i) => (
-            <Reveal key={title} className={span} from="scale" delay={(i % 3) * 90}>
+            <Reveal key={title} className={span} from="scale" delay={i * 80}>
               <article className="spot card flex h-full flex-col p-2">
                 <div role="presentation" aria-hidden="true" className={`overflow-hidden rounded-panel bg-bg ${grows ? "min-h-[232px] py-4 sm:h-[232px] sm:py-0" : "h-[232px]"}`}>
                   <Motion className="h-full">

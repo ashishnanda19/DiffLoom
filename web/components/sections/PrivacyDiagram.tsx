@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { Motion } from "../motion/Motion";
 import { AgentLogo } from "../ui/AgentLogo";
 import { CheckIcon } from "../ui/icons";
@@ -15,11 +15,11 @@ export function PrivacyDiagram() {
   return (
     <div className="grid items-stretch md:grid-cols-[1fr_168px_1fr]">
       <div className="orbit-ring">
-        <div className="card relative h-full p-6 sm:p-8">
+        <div className="glow card relative h-full p-6 sm:p-8">
           <h3 className="text-[19px] font-semibold tracking-[-0.015em]">Stays on your Mac</h3>
           <ul className="mt-5 space-y-3.5 text-[15.5px]">
-            {local.map((item) => (
-              <li key={item} className="flex items-center gap-3">
+            {local.map((item, i) => (
+              <li key={item} style={{ "--i": i } as CSSProperties} className="priv-li flex items-center gap-3">
                 <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-white">
                   <CheckIcon size={14} />
                 </span>
@@ -30,7 +30,7 @@ export function PrivacyDiagram() {
         </div>
       </div>
 
-      <Motion className="flex flex-col items-center justify-center gap-3 py-4 md:px-2 md:py-0">
+      <Motion className="flex flex-col items-center justify-center gap-3 py-4 md:py-0">
         <button
           type="button"
           role="switch"
@@ -45,11 +45,13 @@ export function PrivacyDiagram() {
         </button>
         <span aria-hidden="true" className="relative block h-12 w-0.5 md:h-0.5 md:w-full">
           <span className={`absolute inset-0 transition-colors duration-300 ${on ? "bg-accent" : "bg-[#c9cddb]"}`} />
+          <span data-side="left" className={`wire-end ${on ? "bg-accent" : "bg-[#c9cddb]"}`} />
+          <span data-side="right" className={`wire-end ${on ? "bg-accent" : "bg-[#c9cddb]"}`} />
           {on ? (
             <span className="send-packet absolute rounded-full bg-accent px-2 py-0.5 text-[10.5px] font-semibold whitespace-nowrap text-white shadow-chip">1 diff</span>
           ) : null}
         </span>
-        <p aria-live="polite" className="max-w-[26ch] text-center text-balance text-[12.5px] leading-5 text-muted">
+        <p aria-live="polite" className="max-w-[26ch] px-2 text-center text-balance text-[12.5px] leading-5 text-muted">
           {on ? "One group's diff leaves, when you click." : "Nothing leaves your Mac."}
         </p>
       </Motion>
