@@ -17,6 +17,7 @@ public struct SupportPaths: Equatable, Sendable {
     public var spool: URL { root.appending(path: "spool") }
     public var rawLog: URL { root.appending(path: "events-raw.jsonl") }
     public var lock: URL { root.appending(path: "lock") }
+    public var database: URL { root.appending(path: "diffloom.sqlite") }
 
     /// Creates the folder, readable by this user only.
     public func prepare() throws(StoreError) {

@@ -15,6 +15,11 @@ struct DiffloomApp: App {
         }
         .menuBarExtraStyle(.window)
 
+        Window("Sessions", id: "sessions") {
+            SessionsView(model: delegate.model)
+        }
+        .defaultSize(width: 560, height: 320)
+
         Window("Event log", id: "event-log") {
             EventLogView(model: delegate.model)
         }
@@ -56,10 +61,15 @@ struct MenuContent: View {
                     .foregroundStyle(.red)
                     .multilineTextAlignment(.center)
             }
-            Button("Event log") {
-                openWindow(id: "event-log")
-                NSApplication.shared.activate()
+            Button("Sessions") {
+                show("sessions")
             }
+            Menu("Debug") {
+                Button("Event log") {
+                    show("event-log")
+                }
+            }
+            .fixedSize()
             Button("Quit") {
                 NSApplication.shared.terminate(nil)
             }
@@ -67,5 +77,10 @@ struct MenuContent: View {
         }
         .padding(16)
         .frame(width: 220)
+    }
+
+    private func show(_ window: String) {
+        openWindow(id: window)
+        NSApplication.shared.activate()
     }
 }

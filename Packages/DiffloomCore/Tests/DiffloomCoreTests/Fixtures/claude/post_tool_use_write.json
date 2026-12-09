@@ -1,0 +1,27 @@
+{
+  "session_id": "8fd180df-6cee-4035-87f7-df6c88d8cd9c",
+  "transcript_path": "/Users/dev/.claude/projects/-Users-dev-Desktop-DiffLoom-sandbox-shop/8fd180df-6cee-4035-87f7-df6c88d8cd9c.jsonl",
+  "cwd": "/Users/dev/Desktop/DiffLoom/sandbox-shop",
+  "scratchpad_dir": "/private/tmp/claude-501/s/963414051165/scratchpad",
+  "prompt_id": "87f328a0-edb0-469b-aced-b42758f58888",
+  "permission_mode": "acceptEdits",
+  "effort": {
+    "level": "high"
+  },
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Write",
+  "tool_input": {
+    "file_path": "/Users/dev/Desktop/DiffLoom/sandbox-shop/notes.js",
+    "content": "module.exports = [];\n"
+  },
+  "tool_response": {
+    "type": "create",
+    "filePath": "/Users/dev/Desktop/DiffLoom/sandbox-shop/notes.js",
+    "content": "module.exports = [];\n",
+    "structuredPatch": [],
+    "originalFile": null,
+    "userModified": false
+  },
+  "tool_use_id": "toolu_01ETmUNhVThSborgRKqiVogA",
+  "duration_ms": 31
+}

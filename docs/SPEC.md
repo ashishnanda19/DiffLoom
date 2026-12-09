@@ -221,11 +221,12 @@ Accepted on 2026-12-09 after the plan review.
 - **A15 Spool files.** One file per event, `spool/<epoch>.<pid>.<random>.<agent>.event`,
   written under a `.tmp` name and then renamed, instead of one `spool/events.jsonl`.
   Concurrent appends of large events could interleave. Accepted with the Phase 1 plan.
+- **A16 More Claude hooks.** Also register `PermissionRequest` (a permission dialog showed
+  no `Notification` in testing) and `StopFailure` (fires instead of `Stop` on API errors).
+- **A17 Green.** A group with no flags is green when its sessions are done, ended or stale.
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 
 ## Open questions, to settle at the named phase
-- Phase 2: register `StopFailure` (fires instead of `Stop` on API errors)?
-- Phase 2: is a group green when sessions are ended rather than done?
 - Phase 3: identify files by workspace plus path (worktrees); handle a repo with no commits.
 - Phase 7 and 9: GUI apps do not inherit the shell PATH; resolve `claude`, `code`, `git`.

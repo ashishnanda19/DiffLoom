@@ -25,7 +25,7 @@ command -v jq >/dev/null || { echo "jq is needed: brew install jq" >&2; exit 1; 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 settings="${CLAUDE_SETTINGS:-$HOME/.claude/settings.json}"
 shim="$HOME/.diffloom/bin/diffloom-hook"
-events='["SessionStart","UserPromptSubmit","PreToolUse","PostToolUse","Notification","Stop","SessionEnd"]'
+events='["SessionStart","UserPromptSubmit","PreToolUse","PostToolUse","PermissionRequest","Notification","Stop","StopFailure","SessionEnd"]'
 # Kept literal: Claude Code runs it through a shell, which expands $HOME.
 hook='$HOME/.diffloom/bin/diffloom-hook claude'
 

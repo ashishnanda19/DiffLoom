@@ -13,6 +13,7 @@ final class CaptureModel {
 
     /// The newest events, newest first.
     private(set) var rows: [Row] = []
+    private(set) var sessions: [Session] = []
     private(set) var problem: String?
 
     private static let limit = 200
@@ -34,10 +35,13 @@ final class CaptureModel {
         let token = UUID().uuidString + UUID().uuidString
         do {
             try paths.prepare()
+            let intake = Intake(path: paths.database.path)
+            if intake.database == nil { problem = "The database could not be opened." }
             let listener = try EventListener(token: token, queue: queue) { [weak self] agent, payload in
                 let event = RawEvent(receivedAt: Date(), agent: agent, payload: payload)
                 guard (try? log.append(event)) != nil else { return false }
-                Task { @MainActor in self?.add([event]) }
+                let sessions = intake.take([event])
+                Task { @MainActor in self?.add([event], sessions) }
                 return true
             }
             self.listener = listener
@@ -46,11 +50,13 @@ final class CaptureModel {
                     // Runs on `queue`, so new events wait until the old ones are in.
                     let earlier = log.recent(limit)
                     let waiting = (try? Spool.replay(from: paths.spool, into: log)) ?? []
+                    intake.rebuild()
+                    let sessions = intake.take(waiting)
                     let written =
                         (try? paths.writePrivate(token, to: paths.token)) != nil
                         && (try? paths.writePrivate(String(port), to: paths.port)) != nil
                     Task { @MainActor in
-                        self?.add(earlier + waiting)
+                        self?.add(earlier + waiting, sessions)
                         if !written { self?.problem = "Could not write the connection files." }
                     }
                 },
@@ -68,7 +74,8 @@ final class CaptureModel {
         try? FileManager.default.removeItem(at: paths.token)
     }
 
-    private func add(_ events: [RawEvent]) {
+    private func add(_ events: [RawEvent], _ latest: [Session]) {
+        sessions = latest
         for event in events {
             rows.insert(Row(id: nextID, summary: EventSummary(event)), at: 0)
             nextID += 1

@@ -78,7 +78,7 @@ struct InstallerTests {
         }
     }
 
-    @Test("adds seven hooks once, keeps others, backs up, and copies the shim")
+    @Test("adds nine hooks once, keeps others, backs up, and copies the shim")
     func install() throws {
         let (home, settings) = try prepare(existing)
 
@@ -91,7 +91,7 @@ struct InstallerTests {
         let found = try commands(settings)
         #expect(Set(found.keys) == [
             "SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse",
-            "Notification", "Stop", "SessionEnd",
+            "PermissionRequest", "Notification", "Stop", "StopFailure", "SessionEnd",
         ])
         #expect(found["Stop"] == ["other-tool", ours])
         #expect(found["PreToolUse"] == [ours])
@@ -138,6 +138,6 @@ struct InstallerTests {
     func missing() throws {
         let (home, settings) = try prepare(nil)
         #expect(try runScript(installer, ["--yes"], home: home).status == 0)
-        #expect(try commands(settings).count == 7)
+        #expect(try commands(settings).count == 9)
     }
 }

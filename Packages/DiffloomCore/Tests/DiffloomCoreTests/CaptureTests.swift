@@ -121,6 +121,7 @@ struct FileTests {
         let home = try temporaryFolder()
         let paths = SupportPaths.standard(home: home)
         #expect(paths.root.path.hasSuffix("Library/Application Support/Diffloom"))
+        #expect(paths.database.lastPathComponent == "diffloom.sqlite")
         try paths.prepare()
         try paths.writePrivate("old", to: paths.token)
         try paths.writePrivate("secret", to: paths.token)

@@ -18,6 +18,10 @@ struct FixtureTests {
         ("pre_tool_use_bash", "PreToolUse", "Bash"),
         ("post_tool_use_bash", "PostToolUse", "Bash"),
         ("notification_idle", "Notification", nil),
+        ("notification_permission", "Notification", nil),
+        ("permission_request_write", "PermissionRequest", "Write"),
+        ("pre_tool_use_write", "PreToolUse", "Write"),
+        ("post_tool_use_write", "PostToolUse", "Write"),
         ("stop", "Stop", nil),
         ("session_end", "SessionEnd", nil),
     ] as [(String, String, String?)])

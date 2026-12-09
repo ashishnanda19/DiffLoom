@@ -7,7 +7,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | W: Landing page | Built 2026-12-09, revised after the owner's six reviews. Not deployed. |
 | 0: Skeleton | Complete 2026-12-09. |
 | 1: Capture real events | Complete 2026-12-09. |
-| 2 onwards | Not started |
+| 2: Normalize events and track sessions | Complete 2026-12-09. |
+| 3 onwards | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -174,4 +175,28 @@ window. Only one copy of the app can run.
 - A 3 MB event took 0.5 s of the shim's 1 s. A much larger one could time out and be
   recorded twice. Not tested.
 - Events the app fails to answer in time are replayed only at the next launch.
+
+## Phase 2: Normalize events and track sessions
+
+Claude normalizer, session tracker and SQLite database in Core; a Sessions window in the
+app, with the raw log under Debug. Nine hooks (SPEC A16).
+
+### Checks (2026-12-09)
+
+| Check | Result |
+| --- | --- |
+| `swift test` | 38 tests passed, 0 failed |
+| `xcodebuild` | Succeeds |
+| Fixtures | 14, four new from a permission-and-new-file sandbox session |
+| Live events | A running session appears in the database as `working` |
+| Two sessions in two terminals | Both tracked; the owner saw "needs you" turn orange, and rows reach done |
+
+### Known gaps
+
+- "Needs you" clears when the approved tool finishes; nothing reports the approval itself.
+- A failed tool sends `PostToolUseFailure`, not `PostToolUse`. It is not registered, so a
+  failed shell command that changed files has no "after" event. Decide in Phase 3.
+- Pressing Escape sends no `Stop`; the session shows working until it goes stale.
+- Sessions from before this build are not listed.
+- `StopFailure` has no fixture, and `NotebookEdit` is treated as "other".
 
