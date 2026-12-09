@@ -1,0 +1,24 @@
+{
+  "sessions": {
+    "A": "done"
+  },
+  "groups": [
+    {
+      "files": [
+        "checkout.js",
+        "format.js"
+      ],
+      "sessions": [
+        "A"
+      ],
+      "status": "yellow",
+      "flags": [
+        "R10 review checkout.js"
+      ],
+      "overlaps": [],
+      "reasons": [
+        "checkout.js references formatCents from format.js"
+      ]
+    }
+  ]
+}

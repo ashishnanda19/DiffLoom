@@ -1,0 +1,19 @@
+{
+  "sessions": {
+    "A": "working"
+  },
+  "groups": [
+    {
+      "files": [
+        "notes.md"
+      ],
+      "sessions": [
+        "A"
+      ],
+      "status": "inProgress",
+      "flags": [],
+      "overlaps": [],
+      "reasons": []
+    }
+  ]
+}

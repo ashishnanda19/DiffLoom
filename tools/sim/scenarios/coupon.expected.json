@@ -1,0 +1,32 @@
+{
+  "sessions": {
+    "A": "ended",
+    "B": "done",
+    "C": "done"
+  },
+  "groups": [
+    {
+      "files": [
+        "checkout.js",
+        "coupon.js",
+        "coupon.test.js"
+      ],
+      "sessions": [
+        "A",
+        "B",
+        "C"
+      ],
+      "status": "yellow",
+      "flags": [
+        "R10 review checkout.js",
+        "R10 review coupon.js",
+        "R10 review coupon.test.js"
+      ],
+      "overlaps": [],
+      "reasons": [
+        "checkout.js references applyCoupon from coupon.js",
+        "coupon.test.js tests coupon.js"
+      ]
+    }
+  ]
+}

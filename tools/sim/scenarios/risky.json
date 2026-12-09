@@ -1,0 +1,70 @@
+{
+  "about": "one agent touches .env, skips a test and pushes",
+  "steps": [
+    {
+      "session": "A",
+      "event": "session_start"
+    },
+    {
+      "session": "A",
+      "event": "prompt",
+      "text": "Tidy up before the release"
+    },
+    {
+      "session": "A",
+      "event": "pre_tool_use",
+      "file": ".env"
+    },
+    {
+      "write": ".env",
+      "content": [
+        "API_URL=https://api.example.com"
+      ]
+    },
+    {
+      "session": "A",
+      "event": "post_tool_use",
+      "file": ".env"
+    },
+    {
+      "session": "A",
+      "event": "pre_tool_use",
+      "file": "coupon.test.js"
+    },
+    {
+      "write": "coupon.test.js",
+      "content": [
+        "const test = require(\"node:test\");",
+        "const assert = require(\"node:assert/strict\");",
+        "const { findCoupon } = require(\"./coupon\");",
+        "",
+        "test(\"finds a coupon whatever the case or spacing\", () => {",
+        "  assert.deepEqual(findCoupon(\" save10 \"), { percent: 10 });",
+        "});",
+        "",
+        "test.skip(\"returns null for an unknown code\", () => {",
+        "  assert.equal(findCoupon(\"NOPE\"), null);",
+        "});"
+      ]
+    },
+    {
+      "session": "A",
+      "event": "post_tool_use",
+      "file": "coupon.test.js"
+    },
+    {
+      "session": "A",
+      "event": "pre_tool_use",
+      "command": "git push origin main"
+    },
+    {
+      "session": "A",
+      "event": "post_tool_use",
+      "command": "git push origin main"
+    },
+    {
+      "session": "A",
+      "event": "stop"
+    }
+  ]
+}

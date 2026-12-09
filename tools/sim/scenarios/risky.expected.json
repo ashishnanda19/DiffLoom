@@ -1,0 +1,25 @@
+{
+  "sessions": {
+    "A": "done"
+  },
+  "groups": [
+    {
+      "files": [
+        ".env",
+        "coupon.test.js"
+      ],
+      "sessions": [
+        "A"
+      ],
+      "status": "red",
+      "flags": [
+        "R1 critical .env",
+        "R10 review coupon.test.js",
+        "R3 critical coupon.test.js",
+        "R4 critical A"
+      ],
+      "overlaps": [],
+      "reasons": []
+    }
+  ]
+}

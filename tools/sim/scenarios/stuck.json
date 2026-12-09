@@ -1,0 +1,32 @@
+{
+  "about": "a session that never finishes",
+  "steps": [
+    {
+      "session": "A",
+      "event": "session_start"
+    },
+    {
+      "session": "A",
+      "event": "prompt",
+      "text": "Write the release notes"
+    },
+    {
+      "session": "A",
+      "event": "pre_tool_use",
+      "file": "notes.md"
+    },
+    {
+      "write": "notes.md",
+      "content": [
+        "# Release notes",
+        "",
+        "Coupons are coming."
+      ]
+    },
+    {
+      "session": "A",
+      "event": "post_tool_use",
+      "file": "notes.md"
+    }
+  ]
+}

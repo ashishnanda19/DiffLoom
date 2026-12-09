@@ -1,0 +1,25 @@
+{
+  "sessions": {
+    "A": "done",
+    "B": "done"
+  },
+  "groups": [
+    {
+      "files": [
+        "checkout.js"
+      ],
+      "sessions": [
+        "A",
+        "B"
+      ],
+      "status": "red",
+      "flags": [
+        "R10 review checkout.js"
+      ],
+      "overlaps": [
+        "sameLines checkout.js"
+      ],
+      "reasons": []
+    }
+  ]
+}

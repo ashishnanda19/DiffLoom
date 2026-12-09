@@ -11,7 +11,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | 3: Git layer | Complete 2026-12-09. |
 | 4: Grouping and overlap detection | Complete 2026-12-09. |
 | 5: Risk engine | Complete 2026-12-09. |
-| Simulator, 6 onwards | Not started |
+| Simulator | Complete 2026-12-09. |
+| 6 onwards | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -328,3 +329,44 @@ cd ~/Desktop/DiffLoom/Packages/DiffloomCore
 swift test --filter "RiskRuleTests|CommandRuleTests|GroupRiskTests|CouponTests"
 ```
 
+## Simulator: fake agent scenarios
+
+`tools/sim/run-scenario.sh <name>` resets `sandbox-shop`, changes files like a scripted set
+of agents, sends the matching events to the running app through the real hook shim, then
+compares what the app recorded with `tools/sim/scenarios/<name>.expected.json`. Events are
+built from the captured fixtures; only values of existing fields are replaced. The player
+is the `DiffloomSim` target. The app does not include it.
+
+### Checks (2026-12-09)
+
+| Check | Result |
+| --- | --- |
+| `swift test` | 136 tests passed, 0 failed |
+| `xcodegen generate`, `xcodebuild` | Pass |
+| Five scenarios against the running app | All PASS; `coupon` run again on the final build |
+| Without confirmation | Refuses to discard sandbox changes |
+
+| Scenario | Result |
+| --- | --- |
+| coupon | Yellow: one group, three sessions, R10 |
+| overlap | Red: same lines in `checkout.js` |
+| risky | Red: R1, R3, R4 (plus R10) |
+| single | One group, one session |
+| stuck | In progress; stale after 15 minutes |
+
+### Known gaps
+
+- No scenario command is run. The `git push` in `risky` is only an event.
+- `stuck` turns stale in the app only after 15 real minutes; tests pass the time in.
+- Each run uses new session ids, so simulated sessions pile up in the app's list.
+- A run that discards changes first copies the sandbox to `sandbox-shop-backups/`. Nothing
+  removes old copies.
+
+### Try it
+
+The app must be running. The command asks before discarding sandbox changes.
+
+```sh
+cd ~/Desktop/DiffLoom
+tools/sim/run-scenario.sh coupon    # also: overlap, risky, single, stuck
+```

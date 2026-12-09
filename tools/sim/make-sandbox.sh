@@ -1,10 +1,11 @@
 #!/bin/bash
 # Creates sandbox-shop/, the small git repository the scenarios play in.
 # The main repository ignores it, so run this once after cloning.
+# An argument creates it somewhere else (the tests do).
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/../.." && pwd)"
-shop="$root/sandbox-shop"
+shop="${1:-$root/sandbox-shop}"
 
 if [ -e "$shop" ]; then
   echo "sandbox-shop already exists, leaving it alone: $shop"

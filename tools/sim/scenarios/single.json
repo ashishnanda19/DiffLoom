@@ -1,0 +1,66 @@
+{
+  "about": "one agent, two files",
+  "steps": [
+    {
+      "session": "A",
+      "event": "session_start"
+    },
+    {
+      "session": "A",
+      "event": "prompt",
+      "text": "Show the total with two decimals"
+    },
+    {
+      "session": "A",
+      "event": "pre_tool_use",
+      "file": "format.js"
+    },
+    {
+      "write": "format.js",
+      "content": [
+        "function formatCents(amount) {",
+        "  return (amount / 100).toFixed(2);",
+        "}",
+        "",
+        "module.exports = { formatCents };"
+      ]
+    },
+    {
+      "session": "A",
+      "event": "post_tool_use",
+      "file": "format.js"
+    },
+    {
+      "session": "A",
+      "event": "pre_tool_use",
+      "file": "checkout.js"
+    },
+    {
+      "write": "checkout.js",
+      "content": [
+        "const { formatCents } = require(\"./format\");",
+        "",
+        "// Prices are in cents.",
+        "function cartTotal(cart) {",
+        "  return cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);",
+        "}",
+        "",
+        "function checkout(cart) {",
+        "  const total = cartTotal(cart);",
+        "  return { total, label: formatCents(total), items: cart.items.length };",
+        "}",
+        "",
+        "module.exports = { cartTotal, checkout };"
+      ]
+    },
+    {
+      "session": "A",
+      "event": "post_tool_use",
+      "file": "checkout.js"
+    },
+    {
+      "session": "A",
+      "event": "stop"
+    }
+  ]
+}

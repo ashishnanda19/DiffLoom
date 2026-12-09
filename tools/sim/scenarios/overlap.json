@@ -1,0 +1,85 @@
+{
+  "about": "two agents change the same lines",
+  "steps": [
+    {
+      "session": "A",
+      "event": "session_start"
+    },
+    {
+      "session": "A",
+      "event": "prompt",
+      "text": "Round the checkout total"
+    },
+    {
+      "session": "B",
+      "event": "session_start"
+    },
+    {
+      "session": "B",
+      "event": "prompt",
+      "text": "Add tax at checkout"
+    },
+    {
+      "session": "A",
+      "event": "pre_tool_use",
+      "file": "checkout.js"
+    },
+    {
+      "write": "checkout.js",
+      "content": [
+        "// Prices are in cents.",
+        "function cartTotal(cart) {",
+        "  return cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);",
+        "}",
+        "",
+        "function checkout(cart) {",
+        "  const total = cartTotal(cart);",
+        "  const rounded = Math.round(total);",
+        "  return { total: rounded, items: cart.items.length };",
+        "}",
+        "",
+        "module.exports = { cartTotal, checkout };"
+      ]
+    },
+    {
+      "session": "A",
+      "event": "post_tool_use",
+      "file": "checkout.js"
+    },
+    {
+      "session": "B",
+      "event": "pre_tool_use",
+      "file": "checkout.js"
+    },
+    {
+      "write": "checkout.js",
+      "content": [
+        "// Prices are in cents.",
+        "function cartTotal(cart) {",
+        "  return cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);",
+        "}",
+        "",
+        "function checkout(cart) {",
+        "  const total = cartTotal(cart);",
+        "  const rounded = Math.round(total * 1.2);",
+        "  return { total: rounded, items: cart.items.length };",
+        "}",
+        "",
+        "module.exports = { cartTotal, checkout };"
+      ]
+    },
+    {
+      "session": "B",
+      "event": "post_tool_use",
+      "file": "checkout.js"
+    },
+    {
+      "session": "A",
+      "event": "stop"
+    },
+    {
+      "session": "B",
+      "event": "stop"
+    }
+  ]
+}
