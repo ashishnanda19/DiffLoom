@@ -15,6 +15,13 @@ struct DiffloomApp: App {
         }
         .menuBarExtraStyle(.window)
 
+#if DEBUG
+        Window("Panel", id: "panel") {
+            DemoWindow(model: delegate.model)
+        }
+        .windowResizability(.contentSize)
+#endif
+
         Window("Diff", id: "diff") {
             DiffView(review: delegate.model.review)
         }
@@ -69,6 +76,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 #endif
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+#if DEBUG
+        // For screenshots: DIFFLOOM_APPEARANCE=light forces the light look on a dark Mac.
+        if ProcessInfo.processInfo.environment["DIFFLOOM_APPEARANCE"] == "light" {
+            NSApp.appearance = NSAppearance(named: .aqua)
+        }
+#endif
         do { try paths.prepare() } catch { Logger(subsystem: "com.ashish.diffloom", category: "capture").error("prepare: \(String(describing: error), privacy: .public)") }
         lock = InstanceLock.acquire(at: paths.lock)
         guard lock != nil else {
