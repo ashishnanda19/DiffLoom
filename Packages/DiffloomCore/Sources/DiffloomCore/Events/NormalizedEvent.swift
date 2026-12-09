@@ -76,6 +76,16 @@ public struct NormalizedEvent: Equatable, Sendable {
     }
 }
 
+extension NormalizedEvent {
+    /// The same event with its file paths replaced.
+    public func with(files: [String]) -> NormalizedEvent {
+        NormalizedEvent(
+            agent: agent, sessionID: sessionID, turnID: turnID, event: event, time: time, cwd: cwd,
+            repoRoot: repoRoot, tool: tool, toolName: toolName, files: files, command: command,
+            prompt: prompt, edit: edit)
+    }
+}
+
 extension NormalizedEvent: Codable {
     private enum Key: String, CodingKey {
         case v, agent, event, ts, cwd, tool, files, command, prompt, edit

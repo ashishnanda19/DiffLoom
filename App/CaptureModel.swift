@@ -15,6 +15,10 @@ final class CaptureModel {
     private(set) var rows: [Row] = []
     private(set) var sessions: [Session] = []
     private(set) var problem: String?
+    /// The row picked in the Sessions window, and the report on what it changed.
+    var selection: Session.ID?
+    private(set) var changes = ""
+    private var database: SessionDatabase?
 
     private static let limit = 200
     private var nextID = 0
@@ -36,11 +40,12 @@ final class CaptureModel {
         do {
             try paths.prepare()
             let intake = Intake(path: paths.database.path)
-            if intake.database == nil { problem = "The database could not be opened." }
+            database = intake.database
+            if database == nil { problem = "The database could not be opened." }
             let listener = try EventListener(token: token, queue: queue) { [weak self] agent, payload in
                 let event = RawEvent(receivedAt: Date(), agent: agent, payload: payload)
                 guard (try? log.append(event)) != nil else { return false }
-                let sessions = intake.take([event])
+                let sessions = intake.take([event], live: true)
                 Task { @MainActor in self?.add([event], sessions) }
                 return true
             }
@@ -51,7 +56,7 @@ final class CaptureModel {
                     let earlier = log.recent(limit)
                     let waiting = (try? Spool.replay(from: paths.spool, into: log)) ?? []
                     intake.rebuild()
-                    let sessions = intake.take(waiting)
+                    let sessions = intake.take(waiting, live: false)
                     let written =
                         (try? paths.writePrivate(token, to: paths.token)) != nil
                         && (try? paths.writePrivate(String(port), to: paths.port)) != nil
@@ -65,6 +70,22 @@ final class CaptureModel {
                 })
         } catch {
             problem = "Not listening: \(error.localizedDescription)"
+        }
+    }
+
+    /// Works out the selected session's changes. Off the capture queue, so a long diff
+    /// never delays a hook.
+    func loadChanges() {
+        guard let database, let id = selection else {
+            changes = "Pick a session in the Sessions window first."
+            return
+        }
+        changes = "Reading changes…"
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let text = DiffService(database: database).report(sessionID: id)
+            Task { @MainActor in
+                if self?.selection == id { self?.changes = text }
+            }
         }
     }
 

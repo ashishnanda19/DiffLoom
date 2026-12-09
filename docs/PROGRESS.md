@@ -8,7 +8,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | 0: Skeleton | Complete 2026-12-09. |
 | 1: Capture real events | Complete 2026-12-09. |
 | 2: Normalize events and track sessions | Complete 2026-12-09. |
-| 3 onwards | Not started |
+| 3: Git layer | Complete 2026-12-09. |
+| 4 onwards | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -199,4 +200,58 @@ app, with the raw log under Debug. Nine hooks (SPEC A16).
 - Pressing Escape sends no `Stop`; the session shows working until it goes stale.
 - Sessions from before this build are not listed.
 - `StopFailure` has no fixture, and `NotebookEdit` is treated as "other".
+
+## Phase 3: Git layer
+
+Git runner, repository lookup, change recorder, diff service and diff parser in Core
+(`Git/`); database version 2; Debug menu "Changes of selected session" (SPEC A18 to A20).
+
+Git is only read: no index refresh, and repository hooks, file watchers, external diff
+tools and text converters are off. The database now holds copies of files agents change,
+readable only by this user.
+
+### Checks (2026-12-09)
+
+| Check | Result |
+| --- | --- |
+| `swift test` | 68 tests passed, 0 failed |
+| `xcodegen generate`, `xcodebuild` | Pass |
+| Live database | Upgraded to version 2 with the earlier sessions kept |
+| Real session in `sandbox-shop` | Debug window listed only `coupon.js` (Edit, just the new line) and `phase3.js` (Bash, added); the earlier uncommitted work did not appear |
+
+### Known gaps
+
+- A diff compares the "before" copy with the file as it is now, so later edits by you or
+  another session show in it.
+- Anything that changes a file while a command runs (you, a formatter, a watcher) is
+  credited to the command. For a failed or refused command that lasts until the session's
+  next edit, prompt or stop.
+- Shell changes are missed for ignored files, files outside the session's repository,
+  folders without git, files a command both changes and commits, and branch switches or
+  pulls that leave files unmodified.
+- All git work for one event shares 0.7 s. In a very large repository a snapshot can be
+  skipped, with no warning.
+- Snapshots of a running command are in memory: restarting the app loses them, and events
+  replayed from the spool carry no shell changes.
+- Over 1 MB, a file is compared with the commit or listed with no lines. At most 200
+  already-modified files are copied per command.
+- A rename shows as a deletion and an addition.
+- macOS asks before the app reads a project in Desktop, Documents or Downloads, and a
+  rebuilt app may be asked again until it is signed (Phase 10). If refused, changes stay
+  empty and the app does not say why.
+- Stored copies are never removed.
+- Sessions from before this build list no changes.
+- The Changes window does not follow the selection: press Refresh.
+
+### Try it
+
+```sh
+cd ~/Desktop/DiffLoom
+xcodegen generate
+xcodebuild -scheme Diffloom -destination 'platform=macOS' -derivedDataPath DerivedData build
+open DerivedData/Build/Products/Debug/Diffloom.app
+```
+
+Run a Claude Code session in `sandbox-shop`, click its row in Sessions, then Debug,
+"Changes of selected session".
 

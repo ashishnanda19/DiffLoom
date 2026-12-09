@@ -20,7 +20,7 @@ public struct Touch: Equatable, Sendable {
 
 /// Sessions, events and file touches in SQLite.
 public struct SessionDatabase: Sendable {
-    private let queue: DatabaseQueue
+    let queue: DatabaseQueue
 
     /// Opens or creates the file, readable by this user only. Nil path: in memory.
     public init(path: String?) throws(DatabaseFailure) {
@@ -58,6 +58,14 @@ public struct SessionDatabase: Sendable {
                   path TEXT NOT NULL, ts DOUBLE NOT NULL, tool TEXT NOT NULL,
                   oldString TEXT, newString TEXT, ranges TEXT NOT NULL);
                 CREATE INDEX touches_session ON touches(sessionId);
+                """)
+        }
+        migrator.registerMigration("v2") { db in
+            try db.execute(sql: """
+                ALTER TABLE sessions ADD COLUMN commonDir TEXT;
+                CREATE TABLE snapshots(
+                  sessionId TEXT NOT NULL, path TEXT NOT NULL, existed INTEGER NOT NULL,
+                  content BLOB, PRIMARY KEY(sessionId, path));
                 """)
         }
         return migrator
@@ -151,8 +159,11 @@ public struct SessionDatabase: Sendable {
                     sessions[event.sessionID] = SessionTracker.reduce(
                         sessions[event.sessionID], event, now: event.time)
                 }
-                try db.execute(sql: "DELETE FROM sessions")
-                for session in sessions.values {
+                for var session in sessions.values {
+                    let stored = try Self.session(db, id: session.id)
+                    session.repoRoot = stored?.repoRoot
+                    session.commonDir = stored?.commonDir
+                    session.baselineCommit = stored?.baselineCommit
                     try Self.save(db, SessionTracker.refresh(session, now: now))
                 }
             }
@@ -161,7 +172,7 @@ public struct SessionDatabase: Sendable {
         }
     }
 
-    private static func session(_ db: Database, id: String) throws -> Session? {
+    static func session(_ db: Database, id: String) throws -> Session? {
         try Row.fetchOne(db, sql: "SELECT * FROM sessions WHERE id = ?", arguments: [id])
             .flatMap(session(row:))
     }
@@ -171,27 +182,29 @@ public struct SessionDatabase: Sendable {
             let state = SessionState(rawValue: row["state"])
         else { return nil }
         let ended: Double? = row["endedAt"]
-        return Session(
+        var session = Session(
             id: row["id"], agent: agent, cwd: row["cwd"], repoRoot: row["repoRoot"],
             baselineCommit: row["baselineCommit"],
             startedAt: Date(timeIntervalSince1970: row["startedAt"]),
             endedAt: ended.map(Date.init(timeIntervalSince1970:)), state: state,
             firstPrompt: row["firstPrompt"],
             lastEventAt: Date(timeIntervalSince1970: row["lastEventAt"]))
+        session.commonDir = row["commonDir"]
+        return session
     }
 
     private static func save(_ db: Database, _ session: Session) throws {
         try db.execute(
             sql: """
                 INSERT OR REPLACE INTO sessions(id, agent, cwd, repoRoot, baselineCommit,
-                  startedAt, endedAt, state, firstPrompt, lastEventAt)
-                VALUES (?,?,?,?,?,?,?,?,?,?)
+                  startedAt, endedAt, state, firstPrompt, lastEventAt, commonDir)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?)
                 """,
             arguments: [
                 session.id, session.agent.rawValue, session.cwd, session.repoRoot,
                 session.baselineCommit, session.startedAt.timeIntervalSince1970,
                 session.endedAt?.timeIntervalSince1970, session.state.rawValue,
-                session.firstPrompt, session.lastEventAt.timeIntervalSince1970,
+                session.firstPrompt, session.lastEventAt.timeIntervalSince1970, session.commonDir,
             ])
     }
 }

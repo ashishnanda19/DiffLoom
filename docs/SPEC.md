@@ -224,9 +224,15 @@ Accepted on 2026-12-09 after the plan review.
 - **A16 More Claude hooks.** Also register `PermissionRequest` (a permission dialog showed
   no `Notification` in testing) and `StopFailure` (fires instead of `Stop` on API errors).
 - **A17 Green.** A group with no flags is green when its sessions are done, ended or stale.
+- **A18 Failed commands.** No extra hook. The snapshot taken before a shell command is
+  compared at "command finished" or, if that never comes, at the session's next edit,
+  prompt, stop or end. A file an edit tool already reported meanwhile is not credited to
+  the command. Accepted with the Phase 3 plan.
+- **A19 File identity.** A file is its worktree plus its path. Events and touches store
+  absolute paths; `repo_root` and the common git dir are kept on the session.
+- **A20 No commits.** A repository with no commits is compared against the empty tree.
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 
 ## Open questions, to settle at the named phase
-- Phase 3: identify files by workspace plus path (worktrees); handle a repo with no commits.
 - Phase 7 and 9: GUI apps do not inherit the shell PATH; resolve `claude`, `code`, `git`.

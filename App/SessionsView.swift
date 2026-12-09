@@ -2,12 +2,15 @@ import DiffloomCore
 import SwiftUI
 
 struct SessionsView: View {
-    let model: CaptureModel
+    @Bindable var model: CaptureModel
 
     var body: some View {
         // Redrawn twice a minute, so quiet sessions turn stale on screen.
         TimelineView(.periodic(from: .now, by: 30)) { context in
-            Table(model.sessions.map { SessionTracker.refresh($0, now: context.date) }) {
+            Table(
+                model.sessions.map { SessionTracker.refresh($0, now: context.date) },
+                selection: $model.selection
+            ) {
                 TableColumn("Agent") { (session: Session) in
                     Text(session.agent.rawValue)
                 }

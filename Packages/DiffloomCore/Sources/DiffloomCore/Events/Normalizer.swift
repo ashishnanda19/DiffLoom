@@ -34,6 +34,17 @@ public enum Normalizer {
                 ? edit(input, response: payload["tool_response"] as? [String: Any]) : nil)
     }
 
+    /// The whole file as it was before a finished edit, when the agent reports it.
+    public static func originalFile(_ raw: RawEvent) -> Snapshot? {
+        guard let payload = (try? JSONSerialization.jsonObject(with: raw.payload)) as? [String: Any],
+            let response = payload["tool_response"] as? [String: Any]
+        else { return nil }
+        if let original = response["originalFile"] as? String {
+            return Snapshot(existed: true, content: Data(original.utf8))
+        }
+        return response["type"] as? String == "create" ? Snapshot(existed: false, content: nil) : nil
+    }
+
     private static func kind(of name: String, _ payload: [String: Any]) -> NormalizedEvent.Kind? {
         switch name {
         case "SessionStart": .sessionStart

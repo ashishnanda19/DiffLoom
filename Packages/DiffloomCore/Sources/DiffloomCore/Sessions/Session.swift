@@ -13,8 +13,9 @@ public struct Session: Equatable, Sendable, Identifiable {
     public let id: String
     public let agent: Agent
     public let cwd: String
-    /// Filled by the git layer in Phase 3.
+    /// The top of the working tree, and the git folder its project shares.
     public var repoRoot: String?
+    public var commonDir: String?
     public var baselineCommit: String?
     public var startedAt: Date
     public var endedAt: Date?
@@ -27,6 +28,7 @@ public struct Session: Equatable, Sendable, Identifiable {
         baselineCommit: String? = nil, startedAt: Date, endedAt: Date? = nil,
         state: SessionState, firstPrompt: String? = nil, lastEventAt: Date
     ) {
+        self.commonDir = nil
         self.id = id
         self.agent = agent
         self.cwd = cwd
