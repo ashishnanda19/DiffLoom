@@ -56,11 +56,6 @@ struct DiffloomApp: App {
             EventLogView(model: delegate.model)
         }
         .defaultSize(width: 640, height: 420)
-
-        Window("Changes", id: "changes") {
-            ChangesView(model: delegate.model)
-        }
-        .defaultSize(width: 680, height: 480)
     }
 }
 

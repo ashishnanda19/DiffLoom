@@ -13,7 +13,7 @@ struct WelcomeView: View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Welcome to Diffloom").font(.title2.weight(.semibold))
-                Text("It collects what your coding agents change, groups it and flags risk. Everything stays on this Mac. Four quick steps:")
+                Text("Connect your coding agents. Everything stays on this Mac.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
@@ -30,7 +30,7 @@ struct WelcomeView: View {
             }
             Divider()
             HStack {
-                Text("Then start a Claude Code or Codex session in any repository. Its first group appears in the menu bar.")
+                Text("Then start a Claude Code or Codex session in any repo. Its first group appears in the menu bar.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
@@ -42,7 +42,7 @@ struct WelcomeView: View {
             }
             .padding(14)
         }
-        .frame(width: 560, height: 740)
+        .frame(width: 540, height: 660)
         .task {
             await setup.refresh()
 #if DEBUG
@@ -78,13 +78,13 @@ struct WelcomeView: View {
             number: 2, title: "Connect your agents",
             status: setup.anyInstalled ? .good : .waiting
         ) {
-            Text("Diffloom listens through hooks in each agent's settings file. A backup is made before anything is written, and your other settings are kept.")
+            Text("Diffloom listens through hooks in each agent's settings. A backup is made first and your other settings are kept.")
             ForEach(HookTarget.allCases, id: \.self) { target in
                 AgentCard(target: target, state: setup.agents[target] ?? .init()) {
                     setup.install(target)
                 }
             }
-            Text("Codex asks you to trust new hooks: type /hooks in Codex once and approve Diffloom's.")
+            Text("Codex asks you to trust new hooks: run /hooks in Codex once and approve Diffloom's.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -92,14 +92,14 @@ struct WelcomeView: View {
 
     private var testStep: some View {
         Step(number: 3, title: "Test the connection", status: testStatus) {
-            Text("Sends a harmless test event through the installed script, the way an agent's hook would.")
+            Text("Sends a harmless test event the way an agent's hook would.")
             HStack {
                 Button("Send test event") { Task { await setup.sendTest() } }
                     .disabled(!setup.hasShim || setup.test == .waiting)
                 switch setup.test {
                 case .idle: EmptyView()
                 case .waiting: ProgressView().controlSize(.small)
-                case .connected: Text("Connected").foregroundStyle(.green).fontWeight(.medium)
+                case .connected: Label("Connected", systemImage: "checkmark").foregroundStyle(.green).fontWeight(.medium).transition(.scale.combined(with: .opacity))
                 case .silent:
                     Text("Diffloom did not hear it. Events are saved and arrive when the app listens again.")
                         .foregroundStyle(.red)
@@ -111,7 +111,7 @@ struct WelcomeView: View {
 
     private var notificationsStep: some View {
         Step(number: 4, title: "Notifications", status: notificationStatus) {
-            Text("Get a banner when a group is ready for review or a session needs you. Do Not Disturb is in the menu bar panel.")
+            Text("A banner when a group is ready or a session needs you.")
             switch setup.notifications {
             case .authorized?, .provisional?:
                 Text("Allowed.")
@@ -210,6 +210,8 @@ private struct Step<Content: View>: View {
                 .foregroundStyle(colour)
                 .font(.title3)
                 .frame(width: 24)
+                .contentTransition(.symbolEffect(.replace))
+                .animation(.snappy(duration: 0.3), value: status)
                 .accessibilityLabel(label)
             VStack(alignment: .leading, spacing: 8) {
                 Text("\(number). \(title)").font(.headline)

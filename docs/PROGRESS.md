@@ -642,3 +642,9 @@ Rules: SPEC A32.
 
 ## Website tidy (2026-12-09)
 - Removed the floating corner labels and the stats band with the rule belt (and `CountUp`); removed the thread into the closing logo and its rings. Enriched existing animations instead (see DESIGN.md "Interaction layer"). Lint clean; Playwright 33 passed, 1 skipped. Not committed.
+
+## Mac app UI tidy (2026-12-09)
+- Panel: slide between the list and a group, quiet icon footer (Preferences, Do Not Disturb, More), a line under each group saying what is flagged, session chips show what each session was asked. Hover and approve feedback; working sessions get a slow ring (still with Reduce Motion).
+- Group and diff: status says Critical, Warning or Clear; flags are one line each with file:line; reasons start collapsed so the files come first; diff header shows +/- counts. Internal rule IDs are no longer shown (kept in a tooltip).
+- Removed from the shipped UI: "Test: restart the listener", the "Changes" debug window, the agent name repeated on every file row, and long explanatory text in Welcome, About, Preferences and Send back.
+- Checks: xcodebuild succeeds, swift test 314 passed. Looked at dark-mode captures of the panel, group, diff, send back, preferences, welcome and about. The animations themselves were not watched live, and light mode was not re-captured reliably.

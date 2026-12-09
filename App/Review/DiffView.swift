@@ -64,8 +64,16 @@ struct DiffPageView: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            Text(file.name).font(.system(.headline, design: .monospaced)).lineLimit(1)
-            Text(file.change.rawValue).font(.caption).foregroundStyle(.secondary)
+            Text(file.name)
+                .font(.system(.headline, design: .monospaced))
+                .lineLimit(1)
+                .truncationMode(.middle)
+            if !file.isBinary {
+                Text("+\(page.rows.filter { $0.kind == .added }.count)")
+                    .foregroundStyle(Color(.systemGreen))
+                Text("−\(page.rows.filter { $0.kind == .removed }.count)")
+                    .foregroundStyle(Color(.systemRed))
+            }
             if !agents.isEmpty {
                 Text(agents).font(.caption).foregroundStyle(.secondary)
             }
@@ -74,12 +82,16 @@ struct DiffPageView: View {
             Button(state.state == .approved ? "Unapprove" : "Approve") {
                 review.toggleApproval(file, now: state.state)
             }
+            .buttonStyle(.borderedProminent)
+            .tint(state.state == .approved ? .gray : .accentColor)
             Button("Revert file…") { review.revert(file, in: card) }
                 .help("Put the file back as it was before the agent changed it. A copy is kept.")
             EditorButton { review.openInEditor(file.path, line: file.hunks.first?.newStart) }
         }
+        .font(.callout.monospacedDigit())
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
+        .animation(.snappy(duration: 0.2), value: state.state)
     }
 }
 
@@ -90,7 +102,7 @@ private struct MessageBar: View {
     var body: some View {
         HStack(spacing: 8) {
             Dot(colour: flag.severity.colour, label: flag.severity.title, size: 8)
-            Text("\(flag.ruleID) · \(prefix)\(flag.message)").font(.callout)
+            Text("\(prefix)\(flag.message)").font(.callout)
             Spacer()
         }
         .padding(.horizontal, 14)
@@ -127,7 +139,7 @@ struct DiffRowView: View {
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 if let flag = row.flags.max(by: { $0.severity < $1.severity }) {
-                    Text("\(flag.ruleID) · \(flag.message)")
+                    Text(flag.message)
                         .font(.caption)
                         .lineLimit(1)
                         .padding(.horizontal, 6)

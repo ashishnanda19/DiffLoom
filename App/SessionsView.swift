@@ -12,7 +12,7 @@ struct SessionsView: View {
                 selection: $model.selection
             ) {
                 TableColumn("Agent") { (session: Session) in
-                    Text(session.agent.rawValue)
+                    Text(session.agent.title)
                 }
                 .width(min: 50, ideal: 60)
                 TableColumn("Folder") { (session: Session) in

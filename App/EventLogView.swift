@@ -11,7 +11,7 @@ struct EventLogView: View {
             }
             .width(min: 80, ideal: 90)
             TableColumn("Agent") { row in
-                Text(row.summary.agent.rawValue)
+                Text(row.summary.agent.title)
             }
             .width(min: 50, ideal: 60)
             TableColumn("Event") { row in

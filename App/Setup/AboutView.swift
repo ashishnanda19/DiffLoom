@@ -4,31 +4,26 @@ import SwiftUI
 struct AboutView: View {
     private var version: String {
         let info = Bundle.main.infoDictionary
-        let short = info?["CFBundleShortVersionString"] as? String ?? "0"
-        let build = info?["CFBundleVersion"] as? String ?? "0"
-        return "Version \(short) (\(build))"
+        return "Version \(info?["CFBundleShortVersionString"] as? String ?? "0")"
     }
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 8) {
             Image(nsImage: NSApplication.shared.applicationIconImage)
                 .resizable()
-                .frame(width: 96, height: 96)
+                .frame(width: 88, height: 88)
                 .accessibilityHidden(true)
             Text("Diffloom").font(.title.weight(.semibold))
             Text(version).font(.callout).foregroundStyle(.secondary)
-            Text("Collects what Claude Code and Codex change, groups related changes across sessions and flags risk.")
+            Text("What Claude Code and Codex changed, grouped and flagged, in one review.")
                 .multilineTextAlignment(.center)
                 .font(.callout)
-            Divider().padding(.vertical, 4)
-            Text("Everything stays on your Mac. The only thing that ever leaves it is an AI review you switch on and start yourself, sent through your own Claude Code login.")
+                .padding(.top, 4)
+            Text("Everything stays on your Mac. Only an AI review you start yourself leaves it, through your own Claude Code login.")
                 .multilineTextAlignment(.center)
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text("Diffloom is in development. Check what an agent changed before you rely on it.")
-                .multilineTextAlignment(.center)
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .padding(.top, 2)
         }
         .padding(24)
         .frame(width: 340)

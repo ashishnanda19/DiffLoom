@@ -7,7 +7,7 @@ struct GroupView: View {
     let card: GroupCard
     let review: ReviewModel
     let show: (String) -> Void
-    @State private var showReasons = true
+    @State private var showReasons = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -41,36 +41,45 @@ struct GroupView: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 8) {
-                Dot(colour: card.risk.status.colour, label: card.risk.status.title, size: 12)
-                    .padding(.top, 4)
+                Dot(colour: card.risk.status.colour, label: card.risk.status.title, size: 12, live: !card.isReady)
+                    .padding(.top, 5)
                 Text(card.group.label).font(.title3.weight(.semibold)).lineLimit(3)
             }
-            Text("\(card.project) · \(card.risk.status.title)\(card.isReady ? "" : " · in progress")")
-                .font(.callout)
-                .foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                Text(card.project).foregroundStyle(.secondary)
+                Pill(text: card.risk.status.title, colour: card.risk.status.colour)
+                if !card.isReady { Pill(text: "in progress", colour: Color(.systemBlue)) }
+                if card.state != .unreviewed {
+                    Pill(text: card.state == .approved ? "approved" : "sent back", colour: card.state == .approved ? Color(.systemGreen) : .secondary)
+                        .transition(.scale.combined(with: .opacity))
+                }
+            }
+            .font(.callout)
             HStack(spacing: 8) {
-                Button(card.isApproved ? "Unapprove" : "Approve all") { review.toggleApproval(card) }
-                    .help("Mark every file in this group as reviewed. An approval lapses if a file changes.")
+                if card.isApproved {
+                    Button("Unapprove") { review.toggleApproval(card) }
+                } else {
+                    Button("Approve all") { review.toggleApproval(card) }
+                        .buttonStyle(.borderedProminent)
+                        .help("Mark every file in this group as reviewed. An approval lapses if a file changes.")
+                }
                 Button("Send back…") {
                     review.sendBackPath = card.id
                     show("sendback")
                 }
                 .help("Write a prompt from the flags to give back to the agent.")
                 AIReviewButton(card: card, review: review)
-                if card.state != .unreviewed {
-                    Text(card.state == .approved ? "approved" : "sent back")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
             }
+            .controlSize(.regular)
         }
+        .animation(.snappy(duration: 0.25), value: card.state)
     }
 
     private var reasons: some View {
-        DisclosureGroup(isExpanded: $showReasons) {
-            VStack(alignment: .leading, spacing: 4) {
+        DisclosureGroup(isExpanded: $showReasons.animation(.snappy(duration: 0.25))) {
+            VStack(alignment: .leading, spacing: 5) {
                 if card.group.reasons.isEmpty {
                     Text("Nothing links these files to each other.").foregroundStyle(.secondary)
                 }
@@ -82,6 +91,8 @@ struct GroupView: View {
         } label: {
             Text("Why these files are grouped").font(.subheadline.weight(.semibold))
         }
+        .padding(10)
+        .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 10))
     }
 
     @ViewBuilder private var flags: some View {
@@ -89,30 +100,34 @@ struct GroupView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Flags").font(.subheadline.weight(.semibold))
                 ForEach(Array(card.risk.flags.enumerated()), id: \.offset) { _, flag in
-                    HStack(alignment: .top, spacing: 8) {
+                    HStack(spacing: 8) {
                         Dot(colour: flag.severity.colour, label: flag.severity.title, size: 8)
-                            .padding(.top, 5)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(flag.message)
-                            Text(place(flag)).font(.caption).foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 0)
+                        Text(flag.message).lineLimit(1)
+                        Spacer(minLength: 8)
+                        Text(place(flag))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
                         if let path = flag.path {
                             EditorButton { review.openInEditor(path, line: flag.line) }
                         }
                     }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 7)
+                    .background(flag.severity.colour.opacity(0.1), in: .rect(cornerRadius: 8))
+                    .help(flag.ruleID)
                 }
             }
         }
     }
 
-    /// "R10 · checkout.js:12", or the session for a command.
+    /// "checkout.js:12", or the session for a command.
     private func place(_ flag: Flag) -> String {
         if let path = flag.path {
-            return "\(flag.ruleID) · \(card.name(path))\(flag.line.map { ":\($0)" } ?? "")"
+            return "\(card.name(path))\(flag.line.map { ":\($0)" } ?? "")"
         }
         let who = card.sessions.first { $0.id == flag.sessionID }
-        return "\(flag.ruleID) · \(who.map { "\($0.agent.title) in \($0.folderName)" } ?? "a session")"
+        return who.map { "\($0.agent.title) in \($0.folderName)" } ?? "a session"
     }
 }
 
@@ -187,11 +202,11 @@ private struct SessionSection: View {
                 Text(session.state.title).font(.caption).foregroundStyle(.secondary)
             }
             if let prompt = session.firstPrompt {
-                Text(prompt).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                Text("“\(prompt)”").font(.caption).foregroundStyle(.secondary).lineLimit(2)
             }
             ForEach(section.files) { entry in
                 FileRow(
-                    entry: entry, agent: session.agent, state: card.reviews[entry.file.path] ?? .unreviewed,
+                    entry: entry, state: card.reviews[entry.file.path] ?? .unreviewed,
                     open: { open(entry.file.path) },
                     approve: { review.toggleApproval(entry.file, now: card.reviews[entry.file.path]?.state ?? .unreviewed) },
                     editor: { review.openInEditor(entry.file.path, line: entry.file.hunks.first?.newStart) })
@@ -202,7 +217,6 @@ private struct SessionSection: View {
 
 private struct FileRow: View {
     let entry: GroupDetail.Entry
-    let agent: Agent
     let state: FileReview
     let open: () -> Void
     let approve: () -> Void
@@ -223,10 +237,6 @@ private struct FileRow: View {
                             .font(.system(.callout, design: .monospaced))
                             .lineLimit(1)
                             .truncationMode(.middle)
-                        Text(agent.title)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
                         ReviewTag(review: state)
                         Spacer(minLength: 0)
                         Dot(colour: entry.status.colour, label: entry.status.title, size: 8)
@@ -240,13 +250,15 @@ private struct FileRow: View {
                         .foregroundStyle(state.state == .approved ? Color(.systemGreen) : .secondary)
                 }
                 .buttonStyle(.plain)
+                .symbolEffect(.bounce, value: state.state == .approved)
                 .help(state.state == .approved ? "Take the approval back" : "Approve this file")
                 .accessibilityLabel(state.state == .approved ? "Unapprove" : "Approve")
                 EditorButton(action: editor)
             }
             .padding(.horizontal, 6)
-            .background(hovering ? Color.primary.opacity(0.07) : .clear, in: .rect(cornerRadius: 5))
+            .background(Color.primary.opacity(hovering ? 0.07 : 0), in: .rect(cornerRadius: 6))
             .onHover { hovering = $0 }
+            .animation(.easeOut(duration: 0.12), value: hovering)
             ForEach(Array(entry.overlaps.enumerated()), id: \.offset) { _, overlap in
                 Label(overlap.note, systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)

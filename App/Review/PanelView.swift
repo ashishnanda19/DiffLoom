@@ -6,60 +6,79 @@ import SwiftUI
 struct PanelView: View {
     let model: CaptureModel
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(Notifier.quietKey) private var quiet = false
 
     private var review: ReviewModel { model.review }
 
     var body: some View {
         VStack(spacing: 0) {
-            if let card = review.openGroup.flatMap(review.board.card(containing:)) {
-                GroupView(card: card, review: review, show: show)
-            } else {
-                overview
+            ZStack {
+                if let card = review.openGroup.flatMap(review.board.card(containing:)) {
+                    GroupView(card: card, review: review, show: show)
+                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                } else {
+                    overview
+                        .transition(.move(edge: .leading).combined(with: .opacity))
+                }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipped()
             Divider()
             footer
         }
         .frame(width: 420, height: 560)
+        .animation(reduceMotion ? nil : .snappy(duration: 0.28), value: review.openGroup)
         .onAppear { review.refresh() }
     }
 
     private var overview: some View {
         let board = review.board
         return VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text("Review").font(.headline)
-                Text(summary(board)).font(.callout).foregroundStyle(.secondary)
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text("Review").font(.title3.weight(.semibold))
+                if !board.cards.isEmpty {
+                    Text(summary(board))
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .contentTransition(.numericText())
+                }
                 Spacer()
                 Button("Clear") { review.clear() }
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(.secondary)
                     .disabled(board.cards.isEmpty && board.chips.isEmpty)
                     .help("Hide finished sessions. Nothing is deleted, and a session that acts again returns.")
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
+            .padding(.horizontal, 16)
+            .padding(.top, 14)
+            .padding(.bottom, 10)
 
             if let message = review.message {
                 Text(message)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .padding(.horizontal, 14)
-                    .padding(.bottom, 6)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 8)
             }
             ForEach(problems, id: \.self) { problem in
-                Text(problem)
+                Label(problem, systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
-                    .foregroundStyle(.red)
-                    .padding(.horizontal, 14)
-                    .padding(.bottom, 6)
+                    .foregroundStyle(Color(.systemRed))
+                    .padding(8)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Color(.systemRed).opacity(0.1), in: .rect(cornerRadius: 8))
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 8)
             }
             if !board.chips.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
                         ForEach(board.chips) { SessionChipView(chip: $0) }
                     }
-                    .padding(.horizontal, 14)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 4)
                 }
-                .frame(height: 28)
                 .padding(.bottom, 8)
             }
             Divider()
@@ -67,62 +86,71 @@ struct PanelView: View {
                 empty
             } else {
                 ScrollView {
-                    LazyVStack(spacing: 0) {
+                    LazyVStack(spacing: 2) {
                         ForEach(board.cards) { card in
                             GroupRow(card: card) { review.openGroup = card.id }
-                            Divider().padding(.leading, 14)
+                                .transition(.opacity.combined(with: .move(edge: .top)))
                         }
                     }
+                    .padding(6)
                 }
+                .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: board.cards.map(\.id))
             }
         }
     }
 
     private var empty: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 8) {
             Spacer()
+            Image(systemName: "tray")
+                .font(.system(size: 30, weight: .light))
+                .foregroundStyle(.tertiary)
             Text("Nothing to review").font(.headline)
-            Text("Changes your agents make show up here, grouped.")
+            Text("Changes your agents make appear here, grouped.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
             Spacer()
         }
         .frame(maxWidth: .infinity)
+        .transition(.opacity)
     }
 
     private var footer: some View {
-        HStack {
-            Button("Preferences…") { show("preferences") }
-            if review.lastRevert != nil {
-                Button("Undo last revert…") { review.undoLast() }
-            }
-            Button {
-                quiet.toggle()
-            } label: {
-                Image(systemName: quiet ? "bell.slash.fill" : "bell")
-            }
-            .buttonStyle(.borderless)
-            .help(quiet ? "Do Not Disturb is on. Click to get notifications again." : "Turn on Do Not Disturb")
-            .accessibilityLabel(quiet ? "Do Not Disturb, on" : "Do Not Disturb, off")
-            Menu("More") {
+        HStack(spacing: 2) {
+            IconButton(symbol: "gearshape", help: "Preferences") { show("preferences") }
+            IconButton(
+                symbol: quiet ? "bell.slash.fill" : "bell",
+                help: quiet ? "Do Not Disturb is on. Click to get notifications again." : "Turn on Do Not Disturb"
+            ) { quiet.toggle() }
+            Menu {
                 Button("About Diffloom") { show("about") }
                 Button("Set up again…") { show("welcome") }
                 Divider()
-                Button("Sessions") { show("sessions") }
-                Button("Event log") { show("event-log") }
-                Button("Changes of selected session") {
-                    model.loadChanges()
-                    show("changes")
+                Menu("Diagnostics") {
+                    Button("Sessions") { show("sessions") }
+                    Button("Event log") { show("event-log") }
                 }
-                Divider()
-                Button("Test: restart the listener") { model.simulateListenerFailure() }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .frame(width: 26, height: 24)
             }
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
             .fixedSize()
+            .help("More")
+            if review.lastRevert != nil {
+                Button("Undo last revert") { review.undoLast() }
+                    .buttonStyle(.borderless)
+                    .padding(.leading, 6)
+                    .transition(.opacity)
+            }
             Spacer()
             Button("Quit") { NSApplication.shared.terminate(nil) }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
                 .keyboardShortcut("q")
         }
-        .padding(.horizontal, 14)
+        .padding(.horizontal, 10)
         .padding(.vertical, 8)
     }
 
@@ -131,7 +159,7 @@ struct PanelView: View {
     }
 
     private func summary(_ board: ReviewBoard) -> String {
-        board.cards.isEmpty ? "" : "\(board.readyCount) of \(board.cards.count) ready"
+        "\(board.readyCount) of \(board.cards.count) ready"
     }
 
     private func show(_ window: String) {
@@ -145,17 +173,11 @@ struct SessionChipView: View {
 
     var body: some View {
         let session = chip.session
-        HStack(spacing: 5) {
-            Dot(colour: session.state.colour, label: session.state.title, size: 7)
-            Text("\(session.agent.title) · \(session.folderName)")
+        HStack(spacing: 6) {
+            Dot(colour: session.state.colour, label: session.state.title, size: 7, live: session.state == .working)
+            Text("\(session.agent.title) · \(label)")
                 .font(.caption)
                 .lineLimit(1)
-            if let prompt = session.firstPrompt?.split(whereSeparator: \.isNewline).first {
-                Text(String(prompt.prefix(16)) + (prompt.count > 16 ? "…" : ""))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
             if !chip.flags.isEmpty {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .font(.caption2)
@@ -163,10 +185,17 @@ struct SessionChipView: View {
                     .accessibilityLabel(chip.flags.map(\.message).joined(separator: ", "))
             }
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, 9)
         .padding(.vertical, 4)
-        .background(.quaternary, in: Capsule())
+        .background(.quaternary.opacity(0.7), in: Capsule())
         .help(help)
+    }
+
+    /// What the session was asked, which tells sessions in one repository apart; else the folder.
+    private var label: String {
+        let session = chip.session
+        guard let line = session.firstPrompt?.split(whereSeparator: \.isNewline).first else { return session.folderName }
+        return line.count > 24 ? String(line.prefix(24)) + "…" : String(line)
     }
 
     private var help: String {
@@ -183,43 +212,49 @@ struct GroupRow: View {
     let open: () -> Void
     @State private var hovering = false
 
+    private var worst: Flag? { card.risk.flags.max { $0.severity < $1.severity } }
+
     var body: some View {
         Button(action: open) {
             HStack(alignment: .top, spacing: 10) {
-                Dot(colour: card.risk.status.colour, label: card.risk.status.title, size: 10)
-                    .padding(.top, 4)
+                Dot(colour: card.risk.status.colour, label: card.risk.status.title, size: 10, live: !card.isReady)
+                    .padding(.top, 5)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(card.group.label)
                         .font(.system(size: 13, weight: .medium))
                         .lineLimit(1)
-                    HStack(spacing: 6) {
+                    HStack(spacing: 5) {
                         Text(card.project)
                         Text("·")
                         Text("^[\(card.sessions.count) session](inflect: true)")
                         Text("·")
                         Text("^[\(card.group.files.count) file](inflect: true)")
-                        if !card.isReady {
-                            Text("in progress")
-                                .padding(.horizontal, 5)
-                                .background(Color(.systemBlue).opacity(0.2), in: Capsule())
-                        }
+                        if !card.isReady { Pill(text: "in progress", colour: Color(.systemBlue)) }
                     }
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
+                    if let worst {
+                        Text(card.risk.flags.count > 1 ? "\(worst.message) · +\(card.risk.flags.count - 1) more" : worst.message)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(hovering ? .secondary : .tertiary)
+                    .offset(x: hovering ? 2 : 0)
                     .padding(.top, 4)
             }
-            .padding(.horizontal, 14)
+            .padding(.horizontal, 10)
             .padding(.vertical, 9)
             .contentShape(Rectangle())
-            .background(hovering ? Color.primary.opacity(0.06) : .clear)
+            .background(Color.primary.opacity(hovering ? 0.07 : 0), in: .rect(cornerRadius: 8))
         }
         .buttonStyle(.plain)
         .onHover { hovering = $0 }
+        .animation(.easeOut(duration: 0.14), value: hovering)
     }
 }

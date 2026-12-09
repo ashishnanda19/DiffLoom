@@ -25,9 +25,9 @@ struct SendBackView: View {
         let picked = flags.indices.filter(chosen.contains).map { flags[$0] }
         let prompt = SendBack.prompt(flags: picked, note: note, name: card.name)
         return Form {
-            Section("Send back: \(card.group.label)") {
+            Section(card.group.label) {
                 if flags.isEmpty {
-                    Text("Nothing was flagged. Write what you want changed.").foregroundStyle(.secondary)
+                    Text("Nothing was flagged. Say what you want changed.").foregroundStyle(.secondary)
                 }
                 ForEach(Array(flags.enumerated()), id: \.offset) { index, flag in
                     Toggle(isOn: Binding(
@@ -36,16 +36,18 @@ struct SendBackView: View {
                     ) {
                         VStack(alignment: .leading) {
                             Text(flag.message)
-                            Text(flag.path.map { "\(flag.ruleID) · \(card.name($0))\(flag.line.map { ":\($0)" } ?? "")" } ?? flag.ruleID)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                            if let path = flag.path {
+                                Text("\(card.name(path))\(flag.line.map { ":\($0)" } ?? "")")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
                 }
                 TextField("Your note (optional)", text: $note, axis: .vertical)
                     .lineLimit(3...6)
             }
-            Section("The prompt") {
+            Section("Prompt") {
                 Text(prompt.isEmpty ? "Tick a flag or write a note." : prompt)
                     .font(.system(.callout, design: .monospaced))
                     .foregroundStyle(prompt.isEmpty ? .secondary : .primary)
@@ -54,22 +56,23 @@ struct SendBackView: View {
             }
             Section {
                 Button("Copy prompt") { _ = review.sendBack(card, flags: picked, note: note) }
+                    .buttonStyle(.borderedProminent)
                     .disabled(prompt.isEmpty)
                 ForEach(card.sessions) { session in
                     if session.agent == .claude {
-                        Button("Copy, then resume \(session.folderName) in Terminal") {
+                        Button("Copy and resume \(label(session)) in Terminal") {
                             _ = review.sendBack(card, flags: picked, note: note)
                             review.resume(session)
                         }
                         .disabled(prompt.isEmpty)
                         .help(session.firstPrompt ?? session.id)
                     } else {
-                        Text("\(session.agent.title) in \(session.folderName): copy the prompt and paste it in.")
+                        Text("\(session.agent.title) in \(session.folderName): paste the copied prompt into the session.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                 }
-                Text("Terminal opens on the session; paste the prompt there. macOS asks once whether Diffloom may control Terminal.")
+                Text("Terminal opens on the session; paste the prompt there. macOS asks once to let Diffloom control Terminal.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -77,6 +80,12 @@ struct SendBackView: View {
         .formStyle(.grouped)
         .onAppear { start(flags) }
         .onChange(of: review.sendBackPath) { start(flags) }
+    }
+
+    /// What the session was asked tells sessions in one folder apart.
+    private func label(_ session: Session) -> String {
+        guard let line = session.firstPrompt?.split(whereSeparator: \.isNewline).first else { return session.folderName }
+        return "“" + (line.count > 28 ? String(line.prefix(28)) + "…" : String(line)) + "”"
     }
 
     /// Everything that needs action is ticked; "review carefully" notes are not.
