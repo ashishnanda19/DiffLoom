@@ -20,6 +20,7 @@ public struct ReviewLoader: Sendable {
             var name: String
             var edits: [Touch] = []
             var hunks: [Hunk]?
+            var change = ChangedFile.Change.modified
         }
         var found: [String: Found] = [:]
         // Oldest first: the earliest "before" copy covers every later change.
@@ -38,8 +39,9 @@ public struct ReviewLoader: Sendable {
                         project: session.commonDir ?? session.cwd,
                         name: DiffService.name(path, in: session))
                 entry.edits += edits
-                if entry.hunks == nil {
-                    entry.hunks = changed.first { $0.path == path }?.diff.hunks
+                if entry.hunks == nil, let file = changed.first(where: { $0.path == path }) {
+                    entry.hunks = file.diff.hunks
+                    entry.change = file.change
                 }
                 found[path] = entry
             }
@@ -51,8 +53,8 @@ public struct ReviewLoader: Sendable {
             guard let hunks = entry.hunks else { continue }
             projects[entry.project, default: []].append(
                 ReviewFile(
-                    path: path, name: entry.name, hunks: hunks, text: Self.text(path),
-                    edits: entry.edits))
+                    path: path, name: entry.name, change: entry.change, hunks: hunks,
+                    text: Self.text(path), edits: entry.edits))
         }
         return projects
     }

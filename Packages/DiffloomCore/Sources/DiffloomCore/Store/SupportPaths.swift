@@ -18,6 +18,8 @@ public struct SupportPaths: Equatable, Sendable {
     public var rawLog: URL { root.appending(path: "events-raw.jsonl") }
     public var lock: URL { root.appending(path: "lock") }
     public var database: URL { root.appending(path: "diffloom.sqlite") }
+    /// Optional: the user's changes to the risk rules.
+    public var riskConfig: URL { root.appending(path: "risk.json") }
 
     /// Creates the folder, readable by this user only.
     public func prepare() throws(StoreError) {

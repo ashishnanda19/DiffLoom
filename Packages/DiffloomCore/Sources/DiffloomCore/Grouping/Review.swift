@@ -6,6 +6,7 @@ public struct ReviewFile: Equatable, Sendable {
     public let path: String
     /// Relative to its worktree.
     public let name: String
+    public let change: ChangedFile.Change
     public let hunks: [Hunk]
     /// The file as it is now. Empty when deleted, binary or very large.
     public let text: String
@@ -14,9 +15,13 @@ public struct ReviewFile: Equatable, Sendable {
     /// Names this file defines, and those its change added or altered.
     public let symbols: Symbols
 
-    public init(path: String, name: String, hunks: [Hunk] = [], text: String = "", edits: [Touch]) {
+    public init(
+        path: String, name: String, change: ChangedFile.Change = .modified, hunks: [Hunk] = [],
+        text: String = "", edits: [Touch]
+    ) {
         self.path = path
         self.name = name
+        self.change = change
         self.hunks = hunks
         self.text = text
         self.edits = edits.sorted { $0.time < $1.time }

@@ -10,7 +10,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | 2: Normalize events and track sessions | Complete 2026-12-09. |
 | 3: Git layer | Complete 2026-12-09. |
 | 4: Grouping and overlap detection | Complete 2026-12-09. |
-| 5 onwards | Not started |
+| 5: Risk engine | Complete 2026-12-09. |
+| Simulator, 6 onwards | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -291,5 +292,39 @@ to A23).
 ```sh
 cd ~/Desktop/DiffLoom/Packages/DiffloomCore
 swift test --filter "CouponTests|EdgeTests|OverlapTests|GrouperTests"
+```
+
+## Phase 5: Risk engine
+
+Rules R1 to R10, their settings and the group colour in Core (`Risk/`), plus reading a
+session's shell commands from its events. No UI (SPEC A24 to A27).
+
+### Checks (2026-12-09)
+
+| Check | Result |
+| --- | --- |
+| `swift test` | 128 tests passed, 0 failed |
+| `xcodegen generate`, `xcodebuild` | Pass |
+| Golden coupon | R10 on `checkout.js` and `coupon.js`; the group is yellow |
+| This repository's own commits | Removed two false alarms (a placeholder file "deleted", documents that mention a key header) |
+| This conversation's commands | The three that pushed are flagged; text that only mentions a push is not |
+| Real `sandbox-shop` sessions (copy of the database) | Yellow: R10 on `coupon.js` and `coupon.test.js`, one overlap |
+
+### Known gaps
+
+- R10 is broad: a project about shopping will often be yellow.
+- R4 misses a push hidden in a script, an alias, `xargs` or `timeout`, and an agent's
+  `rm -rf` run as a command (R8 reads files only).
+- R4 cannot tell a refused command from a failed one.
+- R2 knows three kinds of secret. Passwords and other providers' keys pass.
+- Rules read the diff: binary files and files too large to copy get path rules only.
+- A push by a session that changed no files is in no group; Phase 6 shows it on the session.
+- Nothing reads `risk.json` in the app yet; Phase 6 does.
+
+### Try it
+
+```sh
+cd ~/Desktop/DiffLoom/Packages/DiffloomCore
+swift test --filter "RiskRuleTests|CommandRuleTests|GroupRiskTests|CouponTests"
 ```
 

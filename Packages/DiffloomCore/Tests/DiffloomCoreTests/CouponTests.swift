@@ -93,6 +93,17 @@ struct CouponTests {
         #expect(group.reasons.contains("checkout.js references applyCoupon from coupon.js"))
         #expect(group.reasons.contains("coupon.test.js tests coupon.js"))
         #expect(group.overlaps.isEmpty)
+
+        // Phase 5: money-related files, so the group asks for a careful look.
+        let all = projects.values.first ?? []
+        let commands = try sessions.flatMap { try player.database.commands(sessionID: $0.id) }
+        let risk = RiskEngine.assess(
+            group, flags: RiskEngine.flags(all), commands: commands, sessions: sessions)
+        let money = risk.flags.filter { $0.ruleID == "R10" }.compactMap(\.path)
+        #expect(money.contains(repo.root + "/checkout.js"))
+        #expect(money.contains(repo.root + "/coupon.js"))
+        #expect(risk.flags.allSatisfy { $0.ruleID == "R10" })
+        #expect(risk.status == .yellow)
     }
 
     @Test("a session recorded without its repository stays in the project")

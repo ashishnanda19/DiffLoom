@@ -240,6 +240,16 @@ Accepted on 2026-12-09 after the plan review.
 - **A23 Overlap lines.** Each edit records only the lines it added and removed. A later
   session changing lines another wrote is red; after a shell command lines are unknown
   and the overlap is yellow.
+- **A24 R10.** Money words count in file names and in added or removed lines. Chosen by
+  the owner. Documentation and lockfiles count by name only.
+- **A25 R9.** A large deletion is lines lost (removed minus added), so a rewrite is not
+  one. The 40 percent test needs a file of 10 lines or more. Chosen by the owner.
+- **A26 R4.** A publishing command that ran is critical; one refused or failed is a
+  warning, "tried to run". Chosen by the owner.
+- **A27 Rule details.** R2 wants the full `-----BEGIN ... PRIVATE KEY` header and never
+  repeats what it found. R3 ignores renamed or moved tests. R8 skips documentation.
+  A lockfile change is large from 100 lines. Rules are changed in `risk.json` in the
+  app's support folder; fields left out keep their defaults.
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 
