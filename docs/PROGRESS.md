@@ -123,7 +123,7 @@ Run on 2026-12-09 with Xcode 27.2.
 | `xcodebuild -scheme Diffloom -destination 'platform=macOS' build` | Succeeds |
 | Built app | `LSUIElement` true, macOS 14.0, signed to run locally, template menu bar image |
 | Launch | Running as an accessory app (no Dock icon), no crash report |
-| Icon in the menu bar | Seen in the owner's screenshot |
+| Icon in the menu bar | Seen by the owner, popover reads "Diffloom is running" |
 
 Before Xcode was installed, `swift test` failed on the Command Line Tools alone
 (`TestingMacros` plugin not found). It needs Xcode.
@@ -134,7 +134,6 @@ Before Xcode was installed, `swift test` failed on the Command Line Tools alone
   matters from Phase 1, when each copy would write the listener's port and token.
 - The bundle id is the plan's placeholder, `com.example.diffloom`.
 - Opening the app from Spotlight or Finder shows nothing: it lives only in the menu bar.
-- The popover's message and Quit button were not confirmed by eye.
 
 ### Try it
 
