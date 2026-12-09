@@ -657,3 +657,10 @@ Rules: SPEC A32.
 - Debug screenshot helper: `DIFFLOOM_GROUP=N` opens the Nth group and waits for the board to settle; `DIFFLOOM_DIFF` also matches a full path.
 - Noted, not changed: R8 (destructive patterns) only reads file contents, so `psql -c "DROP TABLE ..."` run as a command is not flagged (the SQL file was). Unrelated changes are bundled in "Other changes" by design, so one session's push can sit with another's small edit. Both are product decisions.
 - Not committed.
+
+## Destructive commands and real-agent test (2026-12-10)
+- R8 now also flags a destructive command an agent ran (`rm -rf`, `psql -c "DROP TABLE ..."`, `chmod 777`, curl piped into sh), as a warning ("Ran a destructive command", or "Tried a destructive command" when refused). Text that is only printed or searched for (`echo "rm -rf x"`, `git commit -m "drop table"`, `grep`) is not flagged. Code: `CommandRule`. Tests: `CommandRuleTests`.
+- Real Claude Code sessions (haiku, headless, project-level hooks into the Debug app) in a copy of the acme sandbox: three at once on overlapping files, then one that changed files only through Bash (git mv, rm, echo >, rm -rf, git push). Groups, the "2 sessions changed X in different places" note, the Bash-made adds, deletes and renames, R4 and the new R8 all came out right.
+- Bug found and fixed: when a session that started later edited a file before an earlier-started session did, the diff was taken from the earlier-started session's "before" copy, which already held the other's change. That change was missing from the diff and from Revert. `ReviewLoader` now takes the diff from the session that touched the file first. Regression test: `DiffCacheTests` "a session that starts later but edits first...".
+- Noted, not changed: a group's label is the first 60 characters of the first prompt, so a long prompt shows cut mid-word (spec rule, tested). Codex was not run (not installed here); its path is covered only by fixtures and the simulator. A failed `git push` is still reported as "Ran git push" (critical).
+- Checks: swift test 318 passed, xcodebuild succeeds. Not committed.

@@ -25,11 +25,10 @@ public struct ReviewLoader: Sendable {
             var project: String
             var name: String
             var edits: [Touch] = []
-            var diff: FileDiff?
-            var base: String?
+            /// The sessions that touched it, with the time of each one's first touch.
+            var candidates: [(session: Session, first: Date)] = []
         }
         var found: [String: Found] = [:]
-        // Oldest first: the earliest "before" copy covers every later change.
         for var session in sessions.sorted(by: { $0.startedAt < $1.startedAt }) {
             // A session recorded without its repository would look like another project.
             if session.commonDir == nil, let repo = locator.locate(session.cwd) {
@@ -46,27 +45,38 @@ public struct ReviewLoader: Sendable {
                         project: session.commonDir ?? session.cwd,
                         name: DiffService.name(path, in: session))
                 entry.edits += edits
-                // One diff per file, however many sessions touched it.
-                if entry.diff == nil {
-                    entry.diff = try cache.diff(
-                        session: session.id, path: path, root: session.repoRoot
-                    ) { () throws(DatabaseFailure) in try diffs.diff(session, path: path) }
-                    entry.base = entry.diff == nil ? nil : session.id
-                }
+                entry.candidates.append((session, edits.map(\.time).min() ?? session.startedAt))
                 found[path] = entry
+            }
+        }
+
+        // One diff per file, however many sessions touched it. It is taken from the session
+        // that touched the file first, whose "before" copy covers every later change. That is
+        // not always the session that started first: one that starts later can edit sooner.
+        var diffed: [String: (diff: FileDiff, base: String)] = [:]
+        for (path, entry) in found {
+            for candidate in entry.candidates.sorted(by: { $0.first < $1.first }) {
+                let session = candidate.session
+                if let diff = try cache.diff(
+                    session: session.id, path: path, root: session.repoRoot,
+                    compute: { () throws(DatabaseFailure) in try diffs.diff(session, path: path) })
+                {
+                    diffed[path] = (diff, session.id)
+                    break
+                }
             }
         }
 
         var projects: [String: [ReviewFile]] = [:]
         for (path, entry) in found.sorted(by: { $0.key < $1.key }) {
             // No session's diff shows anything: the file is as it was.
-            guard let diff = entry.diff else { continue }
+            guard let (diff, base) = diffed[path] else { continue }
             projects[entry.project, default: []].append(
                 ReviewFile(
                     path: path, name: entry.name,
                     change: diff.isNew ? .added : diff.isDeleted ? .deleted : .modified,
                     isBinary: diff.isBinary, hunks: diff.hunks, text: Self.text(path),
-                    edits: entry.edits, baseSessionID: entry.base))
+                    edits: entry.edits, baseSessionID: base))
         }
         return projects
     }

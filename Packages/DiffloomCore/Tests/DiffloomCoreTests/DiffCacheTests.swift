@@ -47,6 +47,29 @@ private final class Clock: @unchecked Sendable {
 struct DiffCacheTests {
     private let now = Date(timeIntervalSince1970: 200)
 
+    @Test("a session that starts later but edits first is not left out of the diff")
+    func editedFirst() throws {
+        let repo = try TempRepo(commit: ["a.js": "one\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\n"])
+        let player = try Player()
+        let cwd = repo.folder.path
+        // "early" starts first but edits last; "late" starts after it and edits first.
+        try player.send("session_start", session: "early", cwd: cwd)
+        try player.send("session_start", session: "late", cwd: cwd)
+        try player.edit(
+            repo, "a.js", to: "ONE\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten\n",
+            session: "late")
+        try player.edit(
+            repo, "a.js", to: "ONE\ntwo\nthree\nfour\nfive\nsix\nseven\neight\nnine\nTEN\n",
+            session: "early")
+
+        let sessions = try player.database.sessions(now: now)
+        let files = try ReviewLoader(database: player.database).files(sessions).values.flatMap { $0 }
+        let file = try #require(files.first)
+        let added = file.hunks.flatMap(\.lines).filter { $0.kind == .added }.map(\.text)
+        #expect(added == ["ONE", "TEN"])
+        #expect(file.baseSessionID == "late")
+    }
+
     @Test("a second look at unchanged files asks git for nothing")
     func remembered() throws {
         let repo = try TempRepo(commit: ["a.js": "one\n", "b.js": "one\n"])

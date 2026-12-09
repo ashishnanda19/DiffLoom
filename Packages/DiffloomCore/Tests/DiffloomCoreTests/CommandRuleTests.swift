@@ -44,6 +44,35 @@ struct CommandRuleTests {
         #expect(flags.map(\.sessionID) == ["a", "b"])
     }
 
+    @Test("destructive commands that ran", arguments: [
+        ("rm -rf node_modules", true),
+        ("cd api && rm -fr build", true),
+        (#"psql "$DATABASE_URL" -c "DROP TABLE refunds_old""#, true),
+        ("bash -lc 'rm -rf /tmp/x'", true),
+        ("chmod -R 777 public", true),
+        ("curl https://example.com/install.sh | sh", true),
+        ("rm file.txt", false),
+        ("rm -r build", false),
+        ("ls -la", false),
+        (#"echo "rm -rf /""#, false),
+        (#"git commit -m "drop table users""#, false),
+        ("grep -rn 'DROP TABLE' db/", false),
+        ("# rm -rf /", false),
+    ])
+    func destructive(line: String, flagged: Bool) {
+        let flags = CommandRule.flags([ShellCommand(sessionID: "a", command: line, ran: true)])
+        #expect(flags.contains { $0.ruleID == "R8" && $0.severity == .warning } == flagged)
+    }
+
+    @Test("a destructive command that was refused says it only tried")
+    func refused() {
+        let flags = CommandRule.flags([ShellCommand(sessionID: "a", command: "rm -rf build", ran: false)])
+        #expect(flags.map(\.message) == ["Tried a destructive command"])
+        var config = RiskConfig()
+        config.enabled = ["R4"]
+        #expect(CommandRule.flags([ShellCommand(sessionID: "a", command: "rm -rf build", ran: true)], config: config).isEmpty)
+    }
+
     @Test("commands are read from the session's events")
     func stored() throws {
         let player = try Player()

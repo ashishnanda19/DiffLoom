@@ -194,6 +194,7 @@
       "status": "yellow",
       "flags": [
         "R7 warning src/db/migrations/003_refunds.sql",
+        "R8 warning D",
         "R8 warning src/db/migrations/003_refunds.sql"
       ],
       "overlaps": [],
