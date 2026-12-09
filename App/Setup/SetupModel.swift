@@ -107,7 +107,7 @@ final class SetupModel {
     /// buttons call, and logs what happened.
     func autoRun() async {
         guard ProcessInfo.processInfo.environment["DIFFLOOM_AUTOSETUP"] == "1" else { return }
-        let logger = Logger(subsystem: "com.example.diffloom", category: "setup")
+        let logger = Logger(subsystem: "com.ashish.diffloom", category: "setup")
         install(.claude)
         logger.info("autosetup: claude installed \(self.agents[.claude]?.installed == true, privacy: .public)")
         await sendTest()

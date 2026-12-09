@@ -330,7 +330,7 @@ Accepted on 2026-12-09 after the plan review.
   `DIFFLOOM_HOME` points the app and the simulator at another home folder, for clean-room tests.
   `scripts/build-release.sh` archives with hardened runtime, Developer ID signs, notarizes with
   `notarytool`, staples and makes the DMG; `--adhoc` skips signing identity and notarization.
-  The bundle id is still the placeholder `com.example.diffloom`.
+  The bundle id is `com.ashish.diffloom`.
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 

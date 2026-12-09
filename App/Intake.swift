@@ -9,7 +9,7 @@ final class Intake: @unchecked Sendable {
     /// Where an unreadable database was moved, so the user can be told.
     let setAside: URL?
     private let recorder: ChangeRecorder?
-    private let logger = Logger(subsystem: "com.example.diffloom", category: "capture")
+    private let logger = Logger(subsystem: "com.ashish.diffloom", category: "capture")
 
     init(path: String) {
         var opened: OpenedDatabase?

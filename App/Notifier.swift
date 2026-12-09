@@ -19,7 +19,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
 
     /// Called with a group's id when the user clicks its notification.
     var opened: (String) -> Void = { _ in }
-    private let logger = Logger(subsystem: "com.example.diffloom", category: "notify")
+    private let logger = Logger(subsystem: "com.ashish.diffloom", category: "notify")
     private var center: UNUserNotificationCenter { .current() }
 
     func install() {

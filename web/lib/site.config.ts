@@ -9,16 +9,16 @@ export const site = {
   /** Set to the production origin once a domain is chosen, e.g. "https://example.com". */
   url: "",
   contactEmail: "ashish.nanda1902@gmail.com",
-  /** Leave empty until a real, signed file exists. The site never links to a missing file. */
-  downloadUrl: "",
+  /** Leave empty until a real file exists. The site never links to a missing file. An unnotarized build is fine while the download page explains Open Anyway. */
+  downloadUrl: "https://github.com/ashishnanda19/diffloom-releases/releases/download/v0.1.0/Diffloom-0.1.0.dmg",
   requirement: "macOS 14 Sonoma or later",
-  buildStatus: "First build coming soon",
+  buildStatus: "Early access, free",
   links: {
     linkedin: "https://www.linkedin.com/in/ashishnanda19/",
     github: "https://github.com/ashishnanda19",
   },
   announcement: {
-    text: "Early access is on the way. Local-first, no account.",
+    text: "Early access is open. Local-first, no account.",
     linkLabel: "See how it works",
     href: "/#how",
   },

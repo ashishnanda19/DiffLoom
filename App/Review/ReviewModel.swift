@@ -33,13 +33,13 @@ final class ReviewModel {
     private var running = false
     private var again = false
     private var timer: Task<Void, Never>?
-    nonisolated let logger = Logger(subsystem: "com.example.diffloom", category: "review")
+    nonisolated let logger = Logger(subsystem: "com.ashish.diffloom", category: "review")
     /// Group, risk and diff work happens on `queue`, never on the main thread.
-    private let queue = DispatchQueue(label: "com.example.diffloom.review", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "com.ashish.diffloom.review", qos: .userInitiated)
     /// Reverts, undo and editor launches wait here, so they never delay a rebuild.
-    let actionQueue = DispatchQueue(label: "com.example.diffloom.actions", qos: .userInitiated)
+    let actionQueue = DispatchQueue(label: "com.ashish.diffloom.actions", qos: .userInitiated)
     /// An AI review takes up to two minutes: it has its own queue.
-    let aiQueue = DispatchQueue(label: "com.example.diffloom.ai", qos: .userInitiated)
+    let aiQueue = DispatchQueue(label: "com.ashish.diffloom.ai", qos: .userInitiated)
 
     init(board: ReviewBoard = .empty) {
         self.board = board

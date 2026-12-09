@@ -13,8 +13,8 @@ const sections: LegalSection[] = [
     title: "Early access",
     body: (
       <p>
-        {site.name} is in development. There is no public build yet. When there is one, it will be early software that can
-        change, break or be withdrawn.
+        {site.name} is early-access software, still in development. It can change, break or be withdrawn. Builds are not yet
+        notarized by Apple, so macOS asks you to approve the first launch.
       </p>
     ),
   },

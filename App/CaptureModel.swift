@@ -32,9 +32,9 @@ final class CaptureModel {
     private var stopping = false
     private let token = UUID().uuidString + UUID().uuidString
     private let paths: SupportPaths
-    private let logger = Logger(subsystem: "com.example.diffloom", category: "capture")
+    private let logger = Logger(subsystem: "com.ashish.diffloom", category: "capture")
     /// Every read and write of the log happens here, one at a time.
-    private let queue = DispatchQueue(label: "com.example.diffloom.capture")
+    private let queue = DispatchQueue(label: "com.ashish.diffloom.capture")
 
     init(paths: SupportPaths, review: ReviewModel = ReviewModel()) {
         self.paths = paths

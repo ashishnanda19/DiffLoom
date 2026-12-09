@@ -69,7 +69,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 #endif
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        do { try paths.prepare() } catch { Logger(subsystem: "com.example.diffloom", category: "capture").error("prepare: \(String(describing: error), privacy: .public)") }
+        do { try paths.prepare() } catch { Logger(subsystem: "com.ashish.diffloom", category: "capture").error("prepare: \(String(describing: error), privacy: .public)") }
         lock = InstanceLock.acquire(at: paths.lock)
         guard lock != nil else {
             // Another copy is already listening. Leave its files alone.
@@ -85,7 +85,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         // Lets a script make the listener fail, to check that it comes back.
         failureWatch = DistributedNotificationCenter.default().addObserver(
-            forName: .init("com.example.diffloom.debug.failListener"), object: nil, queue: .main
+            forName: .init("com.ashish.diffloom.debug.failListener"), object: nil, queue: .main
         ) { [model] _ in
             MainActor.assumeIsolated { model.simulateListenerFailure() }
         }

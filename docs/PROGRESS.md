@@ -142,7 +142,7 @@ Before Xcode was installed, `swift test` failed on the Command Line Tools alone
 
 - Nothing stops two copies of the app running (Xcode's Run beside an opened build). It
   matters from Phase 1, when each copy would write the listener's port and token.
-- The bundle id is the plan's placeholder, `com.example.diffloom`.
+- The bundle id was the plan's placeholder `com.example.diffloom`; it is now `com.ashish.diffloom`.
 - Opening the app from Spotlight or Finder shows nothing: it lives only in the menu bar.
 
 ### Try it
@@ -595,8 +595,8 @@ Rules: SPEC A32.
 
 - **Not notarized.** This Mac has no Developer ID certificate, so signing with one, `notarytool`
   and `stapler` are written but never run. The "fresh macOS account installs the DMG" check is
-  yours: it needs the paid Apple Developer Program ($99 a year) and a real bundle id (it is still
-  `com.example.diffloom`; set `BUNDLE_ID`).
+  yours: it needs the paid Apple Developer Program ($99 a year) (the bundle id is now
+  `com.ashish.diffloom`).
 - Banners were not seen on screen: macOS asks permission once and I cannot press Allow. The
   decisions are unit-tested; the banner call is the standard one. Clicking a banner marks its group
   open for the next time you click the menu bar icon (a menu bar app cannot be opened from code).
@@ -613,3 +613,12 @@ Rules: SPEC A32.
 2. Show the exact change for Claude Code, Install, Send test event: "Connected".
 3. Run `tools/sim/run-scenario.sh coupon --yes`; the group appears. Click the bell in the panel for
    Do Not Disturb. To try the DMG: `scripts/build-release.sh --adhoc`.
+
+## Early-access release (2026-12-09)
+
+- Bundle id changed to `com.ashish.diffloom` (project.yml, Logger subsystems, queue labels).
+- `scripts/build-release.sh --adhoc` DMG (not notarized) published as v0.1.0 on the public repo
+  `ashishnanda19/diffloom-releases`. The source repo stays private.
+- Users approve the first launch with System Settings, Privacy & Security, Open Anyway. The note
+  is in the README, on /download and in the FAQ. Remove all three once the app is notarized.
+- `web/lib/site.config.ts` `downloadUrl` points at the release asset.

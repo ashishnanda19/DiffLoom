@@ -11,8 +11,8 @@
 #   DEVELOPER_ID     the certificate name, e.g. "Developer ID Application: Your Name (TEAMID1234)"
 #   NOTARY_PROFILE   a keychain profile made once with:
 #                    xcrun notarytool store-credentials <name> --apple-id <id> --team-id <TEAM> --password <app-specific password>
-#   BUNDLE_ID        optional. Overrides the placeholder com.example.diffloom from project.yml. Set a real
-#                    one before shipping: it ties notifications, the login item and settings to you.
+#   BUNDLE_ID        optional. Overrides the bundle id in project.yml (com.ashish.diffloom). Keep it stable:
+#                    notifications, the login item and settings are tied to it.
 #
 # Output goes to build/release/: Diffloom.xcarchive, Diffloom.app, Diffloom-<version>.dmg
 set -euo pipefail
@@ -130,7 +130,7 @@ codesign --verify --deep --strict "$mount/Diffloom.app"
 echo
 echo "Done: $dmg"
 if [ "$MODE" = adhoc ]; then
-  echo "Ad-hoc signed: it runs on this Mac only. For other Macs run it without --adhoc, with a Developer ID."
+  echo "Ad-hoc signed, not notarized: other Macs show a Gatekeeper warning and the user must click Open Anyway (see README, First launch). For no warning, run without --adhoc, with a Developer ID."
 else
   echo "Signed, notarized and stapled."
 fi

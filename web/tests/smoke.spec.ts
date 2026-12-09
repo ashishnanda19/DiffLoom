@@ -90,8 +90,19 @@ test("accordion works by keyboard", async ({ page }) => {
   await expect(items.first()).not.toHaveAttribute("open", "");
 });
 
+test("/download links to a real file and explains Open Anyway", async ({ page }) => {
+  test.skip((site.downloadUrl as string) === "", "no file yet; the not-ready page is tested below");
+  expect(site.downloadUrl).toMatch(/^https:\/\/.+\.dmg$/);
+  await page.goto("/download");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Download ${site.name}`);
+  await expect(page.locator(`main a[href="${site.downloadUrl}"]`)).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "If macOS says it cannot verify Diffloom" })).toBeVisible();
+  await expect(page.getByText("Open Anyway", { exact: false }).first()).toBeVisible();
+  await expect(page.locator("main pre")).toContainText("xattr -dr com.apple.quarantine /Applications/Diffloom.app");
+});
+
 test("/download is honest while there is no file, and validates the email", async ({ page }) => {
-  expect(site.downloadUrl).toBe("");
+  test.skip((site.downloadUrl as string) !== "", "a file is published, so the not-ready page is not shown");
   await page.goto("/download");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The first build is not ready yet");
   await expect(page.locator(`main a[href="mailto:${site.contactEmail}"]`)).toBeVisible();
