@@ -289,6 +289,23 @@ Accepted on 2026-12-09 after the plan review.
   names are "Claude Code" and "Codex". No real `PermissionRequest` was captured (the run
   needed no approval); its mapping follows the docs until one is. Chosen by the owner
   (real run for fixtures).
+- **A31 AI review (Phase 9).** Optional and off by default (Preferences). Only the "Run AI
+  review" button of one group sends anything: the group's name, each session's first prompt,
+  the changed lines of its files (marked with the sessions that changed them) and the rule
+  flags so far, to Anthropic through the user's own Claude Code login. Files flagged R1 or R2
+  (found by Diffloom itself, whatever the caller or the settings say) and binary files are never
+  sent; the prompt only counts them, and the app names them to the user. Each diff is cut at
+  12,000 characters and the prompt at 60,000, with a visible note, and files past the limit are
+  left out. It runs `claude -p --output-format json --tools "" --settings
+  '{"disableAllHooks": true}' --no-session-persistence --disable-slash-commands
+  --strict-mcp-config` from one empty folder of its own, prompt on stdin, 120 s limit (not
+  `--bare`, which would skip the keychain login). The answer is a JSON array of `{severity,
+  files, line, title, explanation, suggestedFix}`; it may sit in a code fence or have text
+  around it; an item without a title is dropped and counted; nothing is guessed. Findings
+  become flags with rule id `AI1`, never above `warning`, shown under their own heading, and
+  they do not change a group's colour or the menu bar dot. Results are cached by a hash of the
+  sent diffs plus the prompt version, and marked out of date when the diffs change. Chosen by
+  the owner.
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 

@@ -38,6 +38,15 @@
         return PanelView(model: model)
     }
 
+    #Preview("Group: AI review") {
+        let model = PreviewData.model()
+        if let card = model.review.board.cards.first {
+            model.review.openGroup = card.id
+            model.review.aiStates[card.id] = PreviewData.aiState(for: card)
+        }
+        return PanelView(model: model)
+    }
+
     #Preview("Send back") {
         let review = ReviewModel(board: PreviewData.board("risky"))
         review.sendBackPath = review.board.cards.first?.id

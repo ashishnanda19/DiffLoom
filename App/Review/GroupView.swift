@@ -25,6 +25,7 @@ struct GroupView: View {
                     header
                     reasons
                     flags
+                    AIReviewSection(card: card, review: review)
                     ForEach(GroupDetail.sections(card)) { section in
                         SessionSection(section: section, card: card, review: review, open: open)
                     }
@@ -57,6 +58,7 @@ struct GroupView: View {
                     show("sendback")
                 }
                 .help("Write a prompt from the flags to give back to the agent.")
+                AIReviewButton(card: card, review: review)
                 if card.state != .unreviewed {
                     Text(card.state == .approved ? "approved" : "sent back")
                         .font(.caption)

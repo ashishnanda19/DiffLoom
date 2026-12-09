@@ -96,6 +96,28 @@
                 reviews: records)
         }
 
+        /// A review result as the AI could have given it for this group, for previews.
+        static func aiState(for card: GroupCard, stale: Bool = false) -> AIState {
+            let json = """
+                {"hash": "\(stale ? "an older diff" : ReviewPromptBuilder.hash(card.group, flags: card.risk.flags))",
+                 "at": 0, "skipped": 0, "truncated": [],
+                 "leftOut": [{"name": ".env", "reason": "looks like it holds a secret"}],
+                 "findings": [
+                   {"severity": "warning", "files": ["checkout.js", "coupon.js"], "line": 9,
+                    "title": "Fixed coupon can make the total negative",
+                    "explanation": "applyCoupon returns 500 for WELCOME5 without capping it at the cart total, and checkout subtracts it unchecked, so a 300-cent cart ends at -200.",
+                    "suggestedFix": "Return Math.min(discount, total) from applyCoupon."},
+                   {"severity": "review", "files": ["coupon.test.js"], "line": null,
+                    "title": "No test covers the over-discount case",
+                    "explanation": "The tests use a 2000-cent cart, so WELCOME5 never exceeds the total.",
+                    "suggestedFix": null}]}
+                """
+            guard let result = try? JSONDecoder().decode(AIReviewResult.self, from: Data(json.utf8)) else {
+                return .failed("preview data could not be read")
+            }
+            return .done(result, cached: false)
+        }
+
         static func model(
             _ name: String = "coupon", working: Bool = false, approved: Set<String> = [],
             lapsed: Set<String> = []

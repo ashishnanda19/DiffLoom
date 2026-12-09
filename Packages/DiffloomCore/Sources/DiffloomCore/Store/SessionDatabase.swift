@@ -96,6 +96,11 @@ public struct SessionDatabase: Sendable {
                   path TEXT PRIMARY KEY, state TEXT NOT NULL, hash TEXT NOT NULL, at DOUBLE NOT NULL)
                 """)
         }
+        migrator.registerMigration("v6") { db in
+            try db.execute(sql: """
+                CREATE TABLE ai_review(hash TEXT PRIMARY KEY, json BLOB NOT NULL, at DOUBLE NOT NULL)
+                """)
+        }
         return migrator
     }
 

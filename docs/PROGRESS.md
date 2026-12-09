@@ -15,7 +15,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | 6: Menu bar UI | Complete 2026-12-09. |
 | 7: Actions | Complete 2026-12-09. |
 | 8: Codex | Complete 2026-12-09. |
-| 9 onwards | Not started |
+| 9: AI review | Complete 2026-12-09. |
+| 10 | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -515,3 +516,48 @@ Codex sessions work like Claude Code sessions, alone or mixed. Rules: SPEC A30.
 2. Ask each to change `coupon.js` / `checkout.js`.
 3. The panel shows one group; the session section names "Claude Code" and "Codex"; the diff
    header names who changed the file. Or, without agents: `tools/sim/run-scenario.sh mixed`.
+
+## Phase 9: AI review
+
+Optional, off by default. Rules: SPEC A31.
+
+### Built
+
+- Core `AIReview/`: `ReviewPromptBuilder` (pure; leaves out R1/R2 and binary files, caps
+  sizes, hashes the diffs), `AIFindings` (defensive parser, severity capped at warning),
+  `AIReviewer` with an `AIRunning` runner and a cache, `ClaudeRunner` (headless `claude`,
+  no tools, hooks off, stdin, timeout). Database migration v6 adds `ai_review`.
+- App: a toggle and the plain "what leaves your Mac" text in Preferences, a "Run AI review"
+  button and spinner per group, an "AI suggestions: verify yourself" section with
+  explanation, suggested fix, open-in-editor, what was not sent, and an out-of-date note.
+
+### Checks
+
+- `swift test`: 274 tests in 53 suites pass (no network); `xcodegen generate` and
+  `xcodebuild` succeed; all six simulator scenarios PASS on the rebuilt app.
+- Done when: `DIFFLOOM_LIVE_AI=1 swift test --filter AILiveTests` sent the coupon group to
+  the real `claude` twice, and both times the first finding was the bug: "Fixed coupon can
+  make total negative" (`WELCOME5` is 500 cents, `checkout` subtracts it unchecked), with a
+  fix and `checkout.js` line 9. The first prompt worked; it was not changed. About 11 seconds
+  per run.
+- The run does not report itself: no Diffloom event came from its folder, so hooks stay off.
+- Offscreen renders checked: button, spinner, results, out-of-date, error, Preferences.
+
+### Known gaps
+
+- An AI answer can be wrong or incomplete. It also pointed out other things (a non-string
+  coupon code, a duplicated cart total); only the negative total is the planted-style bug.
+- Claude Code keeps one empty record for the review's working folder in `~/.claude/projects`
+  (`...diffloom-ai-review`); it is reused, never one per review.
+- It uses the Claude model your login defaults to, and a few cents of your usage per run.
+- No progress detail while it works (up to two minutes) and no cancel button yet.
+- The button and results were not clicked by me in the real app: only the render and the
+  same code path through the live test.
+
+### Try it (2 minutes)
+
+1. Preferences, switch on "Offer Run AI review on each group".
+2. Press **Clear**, run `tools/sim/run-scenario.sh coupon`.
+3. Open the coupon group and press **Run AI review**. After about 10 to 20 seconds the
+   "AI suggestions" section lists the negative-total problem first. Press it again: the
+   saved result appears at once.

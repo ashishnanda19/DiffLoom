@@ -20,6 +20,8 @@ final class ReviewModel {
     var message: String?
     /// The revert "Undo last revert" would undo.
     private(set) var lastRevert: Backup?
+    /// The AI review of each group, by group id. Empty until the button is pressed.
+    var aiStates: [String: AIState] = [:]
 
     var database: SessionDatabase?
     var actions: ReviewActions?
@@ -33,6 +35,8 @@ final class ReviewModel {
     private let queue = DispatchQueue(label: "com.example.diffloom.review", qos: .userInitiated)
     /// Reverts, undo and editor launches wait here, so they never delay a rebuild.
     let actionQueue = DispatchQueue(label: "com.example.diffloom.actions", qos: .userInitiated)
+    /// An AI review takes up to two minutes: it has its own queue.
+    let aiQueue = DispatchQueue(label: "com.example.diffloom.ai", qos: .userInitiated)
 
     init(board: ReviewBoard = .empty) {
         self.board = board
