@@ -622,3 +622,7 @@ Rules: SPEC A32.
 - Users approve the first launch with System Settings, Privacy & Security, Open Anyway. The note
   is in the README, on /download and in the FAQ. Remove all three once the app is notarized.
 - `web/lib/site.config.ts` `downloadUrl` points at the release asset.
+- Privacy and Terms pages rewritten against the code (2026-12-09): the AI review list now includes
+  the first 400 characters of each session's prompt, file names, agent names and flags; added what is
+  stored and for how long (30 days, backups until uninstall), the agents' own providers, GitHub
+  downloads, and a full list of what the app can change. Still marked "Draft. Needs legal review."
