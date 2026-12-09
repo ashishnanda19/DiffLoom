@@ -1,0 +1,10 @@
+{
+  "session_id": "aec05e1f-8d64-4255-b0e3-8b1a2eeafb33",
+  "transcript_path": "/Users/dev/.claude/projects/-Users-dev-Desktop-DiffLoom-sandbox-shop/aec05e1f-8d64-4255-b0e3-8b1a2eeafb33.jsonl",
+  "cwd": "/Users/dev/Desktop/DiffLoom/sandbox-shop",
+  "scratchpad_dir": "/private/tmp/claude-501/s/842065401897/scratchpad",
+  "prompt_id": "d9e4c273-3ed9-4488-9afe-1e56693e6c9d",
+  "hook_event_name": "Notification",
+  "message": "Claude is waiting for your input",
+  "notification_type": "idle_prompt"
+}

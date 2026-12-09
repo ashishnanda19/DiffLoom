@@ -15,6 +15,9 @@ let package = Package(
     ],
     targets: [
         .target(name: "DiffloomCore", dependencies: [grdb]),
-        .testTarget(name: "DiffloomCoreTests", dependencies: ["DiffloomCore", grdb]),
+        // Fixtures are read from disk by path, not bundled.
+        .testTarget(
+            name: "DiffloomCoreTests", dependencies: ["DiffloomCore", grdb],
+            exclude: ["Fixtures"]),
     ]
 )

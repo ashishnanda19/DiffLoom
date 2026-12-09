@@ -1,0 +1,79 @@
+import DiffloomCore
+import Foundation
+import Observation
+
+/// Glue between the listener, the files and the views.
+@MainActor
+@Observable
+final class CaptureModel {
+    struct Row: Identifiable {
+        let id: Int
+        let summary: EventSummary
+    }
+
+    /// The newest events, newest first.
+    private(set) var rows: [Row] = []
+    private(set) var problem: String?
+
+    private static let limit = 200
+    private var nextID = 0
+    private var listener: EventListener?
+    private let paths: SupportPaths
+    /// Every read and write of the log happens here, one at a time.
+    private let queue = DispatchQueue(label: "com.example.diffloom.capture")
+
+    init(paths: SupportPaths) {
+        self.paths = paths
+    }
+
+    func start() {
+        let paths = paths
+        let queue = queue
+        let limit = Self.limit
+        let log = RawLog(url: paths.rawLog)
+        let token = UUID().uuidString + UUID().uuidString
+        do {
+            try paths.prepare()
+            let listener = try EventListener(token: token, queue: queue) { [weak self] agent, payload in
+                let event = RawEvent(receivedAt: Date(), agent: agent, payload: payload)
+                guard (try? log.append(event)) != nil else { return false }
+                Task { @MainActor in self?.add([event]) }
+                return true
+            }
+            self.listener = listener
+            listener.start(
+                ready: { [weak self] port in
+                    // Runs on `queue`, so new events wait until the old ones are in.
+                    let earlier = log.recent(limit)
+                    let waiting = (try? Spool.replay(from: paths.spool, into: log)) ?? []
+                    let written =
+                        (try? paths.writePrivate(token, to: paths.token)) != nil
+                        && (try? paths.writePrivate(String(port), to: paths.port)) != nil
+                    Task { @MainActor in
+                        self?.add(earlier + waiting)
+                        if !written { self?.problem = "Could not write the connection files." }
+                    }
+                },
+                failed: { [weak self] message in
+                    Task { @MainActor in self?.problem = "Not listening: \(message)" }
+                })
+        } catch {
+            problem = "Not listening: \(error.localizedDescription)"
+        }
+    }
+
+    /// Removes the connection files, so the shim stops trying a closed port.
+    func stop() {
+        try? FileManager.default.removeItem(at: paths.port)
+        try? FileManager.default.removeItem(at: paths.token)
+    }
+
+    private func add(_ events: [RawEvent]) {
+        for event in events {
+            rows.insert(Row(id: nextID, summary: EventSummary(event)), at: 0)
+            nextID += 1
+        }
+        rows.sort { ($0.summary.time, $0.id) > ($1.summary.time, $1.id) }
+        if rows.count > Self.limit { rows.removeLast(rows.count - Self.limit) }
+    }
+}

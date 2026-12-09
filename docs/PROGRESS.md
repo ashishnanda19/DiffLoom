@@ -6,7 +6,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | --- | --- |
 | W: Landing page | Built 2026-12-09, revised after the owner's six reviews. Not deployed. |
 | 0: Skeleton | Complete 2026-12-09. |
-| 1 onwards | Not started |
+| 1: Capture real events | Complete 2026-12-09. |
+| 2 onwards | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -144,3 +145,33 @@ xcodegen generate
 xcodebuild -scheme Diffloom -destination 'platform=macOS' -derivedDataPath DerivedData build
 open DerivedData/Build/Products/Debug/Diffloom.app
 ```
+
+## Phase 1: Capture real events
+
+Shim (`scripts/diffloom-hook`), installer (`tools/install-claude-hooks.sh`), capture code
+in Core (`Events/`, `Store/`), and in the app a loopback listener and the Event log
+window. Only one copy of the app can run.
+
+### Checks (2026-12-09)
+
+| Check | Result |
+| --- | --- |
+| `swift test` | 23 tests passed, 0 failed |
+| `xcodebuild` | Succeeds |
+| Shim to running app (made-up messages) | Logged, also at 3 MB; wrong token gets 403 |
+| App closed | Shim exits 0 in 0.03 s, event replayed on next launch |
+| Second copy | Quits, first keeps listening |
+| Installer on a copy of the real settings | Only adds lines; uninstall restores it byte for byte |
+| Real Claude Code sessions, Event log | The owner saw all seven event types arrive |
+| Fixtures | 10 payloads from the sandbox sessions, names and prompt text replaced |
+
+### Known gaps
+
+- **No permission-prompt sample.** The only `Notification` captured is `idle_prompt`,
+  about 60 s after finishing (see amendment A6). Phase 2 needs a real one, or the
+  `PermissionRequest` hook, for "needs you".
+- `events-raw.jsonl` grows without limit until Phase 2 adds the database.
+- A 3 MB event took 0.5 s of the shim's 1 s. A much larger one could time out and be
+  recorded twice. Not tested.
+- Events the app fails to answer in time are replayed only at the next launch.
+

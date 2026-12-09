@@ -1,0 +1,26 @@
+#!/bin/bash
+# Forwards one agent hook event to Diffloom. It must never block or fail an agent:
+# it prints nothing (hook output can reach the agent) and always exits 0.
+exec >/dev/null 2>&1
+umask 077
+
+AGENT="${1:-claude}"
+DIR="$HOME/Library/Application Support/Diffloom"
+PAYLOAD="$(cat)"
+[ -n "$PAYLOAD" ] || exit 0
+
+if [ -f "$DIR/port" ] && [ -f "$DIR/token" ]; then
+  # -q ignores ~/.curlrc. The token goes in through a file so `ps` cannot show it.
+  # "Expect:" stops curl waiting for permission before sending a large event.
+  printf '%s' "$PAYLOAD" | curl -q -s -f --noproxy '*' -m 1 -X POST \
+    -H "X-DL-Agent: $AGENT" \
+    -H @<(printf 'X-DL-Token: %s\n' "$(<"$DIR/token")") \
+    -H "Content-Type: application/json" -H "Expect:" \
+    --data-binary @- "http://127.0.0.1:$(<"$DIR/port")/event" && exit 0
+fi
+
+# The app is closed or did not answer: one file per event, renamed once complete.
+mkdir -p "$DIR/spool" || exit 0
+NAME="$DIR/spool/$(date +%s).$$.$RANDOM.$AGENT"
+printf '%s' "$PAYLOAD" >"$NAME.tmp" && mv "$NAME.tmp" "$NAME.event"
+exit 0

@@ -1,0 +1,16 @@
+{
+  "session_id": "aec05e1f-8d64-4255-b0e3-8b1a2eeafb33",
+  "transcript_path": "/Users/dev/.claude/projects/-Users-dev-Desktop-DiffLoom-sandbox-shop/aec05e1f-8d64-4255-b0e3-8b1a2eeafb33.jsonl",
+  "cwd": "/Users/dev/Desktop/DiffLoom/sandbox-shop",
+  "scratchpad_dir": "/private/tmp/claude-501/s/842065401897/scratchpad",
+  "prompt_id": "f3c10236-3cb7-404f-882e-0e29e1bc5846",
+  "permission_mode": "auto",
+  "effort": {
+    "level": "high"
+  },
+  "hook_event_name": "Stop",
+  "stop_hook_active": false,
+  "last_assistant_message": "Added the comment. The tests pass.",
+  "background_tasks": [],
+  "session_crons": []
+}

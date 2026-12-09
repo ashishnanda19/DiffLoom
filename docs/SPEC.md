@@ -218,6 +218,9 @@ Accepted on 2026-12-09 after the plan review.
 - **A13 Landing page honesty.** Say the app is in development; demo data must match what
   the rules would really produce.
 - **A14 Email.** No backend; the download page uses a mailto link only.
+- **A15 Spool files.** One file per event, `spool/<epoch>.<pid>.<random>.<agent>.event`,
+  written under a `.tmp` name and then renamed, instead of one `spool/events.jsonl`.
+  Concurrent appends of large events could interleave. Accepted with the Phase 1 plan.
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 
