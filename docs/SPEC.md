@@ -257,6 +257,24 @@ Accepted on 2026-12-09 after the plan review.
   group and of commands run by sessions that are in no group, and is absent when nothing
   has a colour. A file's diff opens in its own window, not in the panel. Chosen by the
   owner.
+- **A29 Actions (Phase 7).** Overrides the PDF's `git stash create`: every revert first
+  copies the affected files into `backups/<timestamp>/` in the support folder (private,
+  with a manifest of path, existed, hash, mode and the hash after the revert). Review state
+  is kept per file (unreviewed, approved, sent back, reverted); a group is approved when
+  all its files are. Approval and sent back lapse when the file's diff hash changes (added
+  and removed lines only) and the file shows "changed since". Approved groups leave the
+  menu bar number and dot. Revert file puts back the copy kept before the first session's
+  edit (this also removes other sessions' work on the file); an agent-created file is
+  deleted only when the copy says it did not exist. Revert hunk is `git apply -R`, checked
+  first with `--check`. Revert is refused while a session that changed the file is working
+  or needs you, and when there is no before-copy. Each revert is confirmed in an alert that
+  names the files, the backup folder and the restore commands. A failed revert leaves the
+  tree as it was (a multi-file one is rolled back from the backup). Undo last revert
+  restores byte for byte and refuses, naming the file, if the file changed since. Send back
+  builds a prompt from ticked flags and a note, copies it, and marks the files sent back;
+  Resume in Terminal runs `claude --resume <session id>` in the session's folder (Codex:
+  clipboard only). The editor command defaults to `code -g {path}:{line}` and runs in a
+  login shell. Chosen by the owner (no before-copy: refuse and explain).
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 

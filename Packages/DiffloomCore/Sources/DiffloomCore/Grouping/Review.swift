@@ -13,17 +13,21 @@ public struct ReviewFile: Equatable, Sendable {
     public let text: String
     /// Every change any session made to it, oldest first.
     public let edits: [Touch]
+    /// The session whose before-copy the diff is drawn against.
+    public let baseSessionID: String?
     /// Names this file defines, and those its change added or altered.
     public let symbols: Symbols
 
     public init(
         path: String, name: String, change: ChangedFile.Change = .modified, isBinary: Bool = false,
-        hunks: [Hunk] = [], text: String = "", edits: [Touch]
+        hunks: [Hunk] = [], text: String = "", edits: [Touch],
+        baseSessionID: String? = nil
     ) {
         self.path = path
         self.name = name
         self.change = change
         self.isBinary = isBinary
+        self.baseSessionID = baseSessionID
         self.hunks = hunks
         self.text = text
         self.edits = edits.sorted { $0.time < $1.time }

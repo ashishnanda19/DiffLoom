@@ -18,6 +18,8 @@ public struct SupportPaths: Equatable, Sendable {
     public var rawLog: URL { root.appending(path: "events-raw.jsonl") }
     public var lock: URL { root.appending(path: "lock") }
     public var database: URL { root.appending(path: "diffloom.sqlite") }
+    /// Copies of files made before each revert.
+    public var backups: URL { root.appending(path: "backups") }
     /// Optional: the user's changes to the risk rules.
     public var riskConfig: URL { root.appending(path: "risk.json") }
 

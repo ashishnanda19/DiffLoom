@@ -30,7 +30,7 @@ public struct BoardLoader: Sendable {
 
         var board = ReviewBoard.make(
             projects: try files.files(sessions), sessions: sessions, commands: commands,
-            config: config)
+            config: config, reviews: try database.reviews())
         board.notice = notice
         return board
     }

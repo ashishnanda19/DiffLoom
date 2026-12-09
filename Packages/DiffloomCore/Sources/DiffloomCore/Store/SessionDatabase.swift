@@ -90,6 +90,12 @@ public struct SessionDatabase: Sendable {
         migrator.registerMigration("v4") { db in
             try db.execute(sql: "CREATE TABLE settings(key TEXT PRIMARY KEY, value DOUBLE NOT NULL)")
         }
+        migrator.registerMigration("v5") { db in
+            try db.execute(sql: """
+                CREATE TABLE review_state(
+                  path TEXT PRIMARY KEY, state TEXT NOT NULL, hash TEXT NOT NULL, at DOUBLE NOT NULL)
+                """)
+        }
         return migrator
     }
 

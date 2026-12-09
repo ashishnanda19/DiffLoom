@@ -26,6 +26,18 @@
         return PanelView(model: model)
     }
 
+    #Preview("Group: approved and changed since") {
+        let model = PreviewData.model(approved: ["coupon.js"], lapsed: ["checkout.js"])
+        model.review.openGroup = model.review.board.cards.first?.id
+        return PanelView(model: model)
+    }
+
+    #Preview("Send back") {
+        let review = ReviewModel(board: PreviewData.board("risky"))
+        review.sendBackPath = review.board.cards.first?.id
+        return SendBackView(review: review).frame(width: 480, height: 600)
+    }
+
     #Preview("Group: risky") {
         let model = PreviewData.model("risky")
         model.review.openGroup = model.review.board.cards.first?.id

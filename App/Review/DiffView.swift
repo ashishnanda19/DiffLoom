@@ -9,7 +9,9 @@ struct DiffView: View {
         if let path = review.diffPath, let card = review.board.card(containing: path),
             let file = card.group.files.first(where: { $0.path == path })
         {
-            DiffPageView(file: file, page: DiffPage.make(file, flags: card.risk.flags), card: card)
+            DiffPageView(
+                file: file, page: DiffPage.make(file, flags: card.risk.flags), card: card,
+                review: review)
         } else {
             VStack(spacing: 4) {
                 Text("No file open").font(.headline)
@@ -24,6 +26,9 @@ struct DiffPageView: View {
     let file: ReviewFile
     let page: DiffPage
     let card: GroupCard
+    let review: ReviewModel
+
+    private var state: FileReview { card.reviews[file.path] ?? .unreviewed }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -38,7 +43,13 @@ struct DiffPageView: View {
                     if let message = page.message {
                         Text(message).foregroundStyle(.secondary).padding(14)
                     }
-                    ForEach(page.rows) { DiffRowView(row: $0) }
+                    ForEach(page.rows) { row in
+                        DiffRowView(
+                            row: row,
+                            revertHunk: row.kind == .hunk && !file.isBinary
+                                ? { review.revert(file, hunk: file.hunks[row.hunk], in: card) } : nil,
+                            openLine: { line in review.openInEditor(file.path, line: line) })
+                    }
                 }
             }
         }
@@ -49,8 +60,14 @@ struct DiffPageView: View {
         HStack(spacing: 8) {
             Text(file.name).font(.system(.headline, design: .monospaced)).lineLimit(1)
             Text(file.change.rawValue).font(.caption).foregroundStyle(.secondary)
+            ReviewTag(review: state)
             Spacer()
-            Text(card.group.label).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            Button(state.state == .approved ? "Unapprove" : "Approve") {
+                review.toggleApproval(file, now: state.state)
+            }
+            Button("Revert file…") { review.revert(file, in: card) }
+                .help("Put the file back as it was before the agent changed it. A copy is kept.")
+            EditorButton { review.openInEditor(file.path, line: file.hunks.first?.newStart) }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
@@ -75,6 +92,8 @@ private struct MessageBar: View {
 
 struct DiffRowView: View {
     let row: DiffPage.Row
+    var revertHunk: (() -> Void)?
+    var openLine: ((Int) -> Void)?
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 0) {
@@ -84,6 +103,13 @@ struct DiffRowView: View {
                     .padding(.leading, 10)
                     .padding(.vertical, 2)
                 Spacer(minLength: 0)
+                if let revertHunk {
+                    Button("Revert hunk…", action: revertHunk)
+                        .buttonStyle(.link)
+                        .font(.caption)
+                        .padding(.trailing, 10)
+                        .help("Undo just this change. A copy of the file is kept.")
+                }
             } else {
                 number(row.old)
                 number(row.new)
@@ -97,7 +123,11 @@ struct DiffRowView: View {
                         .lineLimit(1)
                         .padding(.horizontal, 6)
                         .background(flag.severity.colour.opacity(0.3), in: Capsule())
-                        .padding(.horizontal, 8)
+                        .padding(.leading, 8)
+                    if let line = row.new, let openLine {
+                        EditorButton { openLine(line) }
+                    }
+                    Color.clear.frame(width: 8)
                 }
             }
         }

@@ -25,7 +25,9 @@ struct GroupView: View {
                     header
                     reasons
                     flags
-                    ForEach(GroupDetail.sections(card)) { SessionSection(section: $0, card: card, open: open) }
+                    ForEach(GroupDetail.sections(card)) { section in
+                        SessionSection(section: section, card: card, review: review, open: open)
+                    }
                 }
                 .padding(14)
             }
@@ -38,7 +40,7 @@ struct GroupView: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .top, spacing: 8) {
                 Dot(colour: card.risk.status.colour, label: card.risk.status.title, size: 12)
                     .padding(.top, 4)
@@ -47,6 +49,20 @@ struct GroupView: View {
             Text("\(card.project) · \(card.risk.status.title)\(card.isReady ? "" : " · in progress")")
                 .font(.callout)
                 .foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                Button(card.isApproved ? "Unapprove" : "Approve all") { review.toggleApproval(card) }
+                    .help("Mark every file in this group as reviewed. An approval lapses if a file changes.")
+                Button("Send back…") {
+                    review.sendBackPath = card.id
+                    show("sendback")
+                }
+                .help("Write a prompt from the flags to give back to the agent.")
+                if card.state != .unreviewed {
+                    Text(card.state == .approved ? "approved" : "sent back")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
         }
     }
 
@@ -78,6 +94,10 @@ struct GroupView: View {
                             Text(flag.message)
                             Text(place(flag)).font(.caption).foregroundStyle(.secondary)
                         }
+                        Spacer(minLength: 0)
+                        if let path = flag.path {
+                            EditorButton { review.openInEditor(path, line: flag.line) }
+                        }
                     }
                 }
             }
@@ -103,9 +123,56 @@ private struct BulletStyle: LabelStyle {
     }
 }
 
+/// Opens the file in the user's editor.
+struct EditorButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "arrow.up.forward.square")
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(.secondary)
+        .help("Open in your editor")
+        .accessibilityLabel("Open in editor")
+    }
+}
+
+/// "approved", "changed since approval", and the like.
+struct ReviewTag: View {
+    let review: FileReview
+
+    var body: some View {
+        if let text {
+            Text(text)
+                .font(.caption2)
+                .padding(.horizontal, 5)
+                .background(colour.opacity(0.2), in: Capsule())
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var text: String? {
+        if review.changedSince == .approved { return "changed since approval" }
+        if review.changedSince == .sentBack { return "changed since sent back" }
+        switch review.state {
+        case .approved: return "approved"
+        case .sentBack: return "sent back"
+        case .reverted: return "partly reverted"
+        case .unreviewed: return nil
+        }
+    }
+
+    private var colour: Color {
+        if review.changedSince != nil { return Color(.systemOrange) }
+        return review.state == .approved ? Color(.systemGreen) : Color(.systemGray)
+    }
+}
+
 private struct SessionSection: View {
     let section: GroupDetail.Section
     let card: GroupCard
+    let review: ReviewModel
     let open: (String) -> Void
 
     var body: some View {
@@ -121,7 +188,11 @@ private struct SessionSection: View {
                 Text(prompt).font(.caption).foregroundStyle(.secondary).lineLimit(2)
             }
             ForEach(section.files) { entry in
-                FileRow(entry: entry, open: { open(entry.file.path) })
+                FileRow(
+                    entry: entry, state: card.reviews[entry.file.path] ?? .unreviewed,
+                    open: { open(entry.file.path) },
+                    approve: { review.toggleApproval(entry.file, now: card.reviews[entry.file.path]?.state ?? .unreviewed) },
+                    editor: { review.openInEditor(entry.file.path, line: entry.file.hunks.first?.newStart) })
             }
         }
     }
@@ -129,31 +200,45 @@ private struct SessionSection: View {
 
 private struct FileRow: View {
     let entry: GroupDetail.Entry
+    let state: FileReview
     let open: () -> Void
+    let approve: () -> Void
+    let editor: () -> Void
     @State private var hovering = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Button(action: open) {
-                HStack(spacing: 8) {
-                    Text(letter)
-                        .font(.system(.caption, design: .monospaced).weight(.bold))
-                        .foregroundStyle(colour)
-                        .frame(width: 14)
-                        .accessibilityLabel(entry.file.change.rawValue)
-                    Text(entry.file.name)
-                        .font(.system(.callout, design: .monospaced))
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                    Spacer(minLength: 0)
-                    Dot(colour: entry.status.colour, label: entry.status.title, size: 8)
+            HStack(spacing: 8) {
+                Button(action: open) {
+                    HStack(spacing: 8) {
+                        Text(letter)
+                            .font(.system(.caption, design: .monospaced).weight(.bold))
+                            .foregroundStyle(colour)
+                            .frame(width: 14)
+                            .accessibilityLabel(entry.file.change.rawValue)
+                        Text(entry.file.name)
+                            .font(.system(.callout, design: .monospaced))
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                        ReviewTag(review: state)
+                        Spacer(minLength: 0)
+                        Dot(colour: entry.status.colour, label: entry.status.title, size: 8)
+                    }
+                    .padding(.vertical, 4)
+                    .contentShape(Rectangle())
                 }
-                .padding(.horizontal, 6)
-                .padding(.vertical, 4)
-                .contentShape(Rectangle())
-                .background(hovering ? Color.primary.opacity(0.07) : .clear, in: .rect(cornerRadius: 5))
+                .buttonStyle(.plain)
+                Button(action: approve) {
+                    Image(systemName: state.state == .approved ? "checkmark.circle.fill" : "checkmark.circle")
+                        .foregroundStyle(state.state == .approved ? Color(.systemGreen) : .secondary)
+                }
+                .buttonStyle(.plain)
+                .help(state.state == .approved ? "Take the approval back" : "Approve this file")
+                .accessibilityLabel(state.state == .approved ? "Unapprove" : "Approve")
+                EditorButton(action: editor)
             }
-            .buttonStyle(.plain)
+            .padding(.horizontal, 6)
+            .background(hovering ? Color.primary.opacity(0.07) : .clear, in: .rect(cornerRadius: 5))
             .onHover { hovering = $0 }
             ForEach(Array(entry.overlaps.enumerated()), id: \.offset) { _, overlap in
                 Label(overlap.note, systemImage: "exclamationmark.triangle.fill")

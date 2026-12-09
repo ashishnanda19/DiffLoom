@@ -32,6 +32,7 @@ targets:
         # Shown when macOS asks before the app reads a project in one of these folders.
         INFOPLIST_KEY_NSDesktopFolderUsageDescription: "Diffloom reads the files your coding agents change, to show you what changed."
         INFOPLIST_KEY_NSDocumentsFolderUsageDescription: "Diffloom reads the files your coding agents change, to show you what changed."
+        INFOPLIST_KEY_NSAppleEventsUsageDescription: "Diffloom opens Terminal on a coding agent's session when you press Resume."
         INFOPLIST_KEY_NSDownloadsFolderUsageDescription: "Diffloom reads the files your coding agents change, to show you what changed."
         # Sign to Run Locally. Developer ID signing comes in Phase 10.
         CODE_SIGN_STYLE: Manual

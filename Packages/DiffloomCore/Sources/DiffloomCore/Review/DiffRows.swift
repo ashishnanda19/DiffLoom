@@ -6,6 +6,8 @@ public struct DiffPage: Equatable, Sendable {
         public enum Kind: Equatable, Sendable { case hunk, context, added, removed }
 
         public let id: Int
+        /// The hunk it belongs to, by position in the file.
+        public let hunk: Int
         public let kind: Kind
         public let text: String
         public let old: Int?
@@ -23,10 +25,12 @@ public struct DiffPage: Equatable, Sendable {
     public static func make(_ file: ReviewFile, flags: [Flag]) -> DiffPage {
         let own = flags.filter { $0.path == file.path }
         var rows: [Row] = []
+        var current = 0
         func add(_ kind: Row.Kind, _ text: String, old: Int? = nil, new: Int? = nil) {
-            rows.append(Row(id: rows.count, kind: kind, text: text, old: old, new: new))
+            rows.append(Row(id: rows.count, hunk: current, kind: kind, text: text, old: old, new: new))
         }
-        for hunk in file.isBinary ? [] : file.hunks {
+        for (index, hunk) in (file.isBinary ? [] : file.hunks).enumerated() {
+            current = index
             add(.hunk, "@@ -\(hunk.oldStart),\(hunk.oldLines) +\(hunk.newStart),\(hunk.newLines) @@")
             var (old, new) = (hunk.oldStart, hunk.newStart)
             for line in hunk.lines {

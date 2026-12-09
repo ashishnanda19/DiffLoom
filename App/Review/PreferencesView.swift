@@ -1,7 +1,9 @@
+import DiffloomCore
 import ServiceManagement
 import SwiftUI
 
 struct PreferencesView: View {
+    @AppStorage("editorCommand") private var editor = EditorCommand.standard
     @State private var enabled = SMAppService.mainApp.status == .enabled
     @State private var problem: String?
 
@@ -13,6 +15,13 @@ struct PreferencesView: View {
                 Text("macOS wants your approval in System Settings, under Login Items.")
                     .font(.caption)
                 Button("Open Login Items") { SMAppService.openSystemSettingsLoginItems() }
+            }
+            Section("Editor") {
+                TextField("Command", text: $editor)
+                    .font(.system(.body, design: .monospaced))
+                Text("Used by the open-in-editor buttons. {path} and {line} are filled in. It runs in your login shell, so `code` or `subl` is found as in Terminal.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
             if let problem {
                 Text(problem).font(.caption).foregroundStyle(.red)

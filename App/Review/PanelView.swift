@@ -37,6 +37,13 @@ struct PanelView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
 
+            if let message = review.message {
+                Text(message)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 14)
+                    .padding(.bottom, 6)
+            }
             ForEach(problems, id: \.self) { problem in
                 Text(problem)
                     .font(.caption)
@@ -85,6 +92,9 @@ struct PanelView: View {
     private var footer: some View {
         HStack {
             Button("Preferences…") { show("preferences") }
+            if review.lastRevert != nil {
+                Button("Undo last revert…") { review.undoLast() }
+            }
             Menu("Debug") {
                 Button("Sessions") { show("sessions") }
                 Button("Event log") { show("event-log") }

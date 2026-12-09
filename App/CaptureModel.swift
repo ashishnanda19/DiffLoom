@@ -44,7 +44,7 @@ final class CaptureModel {
             let intake = Intake(path: paths.database.path)
             database = intake.database
             if let database {
-                review.start(database: database, settings: paths.riskConfig)
+                review.start(database: database, settings: paths.riskConfig, backups: paths.backups)
             } else {
                 problem = "The database could not be opened."
             }

@@ -19,6 +19,11 @@ struct DiffloomApp: App {
         }
         .defaultSize(width: 760, height: 560)
 
+        Window("Send back", id: "sendback") {
+            SendBackView(review: delegate.model.review)
+        }
+        .defaultSize(width: 480, height: 600)
+
         Window("Preferences", id: "preferences") {
             PreferencesView()
         }

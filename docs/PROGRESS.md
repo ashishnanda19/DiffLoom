@@ -13,7 +13,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | 5: Risk engine | Complete 2026-12-09. |
 | Simulator | Complete 2026-12-09. |
 | 6: Menu bar UI | Complete 2026-12-09. |
-| 7 onwards | Not started |
+| 7: Actions | Complete 2026-12-09. |
+| 8 onwards | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -427,3 +428,44 @@ tools/sim/run-scenario.sh coupon
 4. Open it: "Why these files are grouped", the flags, and the files under each session.
 5. Click `coupon.js`: the diff window opens with green lines and the rule note.
 
+## Phase 7: Actions
+
+Approve, revert safely, send work back, open in the editor. Rules: SPEC A29.
+
+### Built
+
+- Core `Actions/`: `ReviewState` (+ diff hash, derived group state), `BackupStore`,
+  `HunkPatch`, `Revert` (pure plan), `Reverter` (backup, apply, roll back, undo),
+  `ReviewActions` (facade), `SendBack` and `ResumeScript`, `EditorCommand`, `Shell`;
+  `Store/AtomicFile`, `SessionDatabase+Review` (table `review_state`, migration v5).
+- App: approve and revert buttons, state tags, an alert helper, the Send back window,
+  Undo last revert in the panel footer, the editor command in Preferences,
+  the Terminal automation text in `project.yml`.
+
+### Checks
+
+- `swift test`: 223 tests in 43 suites pass.
+- `xcodegen generate` and `xcodebuild`: build succeeds.
+- Done when: `ScenarioRevertTests` plays `coupon` into a temporary sandbox, reverts a hunk
+  of `checkout.js`, and undoes it byte for byte; created, deleted, binary and modified
+  files are tested the same way.
+- All five simulator scenarios still PASS against the rebuilt live app.
+- Offscreen renders checked: group view with states, diff actions, Send back window.
+
+### Known gaps
+
+- Whole-file revert also removes other sessions' work on that file.
+- No before-copy (over 1 MB, or a shell-made change): Revert refuses.
+- Backups are kept; nothing cleans them until Phase 10.
+- Resume in Terminal needs the macOS Automation permission and `claude` on Terminal's PATH.
+- The editor command runs in a login shell, from your own setting.
+- Alert dialogs and button clicks were not clicked by me.
+- A development build is ad-hoc signed, so macOS asks for Desktop folder access again
+  after each rebuild; until you answer, the app cannot read files or take hooks.
+
+### Try it (2 minutes)
+
+1. Click the menu bar icon and press **Clear**; run `tools/sim/run-scenario.sh coupon`.
+2. Open the coupon group, click `coupon.js`, press **Revert hunk…** and confirm.
+3. Look at `sandbox-shop/coupon.js`: it changed.
+4. Press **Undo last revert…** in the panel footer: the file is back, byte for byte.

@@ -26,6 +26,7 @@ public struct ReviewLoader: Sendable {
             var name: String
             var edits: [Touch] = []
             var diff: FileDiff?
+            var base: String?
         }
         var found: [String: Found] = [:]
         // Oldest first: the earliest "before" copy covers every later change.
@@ -48,6 +49,7 @@ public struct ReviewLoader: Sendable {
                     entry.diff = try cache.diff(
                         session: session.id, path: path, root: session.repoRoot
                     ) { () throws(DatabaseFailure) in try diffs.diff(session, path: path) }
+                    entry.base = entry.diff == nil ? nil : session.id
                 }
                 found[path] = entry
             }
@@ -62,7 +64,7 @@ public struct ReviewLoader: Sendable {
                     path: path, name: entry.name,
                     change: diff.isNew ? .added : diff.isDeleted ? .deleted : .modified,
                     isBinary: diff.isBinary, hunks: diff.hunks, text: Self.text(path),
-                    edits: entry.edits))
+                    edits: entry.edits, baseSessionID: entry.base))
         }
         return projects
     }

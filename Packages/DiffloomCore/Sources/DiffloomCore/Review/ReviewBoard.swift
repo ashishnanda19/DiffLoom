@@ -8,8 +8,15 @@ public struct GroupCard: Equatable, Sendable, Identifiable {
     public let risk: GroupRisk
     /// The sessions that changed its files, oldest first.
     public let sessions: [Session]
+    /// The state of each file, by path.
+    public let reviews: [String: FileReview]
 
     public var id: String { group.id }
+    /// Approved or sent back only when every file is (derived, never stored).
+    public var state: ReviewState {
+        ReviewStates.group(group.files.map { reviews[$0.path] ?? .unreviewed })
+    }
+    public var isApproved: Bool { state == .approved }
     /// Every session is done, ended or stale.
     public var isReady: Bool { sessions.allSatisfy(\.state.isFinished) }
 
@@ -43,13 +50,14 @@ public struct ReviewBoard: Equatable, Sendable {
         self.notice = notice
     }
 
-    public var readyCount: Int { cards.filter(\.isReady).count }
+    /// Groups waiting for a look: done, and not approved yet.
+    public var readyCount: Int { cards.filter { $0.isReady && !$0.isApproved }.count }
 
     /// The colour of the menu bar's dot: nil when there is nothing to colour.
     public var worst: RiskStatus? {
         let flags = chips.flatMap(\.flags)
         let colours =
-            cards.map(\.risk.status)
+            cards.filter { !$0.isApproved }.map(\.risk.status)
             + (flags.isEmpty ? [] : [RiskEngine.status(flags, [], working: false)])
         return colours.filter { $0 != .inProgress }.min { Self.rank($0) < Self.rank($1) }
     }
@@ -62,7 +70,7 @@ public struct ReviewBoard: Equatable, Sendable {
 
     public static func make(
         projects: [String: [ReviewFile]], sessions: [Session], commands: [ShellCommand],
-        config: RiskConfig = RiskConfig()
+        config: RiskConfig = RiskConfig(), reviews: [String: ReviewRecord] = [:]
     ) -> ReviewBoard {
         var cards: [GroupCard] = []
         for (project, files) in projects {
@@ -76,14 +84,21 @@ public struct ReviewBoard: Equatable, Sendable {
                             group, flags: flags, commands: commands, sessions: sessions,
                             config: config),
                         sessions: sessions.filter { ids.contains($0.id) }
-                            .sorted { ($0.startedAt, $0.id) < ($1.startedAt, $1.id) }))
+                            .sorted { ($0.startedAt, $0.id) < ($1.startedAt, $1.id) },
+                        reviews: Dictionary(
+                            uniqueKeysWithValues: group.files.map {
+                                ($0.path, ReviewStates.resolve($0, record: reviews[$0.path]))
+                            })))
             }
         }
         let latest = { (card: GroupCard) in
             card.group.files.compactMap { $0.edits.last?.time }.max() ?? .distantPast
         }
         cards.sort { a, b in
-            let (x, y) = (rank(a.risk.status), rank(b.risk.status))
+            // Approved groups go last.
+            let (x, y) = (
+                a.isApproved ? 4 : rank(a.risk.status), b.isApproved ? 4 : rank(b.risk.status)
+            )
             if x != y { return x < y }
             let (first, second) = (latest(a), latest(b))
             return first != second ? first > second : a.id < b.id

@@ -24,7 +24,12 @@
         private static let root = URL(filePath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
 
-        static func board(_ name: String = "coupon", working: Bool = false) -> ReviewBoard {
+        /// `approved` and `lapsed` name files: the first are approved, the second were
+        /// approved before their diff changed.
+        static func board(
+            _ name: String = "coupon", working: Bool = false, approved: Set<String> = [],
+            lapsed: Set<String> = []
+        ) -> ReviewBoard {
             let url = root.appending(path: "tools/sim/scenarios/\(name).json")
             guard let data = try? Data(contentsOf: url),
                 let scenario = try? JSONDecoder().decode(Scenario.self, from: data)
@@ -75,14 +80,29 @@
                             lines: lines.map { .init(.added, $0) })
                     ], text: lines.joined(separator: "\n"), edits: edits[file] ?? [])
             }
+            let records = Dictionary(
+                uniqueKeysWithValues: files.compactMap { file -> (String, ReviewRecord)? in
+                    if approved.contains(file.name) {
+                        return (file.path, ReviewRecord(path: file.path, state: .approved, hash: DiffHash.of(file)))
+                    }
+                    if lapsed.contains(file.name) {
+                        return (file.path, ReviewRecord(path: file.path, state: .approved, hash: "an older diff"))
+                    }
+                    return nil
+                })
             return ReviewBoard.make(
-                projects: ["/shop/.git": files], sessions: sessions, commands: commands)
+                projects: ["/shop/.git": files], sessions: sessions, commands: commands,
+                reviews: records)
         }
 
-        static func model(_ name: String = "coupon", working: Bool = false) -> CaptureModel {
+        static func model(
+            _ name: String = "coupon", working: Bool = false, approved: Set<String> = [],
+            lapsed: Set<String> = []
+        ) -> CaptureModel {
             CaptureModel(
                 paths: SupportPaths.standard(home: URL(filePath: "/nonexistent")),
-                review: ReviewModel(board: board(name, working: working)))
+                review: ReviewModel(
+                    board: board(name, working: working, approved: approved, lapsed: lapsed)))
         }
     }
 #endif
