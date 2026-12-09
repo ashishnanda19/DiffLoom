@@ -51,7 +51,8 @@ final class Player {
 
     func send(
         _ name: String, session: String = "s", cwd: String, file: String? = nil,
-        original: String?? = nil, live: Bool = true
+        original: String?? = nil, live: Bool = true, input values: [String: Any] = [:],
+        patch: [[String: Any]]? = nil, prompt: String? = nil, withoutGit: Bool = false
     ) throws {
         let data = try Data(contentsOf: FixtureTests.folder.appending(path: "\(name).json"))
         var payload = try JSONSerialization.jsonObject(with: data) as? [String: Any] ?? [:]
@@ -59,8 +60,14 @@ final class Player {
         payload["cwd"] = cwd
         if let file, var input = payload["tool_input"] as? [String: Any] {
             input["file_path"] = file
+            input.merge(values) { _, new in new }
             payload["tool_input"] = input
         }
+        if let patch, var response = payload["tool_response"] as? [String: Any] {
+            response["structuredPatch"] = patch
+            payload["tool_response"] = response
+        }
+        if let prompt { payload["prompt"] = prompt }
         if let original, var response = payload["tool_response"] as? [String: Any] {
             response["originalFile"] = original ?? NSNull()
             payload["tool_response"] = response
@@ -69,7 +76,12 @@ final class Player {
         let raw = RawEvent(
             receivedAt: Date(timeIntervalSince1970: seconds), agent: .claude,
             payload: try JSONSerialization.data(withJSONObject: payload))
-        try recorder.ingest(raw, live: live, now: raw.receivedAt)
+        // `withoutGit` stores the event as if git could not be asked.
+        if withoutGit {
+            try database.ingest(raw, now: raw.receivedAt)
+        } else {
+            try recorder.ingest(raw, live: live, now: raw.receivedAt)
+        }
     }
 
     /// An edit tool changing a file: the hook before, the change, the hook after.

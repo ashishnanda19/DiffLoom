@@ -231,6 +231,15 @@ Accepted on 2026-12-09 after the plan review.
 - **A19 File identity.** A file is its worktree plus its path. Events and touches store
   absolute paths; `repo_root` and the common git dir are kept on the session.
 - **A20 No commits.** A repository with no commits is compared against the empty tree.
+- **A21 Two worktrees.** The same file changed in two worktrees joins one group (weight 4)
+  with a yellow note on each. Chosen by the owner.
+- **A22 References.** A name counts when another file could really use it: top level or a
+  member of a type, 3 or more letters, same language, not defined by the user itself.
+  JavaScript with exports and Python also need an import of that module; a member must be
+  called as `.name`, and in Swift its type named too. Tests offer no names to code.
+- **A23 Overlap lines.** Each edit records only the lines it added and removed. A later
+  session changing lines another wrote is red; after a shell command lines are unknown
+  and the overlap is yellow.
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 

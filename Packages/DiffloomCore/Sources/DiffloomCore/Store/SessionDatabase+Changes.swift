@@ -59,12 +59,12 @@ extension SessionDatabase {
     }
 
     /// Notes a change that no edit tool reported: a shell command made it.
-    public func addTouch(sessionID: String, path: String, tool: String, time: Date)
-        throws(DatabaseFailure)
-    {
+    public func addTouch(
+        sessionID: String, path: String, tool: String, turnID: String? = nil, time: Date
+    ) throws(DatabaseFailure) {
         try write(
-            "INSERT INTO touches(sessionId, path, ts, tool, ranges) VALUES (?,?,?,?,'[]')",
-            [sessionID, path, time.timeIntervalSince1970, tool])
+            "INSERT INTO touches(sessionId, path, ts, tool, turnID, ranges) VALUES (?,?,?,?,?,'[]')",
+            [sessionID, path, time.timeIntervalSince1970, tool, turnID])
     }
 
     /// Whether any session is already recorded as changing this file at or after `time`.

@@ -13,6 +13,8 @@ public struct Touch: Equatable, Sendable {
     public let path: String
     public let time: Date
     public let tool: String
+    /// The prompt that led to it (`prompt_id`, or Codex's `turn_id`).
+    public let turnID: String?
     public let oldString: String?
     public let newString: String?
     public let ranges: [NormalizedEvent.LineRange]
@@ -68,6 +70,9 @@ public struct SessionDatabase: Sendable {
                   content BLOB, PRIMARY KEY(sessionId, path));
                 """)
         }
+        migrator.registerMigration("v3") { db in
+            try db.execute(sql: "ALTER TABLE touches ADD COLUMN turnID TEXT")
+        }
         return migrator
     }
 
@@ -94,11 +99,12 @@ public struct SessionDatabase: Sendable {
                     for path in event.files {
                         try db.execute(
                             sql: """
-                                INSERT INTO touches(sessionId, path, ts, tool, oldString, newString, ranges)
-                                VALUES (?,?,?,?,?,?,?)
+                                INSERT INTO touches(sessionId, path, ts, tool, turnID, oldString,
+                                  newString, ranges)
+                                VALUES (?,?,?,?,?,?,?,?)
                                 """,
                             arguments: [
-                                event.sessionID, path, time, event.toolName ?? "",
+                                event.sessionID, path, time, event.toolName ?? "", event.turnID,
                                 event.edit?.old, event.edit?.new, String(decoding: ranges, as: UTF8.self),
                             ])
                     }
@@ -135,7 +141,7 @@ public struct SessionDatabase: Sendable {
                     return Touch(
                         sessionID: row["sessionId"], path: row["path"],
                         time: Date(timeIntervalSince1970: row["ts"]), tool: row["tool"],
-                        oldString: row["oldString"], newString: row["newString"],
+                        turnID: row["turnID"], oldString: row["oldString"], newString: row["newString"],
                         ranges: (try? JSONDecoder().decode(
                             [NormalizedEvent.LineRange].self, from: Data(ranges.utf8))) ?? [])
                 }

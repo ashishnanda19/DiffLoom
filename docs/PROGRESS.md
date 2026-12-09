@@ -9,7 +9,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | 1: Capture real events | Complete 2026-12-09. |
 | 2: Normalize events and track sessions | Complete 2026-12-09. |
 | 3: Git layer | Complete 2026-12-09. |
-| 4 onwards | Not started |
+| 4: Grouping and overlap detection | Complete 2026-12-09. |
+| 5 onwards | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -254,4 +255,41 @@ open DerivedData/Build/Products/Debug/Diffloom.app
 
 Run a Claude Code session in `sandbox-shop`, click its row in Sessions, then Debug,
 "Changes of selected session".
+
+## Phase 4: Grouping and overlap detection
+
+Pure grouping in Core (`Grouping/`): symbol finder, six kinds of link, union-find
+grouper and overlap detector; `Git/ReviewLoader.swift` reads its input. Edits now record
+exact changed lines, and the prompt behind each (database version 3). No UI (SPEC A21
+to A23).
+
+### Checks (2026-12-09)
+
+| Check | Result |
+| --- | --- |
+| `swift test` | 107 tests passed, 0 failed |
+| `xcodegen generate`, `xcodebuild` | Pass |
+| Golden coupon | Real hook payloads, three sessions: one group, "checkout.js references applyCoupon from coupon.js" |
+| This repository's own commits | Used to remove false links from common property names and test files |
+| Real `sandbox-shop` sessions (copy of the database) | One group for `coupon.js`, `coupon.test.js`, `phase3.js` with a yellow overlap |
+
+### Known gaps
+
+- **Which sessions make up a review is not decided.** Every session with changes is
+  grouped, so an old one can lend a group its label. Settle in Phase 6.
+- References are found with regular expressions and indentation. Missed: a Swift member
+  used where its type is never named, a name re-exported through an index file under a
+  different folder, minified or badly indented code. Only JavaScript, TypeScript, Python
+  and Swift link this way.
+- Your own edits between two agents' edits are not followed, so line comparison can be off.
+- "Undid" is only reported when the later edit's old text contains the earlier new text.
+- Older records have wide line ranges, so their overlaps stay yellow.
+- Grouping 200 files takes about 0.6 s in a debug build.
+
+### Try it
+
+```sh
+cd ~/Desktop/DiffLoom/Packages/DiffloomCore
+swift test --filter "CouponTests|EdgeTests|OverlapTests|GrouperTests"
+```
 

@@ -80,16 +80,45 @@ public enum Normalizer {
         let new = input["new_string"] as? String ?? content
 
         let patch = response?["structuredPatch"] as? [[String: Any]] ?? []
-        var ranges = patch.compactMap { hunk -> NormalizedEvent.LineRange? in
-            guard let start = hunk["newStart"] as? Int, let count = hunk["newLines"] as? Int
-            else { return nil }
-            return NormalizedEvent.LineRange(start: start, count: count)
-        }
+        var ranges = patch.flatMap(changedBlocks)
         // A new file has no patch: all of it is new.
         if ranges.isEmpty, response?["type"] as? String == "create", let content, !content.isEmpty {
             let lines = content.split(separator: "\n", omittingEmptySubsequences: false).count
             ranges = [.init(start: 1, count: content.hasSuffix("\n") ? lines - 1 : lines)]
         }
         return NormalizedEvent.Edit(old: old, new: new, ranges: ranges)
+    }
+
+    /// The runs of added and removed lines in one hunk, leaving out its context lines.
+    private static func changedBlocks(_ hunk: [String: Any]) -> [NormalizedEvent.LineRange] {
+        guard var line = hunk["newStart"] as? Int, let lines = hunk["lines"] as? [String] else {
+            return []
+        }
+        var blocks: [NormalizedEvent.LineRange] = []
+        var open: (start: Int, added: Int, removed: Int)?
+        func close() {
+            if let block = open {
+                blocks.append(
+                    .init(start: max(block.start, 1), count: block.added, removed: block.removed))
+            }
+            open = nil
+        }
+        for text in lines where !text.hasPrefix("\\") {
+            if text.hasPrefix("+") || text.hasPrefix("-") {
+                var block = open ?? (line, 0, 0)
+                if text.hasPrefix("+") {
+                    block.added += 1
+                    line += 1
+                } else {
+                    block.removed += 1
+                }
+                open = block
+            } else {
+                close()
+                line += 1
+            }
+        }
+        close()
+        return blocks
     }
 }

@@ -16,14 +16,18 @@ public struct NormalizedEvent: Equatable, Sendable {
         case edit, shell, other
     }
 
-    /// Lines of the new file an edit produced (amendment A8).
+    /// One block an edit changed (amendment A8): at line `start` of the new file,
+    /// `removed` old lines gave way to `count` new ones. Untouched lines are not in it.
     public struct LineRange: Equatable, Sendable, Codable {
         public let start: Int
         public let count: Int
+        /// Nil in records from before Phase 4, whose ranges include untouched lines.
+        public let removed: Int?
 
-        public init(start: Int, count: Int) {
+        public init(start: Int, count: Int, removed: Int? = 0) {
             self.start = start
             self.count = count
+            self.removed = removed
         }
     }
 

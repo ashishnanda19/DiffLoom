@@ -32,7 +32,7 @@ struct NormalizerTests {
             files: ["checkout.js"], ranges: []),
         Expected(
             fixture: "post_tool_use_edit", event: .postToolUse, tool: .edit, toolName: "Edit",
-            files: ["checkout.js"], ranges: [.init(start: 1, count: 4)]),
+            files: ["checkout.js"], ranges: [.init(start: 1, count: 1)]),
         Expected(fixture: "post_tool_use_read", event: .postToolUse, tool: .other, toolName: "Read"),
         Expected(
             fixture: "pre_tool_use_write", event: .preToolUse, tool: .edit, toolName: "Write",

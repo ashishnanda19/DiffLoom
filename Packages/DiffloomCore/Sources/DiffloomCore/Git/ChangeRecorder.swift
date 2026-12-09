@@ -14,6 +14,7 @@ public final class ChangeRecorder {
         let head: String
         let copies: [String: Snapshot]
         let since: Date
+        let turnID: String?
         var commands = 1
         var credited: Set<String> = []
     }
@@ -92,7 +93,8 @@ public final class ChangeRecorder {
         for path in before.dirty.keys.sorted().prefix(Self.dirtyLimit) {
             copies[path] = Self.read("\(root)/\(path)")
         }
-        running[event.sessionID] = Running(before: before, head: head, copies: copies, since: event.time)
+        running[event.sessionID] = Running(
+            before: before, head: head, copies: copies, since: event.time, turnID: event.turnID)
     }
 
     private func settle(_ sessionID: String, at time: Date, closing: Bool) throws(DatabaseFailure) {
@@ -112,7 +114,8 @@ public final class ChangeRecorder {
                 ?? command.before.dirty[relative].map { Snapshot(existed: $0.exists, content: nil) }
                 ?? committed(relative, at: command.head, in: root)
             try database.keep(earlier, sessionID: sessionID, path: path)
-            try database.addTouch(sessionID: sessionID, path: path, tool: "Bash", time: time)
+            try database.addTouch(
+                sessionID: sessionID, path: path, tool: "Bash", turnID: command.turnID, time: time)
             command.credited.insert(relative)
         }
         if running[sessionID] != nil { running[sessionID] = command }

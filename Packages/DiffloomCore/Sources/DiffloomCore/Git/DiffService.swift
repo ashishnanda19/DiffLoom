@@ -50,7 +50,7 @@ public struct DiffService: Sendable {
             let copy = try database.snapshot(sessionID: session.id, path: path)
             files.append(
                 ChangedFile(
-                    path: path, name: name(path, in: session),
+                    path: path, name: Self.name(path, in: session),
                     change: diff.isNew ? .added : diff.isDeleted ? .deleted : .modified,
                     tool: tool, approximate: copy == nil || (copy?.existed == true && copy?.content == nil),
                     diff: diff))
@@ -80,13 +80,13 @@ public struct DiffService: Sendable {
             result = sinceBaseline(session, path: path, existed: copy?.existed == true)
         }
 
-        let shown = name(path, in: session)
+        let shown = Self.name(path, in: session)
         if result?.oldPath != nil { result?.oldPath = shown }
         if result?.newPath != nil { result?.newPath = shown }
         return result
     }
 
-    private func name(_ path: String, in session: Session) -> String {
+    static func name(_ path: String, in session: Session) -> String {
         guard let root = session.repoRoot, path.hasPrefix(root + "/") else { return path }
         return String(path.dropFirst(root.count + 1))
     }
@@ -99,7 +99,7 @@ public struct DiffService: Sendable {
         guard let root = session.repoRoot, let commit = session.baselineCommit,
             path.hasPrefix(root + "/")
         else { return existed ? FileDiff(oldPath: path, newPath: path) : nil }
-        let relative = name(path, in: session)
+        let relative = Self.name(path, in: session)
         let known = try? git.run(["cat-file", "-e", "\(commit):\(relative)"], in: root, timeout: 5)
         if known?.status == 0 {
             return run(Self.diffOptions + [commit, "--", relative], in: root)

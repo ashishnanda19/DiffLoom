@@ -138,7 +138,7 @@ struct SessionDatabaseTests {
         #expect(sessions.first?.firstPrompt?.hasPrefix("Add a one-line") == true)
         let touches = try database.touches(sessionID: "one")
         #expect(touches.map(\.tool) == ["Edit"])
-        #expect(touches.first?.ranges == [.init(start: 1, count: 4)])
+        #expect(touches.first?.ranges == [.init(start: 1, count: 1)])
         #expect(touches.first?.path.hasSuffix("checkout.js") == true)
     }
 
