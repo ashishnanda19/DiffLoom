@@ -1,0 +1,44 @@
+name: Diffloom
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+
+packages:
+  DiffloomCore:
+    path: Packages/DiffloomCore
+
+targets:
+  Diffloom:
+    type: application
+    platform: macOS
+    # Only App/. Core is a package, and sandbox-shop/ stays out of the build.
+    sources:
+      - App
+    dependencies:
+      - package: DiffloomCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.diffloom
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        # Menu bar only: no Dock icon.
+        INFOPLIST_KEY_LSUIElement: YES
+        # Sign to Run Locally. Developer ID signing comes in Phase 10.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        # The app has to run git against the user's repositories.
+        ENABLE_APP_SANDBOX: NO
+        # No app icon yet.
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+
+schemes:
+  Diffloom:
+    build:
+      targets:
+        Diffloom: all

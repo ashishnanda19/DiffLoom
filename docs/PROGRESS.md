@@ -5,7 +5,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | Phase | State |
 | --- | --- |
 | W: Landing page | Built 2026-12-09, revised after the owner's six reviews. Not deployed. |
-| 0 onwards | Not started |
+| 0: Skeleton | Complete 2026-12-09. |
+| 1 onwards | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -105,7 +106,41 @@ For the app phases: use `web/public/brand/diffloom-icon.svg` for the app icon an
 - No independent design or motion review was run.
 - The mail app opening was not verified.
 
-## Before Phase 0
+## Phase 0: Skeleton
 
-Xcode is not installed (Command Line Tools only), and `xcodegen` is not on the PATH.
-Both are needed for `xcodebuild` and the Phase 0 check.
+Core package (`Packages/DiffloomCore`, GRDB 7.12.1), `project.yml`, the menu bar app
+(`App/`) and `tools/sim/make-sandbox.sh`, which creates `sandbox-shop/`.
+
+### Checks
+
+Run on 2026-12-09 with Xcode 27.2.
+
+| Check | Result |
+| --- | --- |
+| `swift test` | 2 tests passed, 0 failed |
+| Sandbox, `node --test` | 2 passed, 0 failed |
+| `xcodegen generate` | Passes |
+| `xcodebuild -scheme Diffloom -destination 'platform=macOS' build` | Succeeds |
+| Built app | `LSUIElement` true, macOS 14.0, signed to run locally, template menu bar image |
+| Launch | Running as an accessory app (no Dock icon), no crash report |
+| Icon in the menu bar | Seen in the owner's screenshot |
+
+Before Xcode was installed, `swift test` failed on the Command Line Tools alone
+(`TestingMacros` plugin not found). It needs Xcode.
+
+### Known gaps
+
+- Nothing stops two copies of the app running (Xcode's Run beside an opened build). It
+  matters from Phase 1, when each copy would write the listener's port and token.
+- No app icon. The bundle id is the plan's placeholder, `com.example.diffloom`.
+- The popover's message and Quit button were not confirmed by eye.
+
+### Try it
+
+```sh
+tools/sim/make-sandbox.sh
+cd Packages/DiffloomCore && swift test && cd ../..
+xcodegen generate
+xcodebuild -scheme Diffloom -destination 'platform=macOS' -derivedDataPath DerivedData build
+open DerivedData/Build/Products/Debug/Diffloom.app
+```

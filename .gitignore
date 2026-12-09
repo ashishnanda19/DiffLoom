@@ -20,6 +20,8 @@ web/screenshots/
 .build/
 DerivedData/
 *.xcodeproj/
+.swiftpm/
+xcuserdata/
 
 # nested scratch repo used by the simulator
 sandbox-shop/
