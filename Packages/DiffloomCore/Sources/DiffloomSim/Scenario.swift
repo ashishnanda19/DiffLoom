@@ -45,6 +45,9 @@ public struct Scenario: Codable, Equatable, Sendable {
     }
 
     public var about: String
+    /// Which sandbox repository it plays in: `"acme"` is `sandbox-acme`, whose first commit
+    /// is "Initial acme". Without it, the small `sandbox-shop`.
+    public var sandbox: String?
     /// Sessions run by Codex, by letter, as `"B": "codex"`. The others are Claude Code.
     public var agents: [String: String]?
     public var setup: Setup?
@@ -56,6 +59,8 @@ public struct Scenario: Codable, Equatable, Sendable {
         else { throw .unreadable(url.path) }
         return scenario
     }
+
+    public var sandboxName: String { sandbox ?? "shop" }
 
     public func agent(of session: String) -> Agent {
         agents?[session] == "codex" ? .codex : .claude

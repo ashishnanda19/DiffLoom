@@ -648,3 +648,12 @@ Rules: SPEC A32.
 - Group and diff: status says Critical, Warning or Clear; flags are one line each with file:line; reasons start collapsed so the files come first; diff header shows +/- counts. Internal rule IDs are no longer shown (kept in a tooltip).
 - Removed from the shipped UI: "Test: restart the listener", the "Changes" debug window, the agent name repeated on every file row, and long explanatory text in Welcome, About, Preferences and Send back.
 - Checks: xcodebuild succeeds, swift test 314 passed. Looked at dark-mode captures of the panel, group, diff, send back, preferences, welcome and about. The animations themselves were not watched live, and light mode was not re-captured reliably.
+
+## Production-scale test (2026-12-10)
+- New sandbox `sandbox-acme/` (an online store's API, 30 files: server, services, migrations, tests, CI, Docker, Terraform, docs), made by `tools/sim/make-prod-sandbox.sh` from `tools/sim/acme-template/`. A scenario picks its sandbox with `"sandbox": "acme"`; its first commit is "Initial acme". `diffloom-sim` and `Sandbox(firstCommit:)` take the name from the scenario; `sandbox-shop` stays the default.
+- New scenario `prod`: 10 sessions (7 Claude Code, 3 Codex): colliding coupon edits, a Stripe upgrade, a migration with a destructive statement, CI and Docker changes with a skipped test, a leaked `sk-` key in `.env`, a big rewrite, a docs-only session, and a push, publish and `terraform apply` left unfinished. Run against the live app it gives 7 groups and matches `prod.expected.json`; it also runs offline in `swift test` (315 passed).
+- What it showed: grouping, overlaps (including "one session undid another's change"), session states and every risk rule behaved correctly at this size. No Core bug found.
+- Fixed in the app: a group with many flags pushed the files off screen. The group view now shows four flags and "Show N more". The session chip row fades at the right edge so it reads as scrollable.
+- Debug screenshot helper: `DIFFLOOM_GROUP=N` opens the Nth group and waits for the board to settle; `DIFFLOOM_DIFF` also matches a full path.
+- Noted, not changed: R8 (destructive patterns) only reads file contents, so `psql -c "DROP TABLE ..."` run as a command is not flagged (the SQL file was). Unrelated changes are bundled in "Other changes" by design, so one session's push can sit with another's small edit. Both are product decisions.
+- Not committed.

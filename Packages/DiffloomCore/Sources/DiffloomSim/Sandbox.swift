@@ -1,14 +1,18 @@
 import DiffloomCore
 import Foundation
 
-/// Returns sandbox-shop to its first commit, keeping a copy of what it held.
+/// Returns a sandbox repository to its first commit, keeping a copy of what it held.
 public struct Sandbox {
     public static let firstCommit = "Initial shop"
     private let folder: URL
+    private let first: String
     private let git: any GitRunning
 
-    public init(folder: URL, git: any GitRunning = GitRunner()) {
+    public init(
+        folder: URL, firstCommit: String = Sandbox.firstCommit, git: any GitRunning = GitRunner()
+    ) {
         self.folder = folder
+        self.first = firstCommit
         self.git = git
     }
 
@@ -25,8 +29,8 @@ public struct Sandbox {
         }
         let roots = try run("rev-list", "--max-parents=0", "HEAD").split(separator: "\n")
         guard roots.count == 1, let root = roots.first.map(String.init),
-            try run("log", "-1", "--format=%s", root) == Self.firstCommit + "\n"
-        else { throw .notSandbox("its first commit is not \"\(Self.firstCommit)\"") }
+            try run("log", "-1", "--format=%s", root) == first + "\n"
+        else { throw .notSandbox("its first commit is not \"\(first)\"") }
         return root
     }
 

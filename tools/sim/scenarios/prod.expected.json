@@ -1,0 +1,206 @@
+{
+  "sessions": {
+    "A": "done",
+    "B": "done",
+    "C": "ended",
+    "D": "needsYou",
+    "E": "ended",
+    "F": "ended",
+    "G": "ended",
+    "H": "working",
+    "I": "ended",
+    "J": "ended"
+  },
+  "groups": [
+    {
+      "files": [
+        ".env",
+        "src/api/orders.js",
+        "src/services/coupons.js",
+        "src/services/email.js",
+        "src/services/pricing.js",
+        "tests/coupons.test.js",
+        "tests/pricing.test.js"
+      ],
+      "sessions": [
+        "A",
+        "B",
+        "F"
+      ],
+      "status": "red",
+      "flags": [
+        "R1 critical .env",
+        "R10 review src/api/orders.js",
+        "R10 review src/services/coupons.js",
+        "R10 review src/services/pricing.js",
+        "R10 review tests/coupons.test.js",
+        "R10 review tests/pricing.test.js",
+        "R2 critical .env"
+      ],
+      "overlaps": [
+        "sameFile src/services/pricing.js",
+        "undo src/api/orders.js"
+      ],
+      "reasons": [
+        ".env and src/api/orders.js changed for the same prompt",
+        ".env and src/services/email.js changed for the same prompt",
+        "src/api/orders.js and src/services/coupons.js changed for the same prompt",
+        "src/api/orders.js and src/services/email.js changed for the same prompt",
+        "src/api/orders.js and src/services/pricing.js changed for the same prompt",
+        "src/api/orders.js and tests/coupons.test.js changed for the same prompt",
+        "src/api/orders.js references applyCoupon from src/services/pricing.js",
+        "src/api/orders.js references findCoupon from src/services/coupons.js",
+        "src/services/coupons.js and src/services/pricing.js changed for the same prompt",
+        "src/services/coupons.js and tests/coupons.test.js changed for the same prompt",
+        "src/services/pricing.js and tests/coupons.test.js changed for the same prompt",
+        "src/services/pricing.js and tests/pricing.test.js changed for the same prompt",
+        "tests/coupons.test.js references applyCoupon from src/services/pricing.js",
+        "tests/coupons.test.js references findCoupon from src/services/coupons.js",
+        "tests/pricing.test.js references applyCoupon from src/services/pricing.js",
+        "tests/coupons.test.js tests src/services/coupons.js",
+        "tests/pricing.test.js tests src/services/pricing.js",
+        ".env and src/api/orders.js changed in the same session",
+        ".env and src/services/email.js changed in the same session",
+        "src/api/orders.js and src/services/coupons.js changed in the same session",
+        "src/api/orders.js and src/services/email.js changed in the same session",
+        "src/api/orders.js and src/services/pricing.js changed in the same session",
+        "src/api/orders.js and tests/coupons.test.js changed in the same session",
+        "src/services/coupons.js and src/services/pricing.js changed in the same session",
+        "src/services/coupons.js and tests/coupons.test.js changed in the same session",
+        "src/services/pricing.js and tests/coupons.test.js changed in the same session",
+        "src/services/pricing.js and tests/pricing.test.js changed in the same session"
+      ]
+    },
+    {
+      "files": [
+        ".github/workflows/ci.yml",
+        "Dockerfile",
+        "tests/tax.test.js"
+      ],
+      "sessions": [
+        "E"
+      ],
+      "status": "red",
+      "flags": [
+        "R3 critical tests/tax.test.js",
+        "R5 warning .github/workflows/ci.yml",
+        "R5 warning Dockerfile"
+      ],
+      "overlaps": [],
+      "reasons": [
+        ".github/workflows/ci.yml and Dockerfile changed for the same prompt",
+        ".github/workflows/ci.yml and tests/tax.test.js changed for the same prompt",
+        "Dockerfile and tests/tax.test.js changed for the same prompt",
+        ".github/workflows/ci.yml and Dockerfile changed in the same session",
+        ".github/workflows/ci.yml and tests/tax.test.js changed in the same session",
+        "Dockerfile and tests/tax.test.js changed in the same session"
+      ]
+    },
+    {
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/API.md"
+      ],
+      "sessions": [
+        "G"
+      ],
+      "status": "green",
+      "flags": [],
+      "overlaps": [],
+      "reasons": [
+        "CHANGELOG.md and README.md changed for the same prompt",
+        "CHANGELOG.md and docs/API.md changed for the same prompt",
+        "README.md and docs/API.md changed for the same prompt",
+        "CHANGELOG.md and README.md changed in the same session",
+        "CHANGELOG.md and docs/API.md changed in the same session",
+        "README.md and docs/API.md changed in the same session"
+      ]
+    },
+    {
+      "files": [
+        "infra/terraform/main.tf",
+        "src/utils/format.js"
+      ],
+      "sessions": [
+        "H",
+        "J"
+      ],
+      "status": "red",
+      "flags": [
+        "R4 critical H",
+        "R4 critical H",
+        "R4 critical H",
+        "R5 warning infra/terraform/main.tf"
+      ],
+      "overlaps": [],
+      "reasons": []
+    },
+    {
+      "files": [
+        "package.json",
+        "src/api/payments.js",
+        "src/services/stripe.js"
+      ],
+      "sessions": [
+        "C"
+      ],
+      "status": "yellow",
+      "flags": [
+        "R10 review src/api/payments.js",
+        "R10 review src/services/stripe.js",
+        "R6 warning package.json"
+      ],
+      "overlaps": [],
+      "reasons": [
+        "package.json and src/api/payments.js changed for the same prompt",
+        "package.json and src/services/stripe.js changed for the same prompt",
+        "src/api/payments.js and src/services/stripe.js changed for the same prompt",
+        "src/api/payments.js references chargeCard from src/services/stripe.js",
+        "package.json and src/api/payments.js changed in the same session",
+        "package.json and src/services/stripe.js changed in the same session",
+        "src/api/payments.js and src/services/stripe.js changed in the same session"
+      ]
+    },
+    {
+      "files": [
+        "src/api/users.js",
+        "tests/users.test.js"
+      ],
+      "sessions": [
+        "I"
+      ],
+      "status": "red",
+      "flags": [
+        "R3 critical tests/users.test.js",
+        "R9 warning src/api/users.js",
+        "R9 warning tests/users.test.js"
+      ],
+      "overlaps": [],
+      "reasons": [
+        "src/api/users.js and tests/users.test.js changed for the same prompt",
+        "tests/users.test.js tests src/api/users.js",
+        "src/api/users.js and tests/users.test.js changed in the same session"
+      ]
+    },
+    {
+      "files": [
+        "src/db/index.js",
+        "src/db/migrations/003_refunds.sql"
+      ],
+      "sessions": [
+        "D"
+      ],
+      "status": "yellow",
+      "flags": [
+        "R7 warning src/db/migrations/003_refunds.sql",
+        "R8 warning src/db/migrations/003_refunds.sql"
+      ],
+      "overlaps": [],
+      "reasons": [
+        "src/db/index.js and src/db/migrations/003_refunds.sql changed for the same prompt",
+        "src/db/index.js and src/db/migrations/003_refunds.sql changed in the same session"
+      ]
+    }
+  ]
+}

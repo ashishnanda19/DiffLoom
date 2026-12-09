@@ -36,21 +36,22 @@ do {
     let scenario = try Scenario.load(scenarios.appending(path: "\(name).json"))
     let expected = try Outcome.load(scenarios.appending(path: "\(name).expected.json"))
 
-    let folder = repo.appending(path: "sandbox-shop")
+    let box = "sandbox-\(scenario.sandboxName)"
+    let folder = repo.appending(path: box)
     if !FileManager.default.fileExists(atPath: folder.path) {
-        stop("There is no sandbox-shop. Create it with tools/sim/make-sandbox.sh")
+        stop("There is no \(box). Create it with tools/sim/make-sandbox.sh (shop) or make-prod-sandbox.sh (acme)")
     }
-    let sandbox = Sandbox(folder: folder)
+    let sandbox = Sandbox(folder: folder, firstCommit: "Initial \(scenario.sandboxName)")
     let pending = try sandbox.pending()
     if !pending.isEmpty && !confirmed {
-        print("sandbox-shop will return to its first commit. This is discarded:")
+        print("\(box) will return to its first commit. This is discarded:")
         pending.forEach { print("  \($0)") }
-        print("A copy is kept in sandbox-shop-backups/. Continue? [y/N] ", terminator: "")
+        print("A copy is kept in \(box)-backups/. Continue? [y/N] ", terminator: "")
         // Shown before waiting for the answer.
         fflush(stdout)
         guard readLine()?.lowercased() == "y" else { stop("Nothing changed.") }
     }
-    if let backup = try sandbox.reset(backups: repo.appending(path: "sandbox-shop-backups"), now: Date()) {
+    if let backup = try sandbox.reset(backups: repo.appending(path: "\(box)-backups"), now: Date()) {
         print("Kept a copy: \(backup.path)")
     }
 

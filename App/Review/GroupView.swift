@@ -8,6 +8,9 @@ struct GroupView: View {
     let review: ReviewModel
     let show: (String) -> Void
     @State private var showReasons = false
+    @State private var showAllFlags = false
+    /// Past this many flags, the rest wait behind "Show more", so the files stay in view.
+    private let flagLimit = 4
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -99,7 +102,9 @@ struct GroupView: View {
         if !card.risk.flags.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Flags").font(.subheadline.weight(.semibold))
-                ForEach(Array(card.risk.flags.enumerated()), id: \.offset) { _, flag in
+                let all = card.risk.flags
+                let shown = showAllFlags || all.count <= flagLimit + 1 ? all : Array(all.prefix(flagLimit))
+                ForEach(Array(shown.enumerated()), id: \.offset) { _, flag in
                     HStack(spacing: 8) {
                         Dot(colour: flag.severity.colour, label: flag.severity.title, size: 8)
                         Text(flag.message).lineLimit(1)
@@ -116,6 +121,13 @@ struct GroupView: View {
                     .padding(.vertical, 7)
                     .background(flag.severity.colour.opacity(0.1), in: .rect(cornerRadius: 8))
                     .help(flag.ruleID)
+                }
+                if shown.count < all.count {
+                    Button("Show \(all.count - shown.count) more") {
+                        withAnimation(.snappy(duration: 0.25)) { showAllFlags = true }
+                    }
+                    .buttonStyle(.link)
+                    .font(.caption)
                 }
             }
         }

@@ -6,16 +6,18 @@ import Testing
 
 let scenarios = repositoryRoot.appending(path: "tools/sim/scenarios")
 
-private func sandbox() throws -> URL {
-    let folder = try temporaryFolder().appending(path: "sandbox-shop")
-    _ = try runScript("tools/sim/make-sandbox.sh", [folder.path], home: try temporaryFolder())
+/// The small shop, or the production-sized acme store.
+private func sandbox(_ name: String = "shop") throws -> URL {
+    let folder = try temporaryFolder().appending(path: "sandbox-\(name)")
+    let script = name == "shop" ? "tools/sim/make-sandbox.sh" : "tools/sim/make-prod-sandbox.sh"
+    _ = try runScript(script, [folder.path], home: try temporaryFolder())
     return folder
 }
 
 /// Plays a scenario into a recorder, the way the app takes events from the shim.
 func play(_ name: String) throws -> (SessionDatabase, [String: String]) {
-    let folder = try sandbox()
     let scenario = try Scenario.load(scenarios.appending(path: "\(name).json"))
+    let folder = try sandbox(scenario.sandboxName)
     let player = SimPlayer(scenario: scenario, sandbox: folder, fixtures: FixtureTests.folder, run: "t")
     let database = try SessionDatabase(path: nil)
     let recorder = ChangeRecorder(database: database)
@@ -33,7 +35,7 @@ func play(_ name: String) throws -> (SessionDatabase, [String: String]) {
 @Suite("Scenarios")
 struct SimulatorTests {
     @Test("each matches its expected file", arguments: [
-        "coupon", "overlap", "risky", "single", "stuck", "mixed",
+        "coupon", "overlap", "risky", "single", "stuck", "mixed", "prod",
     ])
     func golden(name: String) throws {
         let (database, names) = try play(name)
@@ -107,6 +109,21 @@ struct SandboxTests {
         #expect(kept == "mine\n")
         // Nothing to lose, no copy.
         #expect(try box.reset(backups: backups, now: Date(timeIntervalSince1970: 1)) == nil)
+    }
+
+    @Test("the acme sandbox is a production-sized repository that resets to its first commit")
+    func acme() throws {
+        let folder = try sandbox("acme")
+        let files = try FileManager.default.subpathsOfDirectory(atPath: folder.path)
+            .filter { !$0.hasPrefix(".git/") && $0 != ".git" }
+        #expect(files.count >= 30)
+        try Data("changed\n".utf8).write(to: folder.appending(path: "src/services/pricing.js"))
+        let box = Sandbox(folder: folder, firstCommit: "Initial acme")
+        #expect(try box.pending().count == 1)
+        _ = try box.reset(backups: try temporaryFolder(), now: Date(timeIntervalSince1970: 0))
+        #expect(try box.pending().isEmpty)
+        // The shop's name does not fit this repository.
+        #expect(throws: SimError.self) { try Sandbox(folder: folder).check() }
     }
 
     @Test("refuses a folder inside another repository")

@@ -79,6 +79,12 @@ struct PanelView: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 4)
                 }
+                // Fades at the right edge, so a long row of sessions shows it scrolls.
+                .mask(
+                    LinearGradient(
+                        stops: [.init(color: .black, location: 0.9), .init(color: .clear, location: 1)],
+                        startPoint: .leading, endPoint: .trailing)
+                )
                 .padding(.bottom, 8)
             }
             Divider()
