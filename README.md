@@ -75,10 +75,3 @@ After it opens once, you will not see the warning again for that copy. A new ver
 that you download may show it once more.
 
 To remove it: Preferences, "Uninstall Diffloom…", then drag the app to the Trash.
-
-To build a DMG yourself: `scripts/build-release.sh --adhoc` (not notarized, so users need Open Anyway), or with
-`DEVELOPER_ID` and `NOTARY_PROFILE` set, `scripts/build-release.sh` (signed and notarized).
-
-Until the app is notarized, ship the `--adhoc` DMG and keep the "First launch" note above
-next to every download link. Once it is notarized, delete that note here, on the download
-page (`web/app/download/page.tsx`) and in the FAQ (`web/lib/faq.ts`).
