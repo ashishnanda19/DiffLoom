@@ -25,12 +25,15 @@ final class ReviewModel {
 
     var database: SessionDatabase?
     var actions: ReviewActions?
+    /// Raises banners for the notices each new board earns.
+    var notifier: Notifier?
+    private var noticeSnapshot: NoticeSnapshot?
     private var loader: BoardLoader?
     private var waiting = false
     private var running = false
     private var again = false
     private var timer: Task<Void, Never>?
-    private let logger = Logger(subsystem: "com.example.diffloom", category: "review")
+    nonisolated let logger = Logger(subsystem: "com.example.diffloom", category: "review")
     /// Group, risk and diff work happens on `queue`, never on the main thread.
     private let queue = DispatchQueue(label: "com.example.diffloom.review", qos: .userInitiated)
     /// Reverts, undo and editor launches wait here, so they never delay a rebuild.
@@ -89,7 +92,11 @@ final class ReviewModel {
         guard let database else { return }
         openGroup = nil
         queue.async { [weak self] in
-            try? database.clear(at: Date())
+            do {
+                try database.clear(at: Date())
+            } catch {
+                self?.logger.error("clear: \(String(describing: error), privacy: .private)")
+            }
             Task { @MainActor in self?.refresh() }
         }
     }
@@ -109,8 +116,13 @@ final class ReviewModel {
                 )
             }
             failure = nil
+            let quiet = !Notifier.isOn || Notifier.isQuiet
+            let result = NotificationPlanner.next(previous: noticeSnapshot, board: board, quiet: quiet)
+            noticeSnapshot = result.snapshot
+            notifier?.post(result.notices)
         case .failure(let error):
             failure = "Could not read the review: \(error.localizedDescription)"
+            logger.error("board: \(String(describing: error), privacy: .private)")
         }
         if again {
             again = false

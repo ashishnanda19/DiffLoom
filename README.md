@@ -33,3 +33,16 @@ optional AI review, off by default, which sends one group's diff when you click.
 
 Diffloom for Mac (macOS 14 or later), for developers who run coding agents. Free during
 early access, with a paid plan later.
+
+## Install
+
+1. Open the DMG and drag Diffloom to Applications, then open it. It lives in the menu bar.
+2. The Welcome window checks that git works, shows the exact change it would make to
+   Claude Code's and Codex's settings (with a backup first), sends a test event and asks
+   for notification permission. Nothing is written until you press Install.
+3. Start an agent session in a repository. Its first group appears in the menu bar.
+
+To remove it: Preferences, "Uninstall Diffloom…", then drag the app to the Trash.
+
+To build a DMG yourself: `scripts/build-release.sh --adhoc` (this Mac only), or with
+`DEVELOPER_ID` and `NOTARY_PROFILE` set, `scripts/build-release.sh` (signed and notarized).

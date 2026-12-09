@@ -6,6 +6,9 @@ import SwiftUI
 /// groups are ready.
 struct MenuBarLabel: View {
     let review: ReviewModel
+    @AppStorage("onboarded") private var onboarded = false
+    @AppStorage(Notifier.quietKey) private var quiet = false
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         let board = review.board
@@ -18,7 +21,24 @@ struct MenuBarLabel: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
             "Diffloom, \(board.readyCount) ready for review"
-                + (board.worst.map { ", worst \($0.title)" } ?? ""))
+                + (board.worst.map { ", worst \($0.title)" } ?? "")
+                + (quiet ? ", Do Not Disturb is on" : ""))
+        .help(quiet ? "Diffloom: Do Not Disturb is on" : "Diffloom")
+        // The label exists as soon as the app starts, so this opens the welcome window on
+        // the first run.
+        .task {
+#if DEBUG
+            // For screenshots: DIFFLOOM_OPEN=about (or preferences, ...) opens that window.
+            if let id = ProcessInfo.processInfo.environment["DIFFLOOM_OPEN"], id != "uninstall" {
+                openWindow(id: id)
+                NSApplication.shared.activate()
+                return
+            }
+#endif
+            guard !onboarded else { return }
+            openWindow(id: "welcome")
+            NSApplication.shared.activate()
+        }
     }
 }
 

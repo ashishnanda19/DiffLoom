@@ -32,6 +32,11 @@ public struct BoardLoader: Sendable {
             projects: try files.files(sessions), sessions: sessions, commands: commands,
             config: config, reviews: try database.reviews())
         board.notice = notice
-        return board
+        let chips = board.chips.map { chip in
+            var chip = chip
+            chip.folderGone = !FolderCheck.exists(chip.session.cwd)
+            return chip
+        }
+        return ReviewBoard(cards: board.cards, chips: chips, notice: notice)
     }
 }

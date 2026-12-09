@@ -36,6 +36,8 @@ public struct ReviewLoader: Sendable {
                 session.repoRoot = repo.root
                 session.commonDir = repo.commonDir
             }
+            // A deleted repository or worktree leaves nothing to review or revert.
+            guard FolderCheck.exists(session.repoRoot ?? session.cwd) else { continue }
             let touches = try database.touches(sessionID: session.id)
             for (path, edits) in Dictionary(grouping: touches, by: \.path) {
                 var entry =

@@ -26,3 +26,5 @@ xcuserdata/
 # nested scratch repo used by the simulator, and its copies from before each reset
 sandbox-shop/
 sandbox-shop-backups/
+
+build/

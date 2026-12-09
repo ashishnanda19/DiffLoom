@@ -24,7 +24,9 @@ guard names.count == 1, let name = names.first else {
     stop("Usage: tools/sim/run-scenario.sh <coupon|overlap|risky|single|stuck> [--yes] [--delay seconds]", code: 2)
 }
 
-let home = FileManager.default.homeDirectoryForCurrentUser
+// DIFFLOOM_HOME points the simulator at an app running in a clean, empty home.
+let home = ProcessInfo.processInfo.environment["DIFFLOOM_HOME"].map { URL(filePath: $0) }
+    ?? FileManager.default.homeDirectoryForCurrentUser
 let paths = SupportPaths.standard(home: home)
 guard FileManager.default.fileExists(atPath: paths.port.path) else {
     stop("Diffloom is not running. Open it first.")
@@ -66,6 +68,7 @@ do {
             let process = Process()
             process.executableURL = shim
             process.arguments = [agent.rawValue]
+            process.environment = ProcessInfo.processInfo.environment.merging(["HOME": home.path]) { _, new in new }
             let input = Pipe()
             process.standardInput = input
             try process.run()

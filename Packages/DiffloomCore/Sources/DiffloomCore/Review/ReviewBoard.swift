@@ -30,6 +30,8 @@ public struct SessionChip: Equatable, Sendable, Identifiable {
     public let session: Session
     /// Flags about commands, for a session that is in no group.
     public let flags: [Flag]
+    /// The session's folder was deleted. Set by `BoardLoader`, which may look at the disk.
+    public var folderGone = false
 
     public var id: String { session.id }
 }

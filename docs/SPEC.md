@@ -306,6 +306,31 @@ Accepted on 2026-12-09 after the plan review.
   they do not change a group's colour or the menu bar dot. Results are cached by a hash of the
   sent diffs plus the prompt version, and marked out of date when the diffs change. Chosen by
   the owner.
+- **A32 Shippable (Phase 10).** The app installs hooks itself, so a DMG user needs no `jq`
+  and no checkout: `HookEditor` (Core, pure) merges Diffloom's entries into
+  `~/.claude/settings.json` and Codex's `hooks.json` with the same rules as `tools/install-*-hooks.sh`
+  (keys and other tools' entries stay in their order; a parity test requires the same bytes). The
+  preview is a unified diff; a backup `<file>.diffloom-backup-<time>` is written first; the file is
+  replaced atomically; a file that is not a JSON object is refused. The shim is bundled in the app and
+  copied to `~/.diffloom/bin/diffloom-hook`. First run (once, or "Set up again…"): git check (asks
+  `xcode-select -p` so it never starts macOS's installer), per-agent preview and Install, a test event
+  through the real shim (shown "Connected" only when the live listener, not the spool, heard it; the
+  normalizer ignores it), and notification permission asked only on its button. Notifications: a
+  group becoming ready and not approved, and a session entering "needs you", each once; the first
+  board after launch only seeds; Do Not Disturb (Preferences, and the bell in the panel) drops
+  banners without replaying them later. Robustness: database errors are logged (`os.Logger`, user
+  data `.private`) and never stop capture; an unreadable database is renamed to
+  `diffloom.sqlite.broken-<time>` and a new one starts; the listener restarts after 1, 2, 4 ... 30 s
+  and removes the port file while down so the shim spools; the spool is also emptied every 5 s while
+  running (the shim waits only one second); sessions silent for 30 days are deleted with their
+  events, touches and before-copies, and the raw log keeps 30 days (revert backups are never pruned);
+  a session whose folder was deleted drops out of the groups and is marked on its chip. Uninstall
+  (Preferences) lists what it removes, asks once, removes only Diffloom's hook entries (with a backup of
+  each file), the shim, and the support folder (including revert backups), then quits.
+  `DIFFLOOM_HOME` points the app and the simulator at another home folder, for clean-room tests.
+  `scripts/build-release.sh` archives with hardened runtime, Developer ID signs, notarizes with
+  `notarytool`, staples and makes the DMG; `--adhoc` skips signing identity and notarization.
+  The bundle id is still the placeholder `com.example.diffloom`.
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 

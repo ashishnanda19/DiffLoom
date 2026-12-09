@@ -1,10 +1,13 @@
 import DiffloomCore
 import Foundation
 import Network
+import os
 
 /// Accepts hook events over HTTP on 127.0.0.1. What gets in is decided in Core.
 final class EventListener: Sendable {
     private let listener: NWListener
+    /// Set by `stop()`: a cancel that was asked for is not a failure.
+    private let stopping = OSAllocatedUnfairLock(initialState: false)
     private let queue: DispatchQueue
     private let token: String
     /// Stores an accepted event. False makes the shim keep it for later.
@@ -27,12 +30,14 @@ final class EventListener: Sendable {
         ready: @escaping @Sendable (UInt16) -> Void,
         failed: @escaping @Sendable (String) -> Void
     ) {
-        listener.stateUpdateHandler = { [weak listener] state in
+        listener.stateUpdateHandler = { [weak listener, weak self] state in
             switch state {
             case .ready:
                 if let port = listener?.port?.rawValue { ready(port) }
             case .failed(let error):
                 failed(error.localizedDescription)
+            case .cancelled:
+                if let self, !self.stopping.withLock({ $0 }) { failed("The listener stopped.") }
             default:
                 break
             }
@@ -44,6 +49,17 @@ final class EventListener: Sendable {
             receive(on: connection, so: Data())
         }
         listener.start(queue: queue)
+    }
+
+    /// Closes the listener for good. Not reported as a failure.
+    func stop() {
+        stopping.withLock { $0 = true }
+        listener.cancel()
+    }
+
+    /// Cancels the listener as if the system had: the app must notice and restart it.
+    func simulateFailure() {
+        listener.cancel()
     }
 
     private func receive(on connection: NWConnection, so far: Data) {

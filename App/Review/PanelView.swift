@@ -6,6 +6,7 @@ import SwiftUI
 struct PanelView: View {
     let model: CaptureModel
     @Environment(\.openWindow) private var openWindow
+    @AppStorage(Notifier.quietKey) private var quiet = false
 
     private var review: ReviewModel { model.review }
 
@@ -95,13 +96,26 @@ struct PanelView: View {
             if review.lastRevert != nil {
                 Button("Undo last revert…") { review.undoLast() }
             }
-            Menu("Debug") {
+            Button {
+                quiet.toggle()
+            } label: {
+                Image(systemName: quiet ? "bell.slash.fill" : "bell")
+            }
+            .buttonStyle(.borderless)
+            .help(quiet ? "Do Not Disturb is on. Click to get notifications again." : "Turn on Do Not Disturb")
+            .accessibilityLabel(quiet ? "Do Not Disturb, on" : "Do Not Disturb, off")
+            Menu("More") {
+                Button("About Diffloom") { show("about") }
+                Button("Set up again…") { show("welcome") }
+                Divider()
                 Button("Sessions") { show("sessions") }
                 Button("Event log") { show("event-log") }
                 Button("Changes of selected session") {
                     model.loadChanges()
                     show("changes")
                 }
+                Divider()
+                Button("Test: restart the listener") { model.simulateListenerFailure() }
             }
             .fixedSize()
             Spacer()
@@ -159,7 +173,8 @@ struct SessionChipView: View {
         let session = chip.session
         let prompt = session.firstPrompt.map { "\n\($0)" } ?? ""
         let flags = chip.flags.map { "\n\($0.message)" }.joined()
-        return "\(session.agent.title) in \(session.cwd): \(session.state.title)\(prompt)\(flags)"
+        let gone = chip.folderGone ? "\nThis folder no longer exists." : ""
+        return "\(session.agent.title) in \(session.cwd): \(session.state.title)\(prompt)\(flags)\(gone)"
     }
 }
 

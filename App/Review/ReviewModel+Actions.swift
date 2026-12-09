@@ -15,7 +15,11 @@ extension ReviewModel {
     func setState(_ state: ReviewState, files: [ReviewFile]) {
         guard let actions else { return }
         actionQueue.async { [weak self] in
-            try? actions.set(state, files: files, now: Date())
+            do {
+                try actions.set(state, files: files, now: Date())
+            } catch {
+                self?.logger.error("set state: \(String(describing: error), privacy: .private)")
+            }
             Task { @MainActor in self?.refresh() }
         }
     }

@@ -6,13 +6,24 @@ import os
 /// makes it safe to share. A database problem is logged and never stops capture.
 final class Intake: @unchecked Sendable {
     let database: SessionDatabase?
+    /// Where an unreadable database was moved, so the user can be told.
+    let setAside: URL?
     private let recorder: ChangeRecorder?
     private let logger = Logger(subsystem: "com.example.diffloom", category: "capture")
 
     init(path: String) {
-        let database = try? SessionDatabase(path: path)
-        self.database = database
-        recorder = database.map { ChangeRecorder(database: $0) }
+        var opened: OpenedDatabase?
+        do {
+            opened = try SessionDatabase.openOrRecover(path: path, now: Date())
+        } catch {
+            logger.error("open: \(String(describing: error), privacy: .private)")
+        }
+        database = opened?.database
+        setAside = opened?.setAside
+        recorder = opened.map { ChangeRecorder(database: $0.database) }
+        if let setAside {
+            logger.error("database unreadable, kept as \(setAside.lastPathComponent, privacy: .public)")
+        }
     }
 
     func rebuild() {
@@ -37,6 +48,22 @@ final class Intake: @unchecked Sendable {
                 logger.error("record: \(String(describing: error), privacy: .private)")
             }
         }
-        return (try? database.sessions(now: Date())) ?? []
+        do {
+            return try database.sessions(now: Date())
+        } catch {
+            logger.error("sessions: \(String(describing: error), privacy: .private)")
+            return []
+        }
+    }
+
+    /// Drops what is older than 30 days. Call on the capture queue.
+    func prune(log: RawLog) {
+        do {
+            let done = try database?.prune(now: Date())
+            let lines = try log.prune(now: Date())
+            logger.info("pruned \(done?.sessions ?? 0) sessions, \(done?.events ?? 0) events, \(lines) log lines")
+        } catch {
+            logger.error("prune: \(String(describing: error), privacy: .private)")
+        }
     }
 }

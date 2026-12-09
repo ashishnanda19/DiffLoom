@@ -16,7 +16,7 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | 7: Actions | Complete 2026-12-09. |
 | 8: Codex | Complete 2026-12-09. |
 | 9: AI review | Complete 2026-12-09. |
-| 10 | Not started |
+| 10: Make it shippable | Built 2026-12-09. Notarization and the fresh-account install are yours to run. |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -561,3 +561,55 @@ Optional, off by default. Rules: SPEC A31.
 3. Open the coupon group and press **Run AI review**. After about 10 to 20 seconds the
    "AI suggestions" section lists the negative-total problem first. Press it again: the
    saved result appears at once.
+
+## Phase 10: Make it shippable
+
+Rules: SPEC A32.
+
+### Built
+
+- Core `Setup/`: `HookEditor` (ordered-JSON merge, unified-diff preview), `HookInstaller`
+  (backup, atomic write, shim copy), `Toolchain` (git check), `ConnectionTest`, `Uninstaller`.
+  `Notify/NotificationPlanner` (pure). `Store/`: `Retention` (30 days), `Backoff`,
+  `SessionDatabase.openOrRecover`. `Review/FolderCheck`; a deleted folder is skipped by the
+  loader and marked on its chip.
+- App: Welcome window (four steps), About window, Notifier (banners, Do Not Disturb bell in the
+  panel and in Preferences), Uninstall with a confirmation that lists everything, listener restart,
+  periodic spool drain, pruning at launch and daily, logged non-fatal errors.
+- `scripts/build-release.sh [--adhoc]`, `Diffloom.entitlements`, hardened runtime for Release,
+  the shim bundled in the app, `DIFFLOOM_HOME` for clean-room runs. The existing app icon is used.
+
+### Checks
+
+- `swift test`: all pass (see the report); `xcodegen generate` and `xcodebuild` succeed.
+- Clean room (empty home with a fake `~/.claude/settings.json`): the Welcome window opened by
+  itself; Install wrote the hooks beside the other tool's, with a backup; the test event showed
+  **Connected**; `coupon` and the five other scenarios PASS against it.
+- `scripts/build-release.sh --adhoc` built the Release archive (hardened runtime, apple-events
+  entitlement, shim inside), a DMG that mounts with an Applications link; the app copied out of the
+  DMG started in an empty home, showed Welcome, and passed `coupon`.
+- The listener was made to fail: the port file went away, a new port appeared 1 s later, and the
+  next event arrived live. A late spool file was picked up within 5 s while the app ran.
+
+### Known gaps
+
+- **Not notarized.** This Mac has no Developer ID certificate, so signing with one, `notarytool`
+  and `stapler` are written but never run. The "fresh macOS account installs the DMG" check is
+  yours: it needs the paid Apple Developer Program ($99 a year) and a real bundle id (it is still
+  `com.example.diffloom`; set `BUNDLE_ID`).
+- Banners were not seen on screen: macOS asks permission once and I cannot press Allow. The
+  decisions are unit-tested; the banner call is the standard one. Clicking a banner marks its group
+  open for the next time you click the menu bar icon (a menu bar app cannot be opened from code).
+- Pressing the Welcome, Preferences and Uninstall buttons was not done by hand (no accessibility
+  permission here): the same model methods ran in a DEBUG-only automatic run, and the alert text
+  was captured without confirming it.
+- A development build asks for Desktop folder access after each rebuild; while that question is
+  open, capture waits and the shim spools (events are kept and arrive after you answer).
+- Pruning never deletes revert backups; only Uninstall does.
+
+### Try it (2 minutes)
+
+1. Quit Diffloom and open the new build. The Welcome window appears (or Preferences, "Set up again…").
+2. Show the exact change for Claude Code, Install, Send test event: "Connected".
+3. Run `tools/sim/run-scenario.sh coupon --yes`; the group appears. Click the bell in the panel for
+   Do Not Disturb. To try the DMG: `scripts/build-release.sh --adhoc`.
