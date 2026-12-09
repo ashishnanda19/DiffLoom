@@ -110,7 +110,7 @@ struct GroupView: View {
             return "\(flag.ruleID) · \(card.name(path))\(flag.line.map { ":\($0)" } ?? "")"
         }
         let who = card.sessions.first { $0.id == flag.sessionID }
-        return "\(flag.ruleID) · \(who.map { "\($0.agent.rawValue) in \($0.folderName)" } ?? "a session")"
+        return "\(flag.ruleID) · \(who.map { "\($0.agent.title) in \($0.folderName)" } ?? "a session")"
     }
 }
 
@@ -180,7 +180,7 @@ private struct SessionSection: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
                 Dot(colour: session.state.colour, label: session.state.title, size: 8)
-                Text("\(session.agent.rawValue) · \(session.folderName)")
+                Text("\(session.agent.title) · \(session.folderName)")
                     .font(.subheadline.weight(.semibold))
                 Text(session.state.title).font(.caption).foregroundStyle(.secondary)
             }
@@ -189,7 +189,7 @@ private struct SessionSection: View {
             }
             ForEach(section.files) { entry in
                 FileRow(
-                    entry: entry, state: card.reviews[entry.file.path] ?? .unreviewed,
+                    entry: entry, agent: session.agent, state: card.reviews[entry.file.path] ?? .unreviewed,
                     open: { open(entry.file.path) },
                     approve: { review.toggleApproval(entry.file, now: card.reviews[entry.file.path]?.state ?? .unreviewed) },
                     editor: { review.openInEditor(entry.file.path, line: entry.file.hunks.first?.newStart) })
@@ -200,6 +200,7 @@ private struct SessionSection: View {
 
 private struct FileRow: View {
     let entry: GroupDetail.Entry
+    let agent: Agent
     let state: FileReview
     let open: () -> Void
     let approve: () -> Void
@@ -220,6 +221,10 @@ private struct FileRow: View {
                             .font(.system(.callout, design: .monospaced))
                             .lineLimit(1)
                             .truncationMode(.middle)
+                        Text(agent.title)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
                         ReviewTag(review: state)
                         Spacer(minLength: 0)
                         Dot(colour: entry.status.colour, label: entry.status.title, size: 8)

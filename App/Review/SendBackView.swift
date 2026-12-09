@@ -64,7 +64,7 @@ struct SendBackView: View {
                         .disabled(prompt.isEmpty)
                         .help(session.firstPrompt ?? session.id)
                     } else {
-                        Text("\(session.agent.rawValue) in \(session.folderName): copy the prompt and paste it in.")
+                        Text("\(session.agent.title) in \(session.folderName): copy the prompt and paste it in.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }

@@ -1,3 +1,4 @@
+import DiffloomCore
 import Foundation
 
 public enum SimError: Error, Equatable, CustomStringConvertible {
@@ -44,6 +45,8 @@ public struct Scenario: Codable, Equatable, Sendable {
     }
 
     public var about: String
+    /// Sessions run by Codex, by letter, as `"B": "codex"`. The others are Claude Code.
+    public var agents: [String: String]?
     public var setup: Setup?
     public var steps: [Step]
 
@@ -52,6 +55,10 @@ public struct Scenario: Codable, Equatable, Sendable {
             let scenario = try? JSONDecoder().decode(Scenario.self, from: data)
         else { throw .unreadable(url.path) }
         return scenario
+    }
+
+    public func agent(of session: String) -> Agent {
+        agents?[session] == "codex" ? .codex : .claude
     }
 
     /// The session letters, in order of appearance.

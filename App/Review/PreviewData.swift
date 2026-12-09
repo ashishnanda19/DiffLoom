@@ -17,6 +17,7 @@
                 var write: String?
                 var content: [String]?
             }
+            var agents: [String: String]?
             var setup: Setup?
             var steps: [Step]
         }
@@ -64,7 +65,7 @@
 
             let sessions = prompts.keys.sorted().enumerated().map { index, id in
                 Session(
-                    id: id, agent: .claude, cwd: "/Users/me/shop", repoRoot: "/shop",
+                    id: id, agent: scenario.agents?[id] == "codex" ? .codex : .claude, cwd: "/Users/me/shop", repoRoot: "/shop",
                     startedAt: Date(timeIntervalSince1970: Double(index)),
                     state: working && id == "B" ? .working : .done, firstPrompt: prompts[id],
                     lastEventAt: Date(timeIntervalSince1970: 100))

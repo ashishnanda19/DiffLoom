@@ -56,10 +56,19 @@ struct DiffPageView: View {
         .frame(minWidth: 520, minHeight: 320)
     }
 
+    /// Who changed the file: "Claude Code · Codex".
+    private var agents: String {
+        let who = card.sessions.filter { file.sessionIDs.contains($0.id) }.map(\.agent)
+        return Agent.allCases.filter(who.contains).map(\.title).joined(separator: " · ")
+    }
+
     private var header: some View {
         HStack(spacing: 8) {
             Text(file.name).font(.system(.headline, design: .monospaced)).lineLimit(1)
             Text(file.change.rawValue).font(.caption).foregroundStyle(.secondary)
+            if !agents.isEmpty {
+                Text(agents).font(.caption).foregroundStyle(.secondary)
+            }
             ReviewTag(review: state)
             Spacer()
             Button(state.state == .approved ? "Unapprove" : "Approve") {

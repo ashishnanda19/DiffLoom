@@ -42,7 +42,7 @@ struct TempRepo {
 final class Player {
     let database: SessionDatabase
     let recorder: ChangeRecorder
-    private var seconds: TimeInterval = 100
+    var seconds: TimeInterval = 100
 
     init() throws {
         database = try SessionDatabase(path: nil)

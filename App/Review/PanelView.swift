@@ -133,7 +133,7 @@ struct SessionChipView: View {
         let session = chip.session
         HStack(spacing: 5) {
             Dot(colour: session.state.colour, label: session.state.title, size: 7)
-            Text("\(session.agent.rawValue) · \(session.folderName)")
+            Text("\(session.agent.title) · \(session.folderName)")
                 .font(.caption)
                 .lineLimit(1)
             if let prompt = session.firstPrompt?.split(whereSeparator: \.isNewline).first {
@@ -159,7 +159,7 @@ struct SessionChipView: View {
         let session = chip.session
         let prompt = session.firstPrompt.map { "\n\($0)" } ?? ""
         let flags = chip.flags.map { "\n\($0.message)" }.joined()
-        return "\(session.agent.rawValue) in \(session.cwd): \(session.state.title)\(prompt)\(flags)"
+        return "\(session.agent.title) in \(session.cwd): \(session.state.title)\(prompt)\(flags)"
     }
 }
 

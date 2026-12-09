@@ -1,0 +1,9 @@
+{
+  "session_id": "01a259ef-1a4d-7dc3-96e6-74468ab4f366",
+  "transcript_path": "/Users/dev/.codex/sessions/2026/12/09/rollout-2026-12-09T14-02-51-01a259ef-1a4d-7dc3-96e6-74468ab4f366.jsonl",
+  "cwd": "/Users/dev/Desktop/DiffLoom/sandbox-shop",
+  "hook_event_name": "SessionStart",
+  "model": "gpt-6-luna",
+  "permission_mode": "default",
+  "source": "startup"
+}

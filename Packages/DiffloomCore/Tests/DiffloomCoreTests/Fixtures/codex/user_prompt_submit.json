@@ -1,0 +1,10 @@
+{
+  "session_id": "01a259ef-1a4d-7dc3-96e6-74468ab4f366",
+  "turn_id": "01a259ef-5ca1-7232-9e03-38c6afd14bb9",
+  "transcript_path": "/Users/dev/.codex/sessions/2026/12/09/rollout-2026-12-09T14-02-51-01a259ef-1a4d-7dc3-96e6-74468ab4f366.jsonl",
+  "cwd": "/Users/dev/Desktop/DiffLoom/sandbox-shop",
+  "hook_event_name": "UserPromptSubmit",
+  "model": "gpt-6-luna",
+  "permission_mode": "default",
+  "prompt": "Edit the first line of README.md, create a new file hello.txt containing \"hi\", and run ls."
+}

@@ -1,0 +1,125 @@
+{
+  "about": "a Claude Code agent and a Codex agent build one coupon feature",
+  "agents": {
+    "B": "codex"
+  },
+  "setup": {
+    "delete": [
+      "coupon.js",
+      "coupon.test.js"
+    ]
+  },
+  "steps": [
+    {
+      "session": "A",
+      "event": "session_start"
+    },
+    {
+      "session": "A",
+      "event": "prompt",
+      "text": "Add coupon codes to the shop"
+    },
+    {
+      "session": "B",
+      "event": "session_start"
+    },
+    {
+      "session": "B",
+      "event": "prompt",
+      "text": "Use the coupon at checkout and write its tests"
+    },
+    {
+      "session": "A",
+      "event": "pre_tool_use",
+      "file": "coupon.js"
+    },
+    {
+      "write": "coupon.js",
+      "content": [
+        "// Coupon codes the shop accepts. Amounts are in cents.",
+        "const coupons = {",
+        "  SAVE10: { percent: 10 },",
+        "  WELCOME5: { amount: 500 },",
+        "};",
+        "",
+        "function applyCoupon(cart, code) {",
+        "  const coupon = coupons[code.trim().toUpperCase()];",
+        "  if (!coupon) return 0;",
+        "  const total = cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);",
+        "  return coupon.amount ?? Math.round((total * coupon.percent) / 100);",
+        "}",
+        "",
+        "module.exports = { applyCoupon };"
+      ]
+    },
+    {
+      "session": "A",
+      "event": "post_tool_use",
+      "file": "coupon.js"
+    },
+    {
+      "session": "B",
+      "event": "pre_tool_use",
+      "file": "checkout.js"
+    },
+    {
+      "write": "checkout.js",
+      "content": [
+        "const { applyCoupon } = require(\"./coupon\");",
+        "",
+        "// Prices are in cents.",
+        "function cartTotal(cart) {",
+        "  return cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);",
+        "}",
+        "",
+        "function checkout(cart, code = \"\") {",
+        "  const total = cartTotal(cart) - applyCoupon(cart, code);",
+        "  return { total, items: cart.items.length };",
+        "}",
+        "",
+        "module.exports = { cartTotal, checkout };"
+      ]
+    },
+    {
+      "session": "B",
+      "event": "post_tool_use",
+      "file": "checkout.js"
+    },
+    {
+      "session": "B",
+      "event": "pre_tool_use",
+      "file": "coupon.test.js"
+    },
+    {
+      "write": "coupon.test.js",
+      "content": [
+        "const test = require(\"node:test\");",
+        "const assert = require(\"node:assert/strict\");",
+        "const { applyCoupon } = require(\"./coupon\");",
+        "",
+        "const cart = { items: [{ price: 2000, quantity: 1 }] };",
+        "",
+        "test(\"takes ten percent off\", () => {",
+        "  assert.equal(applyCoupon(cart, \"SAVE10\"), 200);",
+        "});",
+        "",
+        "test(\"takes a fixed amount off for a welcome code\", () => {",
+        "  assert.equal(applyCoupon(cart, \"welcome5\"), 500);",
+        "});"
+      ]
+    },
+    {
+      "session": "B",
+      "event": "post_tool_use",
+      "file": "coupon.test.js"
+    },
+    {
+      "session": "A",
+      "event": "stop"
+    },
+    {
+      "session": "B",
+      "event": "stop"
+    }
+  ]
+}

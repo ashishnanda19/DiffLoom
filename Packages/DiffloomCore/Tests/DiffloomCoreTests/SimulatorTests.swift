@@ -20,10 +20,10 @@ func play(_ name: String) throws -> (SessionDatabase, [String: String]) {
     let database = try SessionDatabase(path: nil)
     let recorder = ChangeRecorder(database: database)
     var seconds: TimeInterval = 100
-    try player.play(send: { payload in
+    try player.play(send: { agent, payload in
         seconds += 1
         let raw = RawEvent(
-            receivedAt: Date(timeIntervalSince1970: seconds), agent: .claude, payload: payload)
+            receivedAt: Date(timeIntervalSince1970: seconds), agent: agent, payload: payload)
         try recorder.ingest(raw, live: true, now: raw.receivedAt)
     })
     let names = Dictionary(uniqueKeysWithValues: scenario.sessions.map { (player.sessionID($0), $0) })
@@ -33,7 +33,7 @@ func play(_ name: String) throws -> (SessionDatabase, [String: String]) {
 @Suite("Scenarios")
 struct SimulatorTests {
     @Test("each matches its expected file", arguments: [
-        "coupon", "overlap", "risky", "single", "stuck",
+        "coupon", "overlap", "risky", "single", "stuck", "mixed",
     ])
     func golden(name: String) throws {
         let (database, names) = try play(name)

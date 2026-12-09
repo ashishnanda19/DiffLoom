@@ -29,6 +29,10 @@ public struct NormalizedEvent: Equatable, Sendable {
             self.count = count
             self.removed = removed
         }
+
+        /// An edit whose lines are not known (a Codex patch has no line numbers). The
+        /// overlap check treats it like a shell command: the file changed, where is unknown.
+        public static let unknown = LineRange(start: 1, count: 0, removed: nil)
     }
 
     public struct Edit: Equatable, Sendable, Codable {

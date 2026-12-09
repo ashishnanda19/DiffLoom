@@ -37,6 +37,22 @@ struct Payloads {
         return result
     }
 
+    /// Codex's `apply_patch` text (Fixtures/codex): a new file, or the one stretch that changed.
+    static func applyPatch(path: String, old: String?, new: String) -> String {
+        func marked(_ text: String, _ mark: String) -> [String] {
+            var parts = text.components(separatedBy: "\n")
+            if parts.last == "" { parts.removeLast() }
+            return parts.map { mark + $0 }
+        }
+        let head = ["*** Begin Patch"], tail = ["*** End Patch"]
+        guard let old else {
+            return (head + ["*** Add File: \(path)"] + marked(new, "+") + tail).joined(separator: "\n")
+        }
+        let change = strings(old, new)
+        return (head + ["*** Update File: \(path)", "@@"] + marked(change.old, "-")
+            + marked(change.new, "+") + tail).joined(separator: "\n")
+    }
+
     /// The patch in the shape Claude Code reports, from git's own diff.
     static func patch(_ before: String, _ after: String) throws(SimError) -> [[String: Any]] {
         let folder = FileManager.default.temporaryDirectory.appending(path: "sim-\(UUID())")

@@ -37,7 +37,7 @@ public final class ChangeRecorder {
     /// so nothing may be copied from disk. False is returned when the event changes nothing.
     @discardableResult
     public func ingest(_ raw: RawEvent, live: Bool, now: Date) throws(DatabaseFailure) -> Bool {
-        guard var event = Normalizer.claude(raw) else { return false }
+        guard var event = Normalizer.normalize(raw) else { return false }
         event = event.with(files: event.files.map(Self.canonical))
         deadline = Date().addingTimeInterval(Self.budget)
 

@@ -102,7 +102,7 @@ public struct SessionDatabase: Sendable {
     /// Normalizes and records a raw event. False when it changes nothing.
     @discardableResult
     public func ingest(_ raw: RawEvent, now: Date) throws(DatabaseFailure) -> Bool {
-        guard let event = Normalizer.claude(raw) else { return false }
+        guard let event = Normalizer.normalize(raw) else { return false }
         try record(event, now: now)
         return true
     }

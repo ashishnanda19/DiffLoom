@@ -32,6 +32,12 @@
         return PanelView(model: model)
     }
 
+    #Preview("Group: Claude Code and Codex") {
+        let model = PreviewData.model("mixed")
+        model.review.openGroup = model.review.board.cards.first?.id
+        return PanelView(model: model)
+    }
+
     #Preview("Send back") {
         let review = ReviewModel(board: PreviewData.board("risky"))
         review.sendBackPath = review.board.cards.first?.id

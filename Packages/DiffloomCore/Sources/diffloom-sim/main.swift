@@ -62,10 +62,10 @@ do {
     // Through the same shim a real agent uses.
     let shim = repo.appending(path: "scripts/diffloom-hook")
     try player.play(
-        send: { payload in
+        send: { agent, payload in
             let process = Process()
             process.executableURL = shim
-            process.arguments = ["claude"]
+            process.arguments = [agent.rawValue]
             let input = Pipe()
             process.standardInput = input
             try process.run()

@@ -14,7 +14,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | Simulator | Complete 2026-12-09. |
 | 6: Menu bar UI | Complete 2026-12-09. |
 | 7: Actions | Complete 2026-12-09. |
-| 8 onwards | Not started |
+| 8: Codex | Complete 2026-12-09. |
+| 9 onwards | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -103,8 +104,8 @@ For the app phases: use `web/public/brand/diffloom-icon.svg` for the app icon an
 
 ### Open before launch
 
-- **Codex support is not built.** The site shows it as supported, at the owner's request.
-  Ship it before launch, or put the labels back.
+- Codex support is built (Phase 8), so the site's claim holds for edits and commands.
+  One Codex event, the permission request, has no real capture yet (see Phase 8 gaps).
 - Domain: set `url` in `web/lib/site.config.ts`.
 - Check Anthropic's, OpenAI's and Apple's brand guidelines for the marks. The footer no
   longer says they are trademarks or that Diffloom is unaffiliated (owner's request).
@@ -469,3 +470,48 @@ Approve, revert safely, send work back, open in the editor. Rules: SPEC A29.
 2. Open the coupon group, click `coupon.js`, press **Revert hunk…** and confirm.
 3. Look at `sandbox-shop/coupon.js`: it changed.
 4. Press **Undo last revert…** in the panel footer: the file is back, byte for byte.
+
+## Phase 8: Codex
+
+Codex sessions work like Claude Code sessions, alone or mixed. Rules: SPEC A30.
+
+### Built
+
+- `tools/install-codex-hooks.sh`: merges into `~/.codex/hooks.json` (your other hooks stay),
+  backup, preview, asks first, idempotent, `--uninstall`, tells you to trust with `/hooks`,
+  warns if `config.toml` has `hooks = false`.
+- Real payloads from a Codex run in `Fixtures/codex/` (8 events, including `apply_patch`).
+- Core: `Normalizer.codex` and `Normalizer.normalize`, `ApplyPatch` parser, `Agent.title`,
+  `LineRange.unknown`; the recorder and database use `normalize`.
+- Simulator: `agents` per scenario, Codex payloads from the fixtures, a `mixed` scenario.
+- App: agent names on session chips, file rows, flag lines and the diff header.
+
+### Checks
+
+- `swift test`: 243 tests in 47 suites pass; `xcodegen generate` and `xcodebuild` succeed.
+- Done when: the golden test `CodexMixedTests` puts one Claude session and one Codex session
+  in one group, with the overlapping file flagged. The `mixed` scenario does the same live,
+  through the real shim, against the rebuilt app (all six scenarios PASS).
+- A real Codex run (CLI 0.166, trusted hooks) sent events to the running app; the fixtures
+  are those events with the username replaced.
+- Revert and undo are tested on a Codex-added file and a Codex rename, byte for byte.
+- Offscreen renders checked: group view, diff header, with both agent names.
+
+### Known gaps
+
+- **No real `PermissionRequest` capture.** Codex wrote outside the project without asking,
+  so the permission mapping follows the docs; its test says so.
+- A Codex patch has no line numbers: overlaps with it say the lines are not known, so a
+  Codex and a Claude edit to the same lines are reported as "same file", not "same lines".
+- Codex has no resume: Send back copies the prompt only.
+- The real run used the Codex CLI bundled in the ChatGPT app (its path moves when that app
+  updates); I did not test the desktop app's own sessions.
+- A development build asks for Desktop folder access again after each rebuild.
+
+### Try it (2 minutes)
+
+1. Press **Clear** in the panel. In one terminal run Claude Code in `sandbox-shop`, in
+   another run Codex there (`/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex`).
+2. Ask each to change `coupon.js` / `checkout.js`.
+3. The panel shows one group; the session section names "Claude Code" and "Codex"; the diff
+   header names who changed the file. Or, without agents: `tools/sim/run-scenario.sh mixed`.

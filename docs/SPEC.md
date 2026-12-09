@@ -275,6 +275,20 @@ Accepted on 2026-12-09 after the plan review.
   Resume in Terminal runs `claude --resume <session id>` in the session's folder (Codex:
   clipboard only). The editor command defaults to `code -g {path}:{line}` and runs in a
   login shell. Chosen by the owner (no before-copy: refuse and explain).
+- **A30 Codex (Phase 8).** Real payloads are in `Fixtures/codex` (captured from Codex
+  0.166). `apply_patch` arrives as `tool_name: "apply_patch"` with the patch text in
+  `tool_input.command`; the response is plain text. Files come from the `*** Add File`,
+  `*** Update File`, `*** Delete File` and `*** Move to` headers (a rename lists both names;
+  relative names are taken from `cwd`). A patch has no line numbers, so a Codex edit carries
+  the "lines unknown" range and an overlap with it says "which lines is not known". `Bash`
+  is a shell command, `PermissionRequest` is `needs_input`, `turn_id` is the turn id; the
+  other Codex events (subagents, compaction, model calls) are ignored. `SessionStart` and
+  `SessionEnd` carry no `turn_id`. Hooks come from `~/.codex/hooks.json` through
+  `tools/install-codex-hooks.sh` (backup, preview, other tools' hooks kept, `--uninstall`);
+  Codex skips them until trusted with `/hooks`, and Diffloom never bypasses that. Display
+  names are "Claude Code" and "Codex". No real `PermissionRequest` was captured (the run
+  needed no approval); its mapping follows the docs until one is. Chosen by the owner
+  (real run for fixtures).
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 

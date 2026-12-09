@@ -1,0 +1,14 @@
+{
+  "session_id": "01a259f4-2e55-7c00-9414-2b1519405537",
+  "turn_id": "01a259f4-2ec1-7431-a67a-c5b5aa577744",
+  "transcript_path": "/Users/dev/.codex/sessions/2026/12/09/rollout-2026-12-09T14-08-24-01a259f4-2e55-7c00-9414-2b1519405537.jsonl",
+  "cwd": "/Users/dev/Desktop/DiffLoom/sandbox-shop",
+  "hook_event_name": "PreToolUse",
+  "model": "gpt-6-luna",
+  "permission_mode": "default",
+  "tool_name": "apply_patch",
+  "tool_input": {
+    "command": "*** Begin Patch\n*** Update File: coupon.js\n@@\n+// reviewed\n*** Add File: notes.txt\n+hello\n*** Delete File: hello.txt\n*** Update File: README.md\n*** Move to: GUIDE.md\n@@\n+# temporary patch marker\n*** End Patch"
+  },
+  "tool_use_id": "exec-183dedd3-8c00-44a5-acc0-7cd62baff42c"
+}
