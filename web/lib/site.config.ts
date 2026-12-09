@@ -10,7 +10,7 @@ export const site = {
   url: "",
   contactEmail: "ashish.nanda1902@gmail.com",
   /** Leave empty until a real file exists. The site never links to a missing file. An unnotarized build is fine while the download page explains Open Anyway. */
-  downloadUrl: "https://github.com/ashishnanda19/diffloom-releases/releases/download/v0.1.0/Diffloom-0.1.0.dmg",
+  downloadUrl: "https://github.com/ashishnanda19/DiffLoom/releases/download/v0.1.0/Diffloom-0.1.0.dmg",
   requirement: "macOS 14 Sonoma or later",
   buildStatus: "Early access, free",
   links: {

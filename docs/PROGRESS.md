@@ -617,8 +617,9 @@ Rules: SPEC A32.
 ## Early-access release (2026-12-09)
 
 - Bundle id changed to `com.ashish.diffloom` (project.yml, Logger subsystems, queue labels).
-- `scripts/build-release.sh --adhoc` DMG (not notarized) published as v0.1.0 on the public repo
-  `ashishnanda19/diffloom-releases`. The source repo stays private.
+- `scripts/build-release.sh --adhoc` DMG (not notarized) published as v0.1.0 on the repo's own Releases page
+  (`ashishnanda19/DiffLoom`, made public 2026-12-09). There is one repo only; the short-lived
+  `diffloom-releases` repo is not used.
 - Users approve the first launch with System Settings, Privacy & Security, Open Anyway. The note
   is in the README, on /download and in the FAQ. Remove all three once the app is notarized.
 - `web/lib/site.config.ts` `downloadUrl` points at the release asset.
