@@ -250,6 +250,13 @@ Accepted on 2026-12-09 after the plan review.
   repeats what it found. R3 ignores renamed or moved tests. R8 skips documentation.
   A lockfile change is large from 100 lines. Rules are changed in `risk.json` in the
   app's support folder; fields left out keep their defaults.
+- **A28 Review scope and menu bar.** The review shows sessions whose last event is within
+  24 hours. Clear hides the sessions that are done, ended or stale at that moment; one
+  returns with its next event, and nothing is deleted. The menu bar number counts groups
+  whose sessions are all done, ended or stale; its dot is the worst colour of every shown
+  group and of commands run by sessions that are in no group, and is absent when nothing
+  has a colour. A file's diff opens in its own window, not in the panel. Chosen by the
+  owner.
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 

@@ -8,12 +8,21 @@ struct DiffloomApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            MenuContent(model: delegate.model)
+            PanelView(model: delegate.model)
         } label: {
-            Image("MenuBarIcon")
-                .accessibilityLabel("Diffloom")
+            MenuBarLabel(review: delegate.model.review)
         }
         .menuBarExtraStyle(.window)
+
+        Window("Diff", id: "diff") {
+            DiffView(review: delegate.model.review)
+        }
+        .defaultSize(width: 760, height: 560)
+
+        Window("Preferences", id: "preferences") {
+            PreferencesView()
+        }
+        .windowResizability(.contentSize)
 
         Window("Sessions", id: "sessions") {
             SessionsView(model: delegate.model)
@@ -50,46 +59,5 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         model.stop()
-    }
-}
-
-struct MenuContent: View {
-    let model: CaptureModel
-    @Environment(\.openWindow) private var openWindow
-
-    var body: some View {
-        VStack(spacing: 12) {
-            Text("Diffloom is running")
-            if let problem = model.problem {
-                Text(problem)
-                    .font(.caption)
-                    .foregroundStyle(.red)
-                    .multilineTextAlignment(.center)
-            }
-            Button("Sessions") {
-                show("sessions")
-            }
-            Menu("Debug") {
-                Button("Event log") {
-                    show("event-log")
-                }
-                Button("Changes of selected session") {
-                    model.loadChanges()
-                    show("changes")
-                }
-            }
-            .fixedSize()
-            Button("Quit") {
-                NSApplication.shared.terminate(nil)
-            }
-            .keyboardShortcut("q")
-        }
-        .padding(16)
-        .frame(width: 220)
-    }
-
-    private func show(_ window: String) {
-        openWindow(id: window)
-        NSApplication.shared.activate()
     }
 }

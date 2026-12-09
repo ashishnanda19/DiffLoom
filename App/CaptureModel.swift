@@ -19,6 +19,7 @@ final class CaptureModel {
     var selection: Session.ID?
     private(set) var changes = ""
     private var database: SessionDatabase?
+    let review: ReviewModel
 
     private static let limit = 200
     private var nextID = 0
@@ -27,8 +28,9 @@ final class CaptureModel {
     /// Every read and write of the log happens here, one at a time.
     private let queue = DispatchQueue(label: "com.example.diffloom.capture")
 
-    init(paths: SupportPaths) {
+    init(paths: SupportPaths, review: ReviewModel = ReviewModel()) {
         self.paths = paths
+        self.review = review
     }
 
     func start() {
@@ -41,7 +43,11 @@ final class CaptureModel {
             try paths.prepare()
             let intake = Intake(path: paths.database.path)
             database = intake.database
-            if database == nil { problem = "The database could not be opened." }
+            if let database {
+                review.start(database: database, settings: paths.riskConfig)
+            } else {
+                problem = "The database could not be opened."
+            }
             let listener = try EventListener(token: token, queue: queue) { [weak self] agent, payload in
                 let event = RawEvent(receivedAt: Date(), agent: agent, payload: payload)
                 guard (try? log.append(event)) != nil else { return false }
@@ -97,6 +103,7 @@ final class CaptureModel {
 
     private func add(_ events: [RawEvent], _ latest: [Session]) {
         sessions = latest
+        review.eventArrived()
         for event in events {
             rows.insert(Row(id: nextID, summary: EventSummary(event)), at: 0)
             nextID += 1

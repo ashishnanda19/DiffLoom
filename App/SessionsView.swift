@@ -46,29 +46,8 @@ struct StatusLabel: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Circle()
-                .fill(colour)
-                .frame(width: 8, height: 8)
-            Text(name)
-        }
-    }
-
-    private var name: String {
-        switch state {
-        case .working: "working"
-        case .needsYou: "needs you"
-        case .done: "done"
-        case .ended: "ended"
-        case .stale: "stale"
-        }
-    }
-
-    private var colour: Color {
-        switch state {
-        case .working: .blue
-        case .needsYou: .orange
-        case .done: .green
-        case .ended, .stale: .gray
+            Dot(colour: state.colour, label: state.title)
+            Text(state.title)
         }
     }
 }

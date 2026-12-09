@@ -6,11 +6,17 @@ public struct ReviewLoader: Sendable {
     private let database: SessionDatabase
     private let diffs: DiffService
     private let locator: RepoLocator
+    private let cache: DiffCache
 
     public init(database: SessionDatabase, git: any GitRunning = GitRunner()) {
+        self.init(database: database, git: git, cache: DiffCache())
+    }
+
+    init(database: SessionDatabase, git: any GitRunning, cache: DiffCache) {
         self.database = database
         diffs = DiffService(database: database, git: git)
         locator = RepoLocator(git: git)
+        self.cache = cache
     }
 
     /// Changed files by project: the shared git folder, or the folder itself without git.
@@ -19,8 +25,7 @@ public struct ReviewLoader: Sendable {
             var project: String
             var name: String
             var edits: [Touch] = []
-            var hunks: [Hunk]?
-            var change = ChangedFile.Change.modified
+            var diff: FileDiff?
         }
         var found: [String: Found] = [:]
         // Oldest first: the earliest "before" copy covers every later change.
@@ -31,7 +36,6 @@ public struct ReviewLoader: Sendable {
                 session.commonDir = repo.commonDir
             }
             let touches = try database.touches(sessionID: session.id)
-            let changed = try diffs.changedFiles(session)
             for (path, edits) in Dictionary(grouping: touches, by: \.path) {
                 var entry =
                     found[path]
@@ -39,9 +43,11 @@ public struct ReviewLoader: Sendable {
                         project: session.commonDir ?? session.cwd,
                         name: DiffService.name(path, in: session))
                 entry.edits += edits
-                if entry.hunks == nil, let file = changed.first(where: { $0.path == path }) {
-                    entry.hunks = file.diff.hunks
-                    entry.change = file.change
+                // One diff per file, however many sessions touched it.
+                if entry.diff == nil {
+                    entry.diff = try cache.diff(
+                        session: session.id, path: path, root: session.repoRoot
+                    ) { () throws(DatabaseFailure) in try diffs.diff(session, path: path) }
                 }
                 found[path] = entry
             }
@@ -50,11 +56,13 @@ public struct ReviewLoader: Sendable {
         var projects: [String: [ReviewFile]] = [:]
         for (path, entry) in found.sorted(by: { $0.key < $1.key }) {
             // No session's diff shows anything: the file is as it was.
-            guard let hunks = entry.hunks else { continue }
+            guard let diff = entry.diff else { continue }
             projects[entry.project, default: []].append(
                 ReviewFile(
-                    path: path, name: entry.name, change: entry.change, hunks: hunks,
-                    text: Self.text(path), edits: entry.edits))
+                    path: path, name: entry.name,
+                    change: diff.isNew ? .added : diff.isDeleted ? .deleted : .modified,
+                    isBinary: diff.isBinary, hunks: diff.hunks, text: Self.text(path),
+                    edits: entry.edits))
         }
         return projects
     }

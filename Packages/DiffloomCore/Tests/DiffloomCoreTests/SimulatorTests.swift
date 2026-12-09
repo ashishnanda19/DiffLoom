@@ -4,7 +4,7 @@ import Testing
 
 @testable import DiffloomCore
 
-private let scenarios = repositoryRoot.appending(path: "tools/sim/scenarios")
+let scenarios = repositoryRoot.appending(path: "tools/sim/scenarios")
 
 private func sandbox() throws -> URL {
     let folder = try temporaryFolder().appending(path: "sandbox-shop")
@@ -13,7 +13,7 @@ private func sandbox() throws -> URL {
 }
 
 /// Plays a scenario into a recorder, the way the app takes events from the shim.
-private func play(_ name: String) throws -> (SessionDatabase, [String: String]) {
+func play(_ name: String) throws -> (SessionDatabase, [String: String]) {
     let folder = try sandbox()
     let scenario = try Scenario.load(scenarios.appending(path: "\(name).json"))
     let player = SimPlayer(scenario: scenario, sandbox: folder, fixtures: FixtureTests.folder, run: "t")

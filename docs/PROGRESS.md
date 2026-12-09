@@ -12,7 +12,8 @@ Order: W, 0, 1, 2, 3, 4, 5, simulator, 6, 7, 8, 9, 10.
 | 4: Grouping and overlap detection | Complete 2026-12-09. |
 | 5: Risk engine | Complete 2026-12-09. |
 | Simulator | Complete 2026-12-09. |
-| 6 onwards | Not started |
+| 6: Menu bar UI | Complete 2026-12-09. |
+| 7 onwards | Not started |
 
 Code is on GitHub at `ashishnanda19/DiffLoom` (private). For Vercel, set the root
 directory to `web`.
@@ -370,3 +371,59 @@ The app must be running. The command asks before discarding sandbox changes.
 cd ~/Desktop/DiffLoom
 tools/sim/run-scenario.sh coupon    # also: overlap, risky, single, stuck
 ```
+
+## Phase 6: Menu bar UI
+
+The panel, the group view, the diff window and preferences, over new Core pieces in
+`Review/` (scope, board, group detail, diff rows, loader). Views only draw (SPEC A28).
+
+### Checks (2026-12-09)
+
+| Check | Result |
+| --- | --- |
+| `swift test` | 176 tests passed, 0 failed |
+| `xcodegen generate`, `xcodebuild` | Pass |
+| Five scenarios against the rebuilt, running app | All PASS |
+| The running app's own board (from its log) | After Clear and `coupon`: 3 groups, 1 ready; the coupon group is yellow with three sessions. The dot was red because this repository's own group, from the real Claude Code session building Diffloom, holds a `git push` |
+| Views drawn offscreen, light and dark | Panel, group, diff (added, removed, flagged line, binary), menu bar icon with each dot |
+| Menu bar, panel and diff window on your screen | Yours to confirm (below) |
+
+### What changed under the hood
+
+- Rebuilding was 6 seconds with 31 sessions and about 90 files. Diffs are now kept while a
+  file keeps its size and modified time (`DiffCache`): the first rebuild after launch still
+  takes about 6 seconds, later ones about 1 second, all off the main thread.
+- Two bugs found by looking at the drawn views: text selection on the whole diff doubled
+  its row height, and two lists in one scroll view shared ids, which hid the first diff row.
+- `ReviewFile` knows whether a file is binary; the database stores the Clear time (v4).
+- The Sessions window moved under Debug; the panel has the session chips.
+
+### Known gaps
+
+- **Press Clear before checking**, or earlier simulator runs from today join the group.
+- Work thrown away by hand (reset, checkout) can linger until Clear.
+- A cleared session that acts again returns with all of its changes.
+- This Claude Code session is real work, so it appears as its own group (red while it holds
+  a `git push`).
+- A rebuild takes about 1 second here (a debug build, 90 files); release builds are faster.
+- Launch at login from a development build points at the build folder; I did not switch
+  it on.
+- Resolves two earlier gaps: a push by a session with no files shows on its chip; the app
+  now reads `risk.json`.
+- The debug windows stay under the Debug menu; Phase 10 removes them.
+- Views without a live check: Preferences, keyboard use and VoiceOver.
+
+### Try it (2 minutes)
+
+```sh
+cd ~/Desktop/DiffLoom
+tools/sim/run-scenario.sh coupon
+```
+
+1. Click the menu bar icon and press **Clear**.
+2. Run the command above (answer `y` when it asks about the sandbox).
+3. The menu bar shows a number and a dot; the panel lists the coupon group, yellow, with
+   three session chips.
+4. Open it: "Why these files are grouped", the flags, and the files under each session.
+5. Click `coupon.js`: the diff window opens with green lines and the rule note.
+

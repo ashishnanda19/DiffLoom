@@ -21,6 +21,14 @@ public struct Hunk: Equatable, Sendable {
     public let newStart: Int
     public let newLines: Int
     public var lines: [Line]
+
+    public init(oldStart: Int, oldLines: Int, newStart: Int, newLines: Int, lines: [Line]) {
+        self.oldStart = oldStart
+        self.oldLines = oldLines
+        self.newStart = newStart
+        self.newLines = newLines
+        self.lines = lines
+    }
 }
 
 public struct FileDiff: Equatable, Sendable {

@@ -18,6 +18,20 @@ public struct Touch: Equatable, Sendable {
     public let oldString: String?
     public let newString: String?
     public let ranges: [NormalizedEvent.LineRange]
+
+    public init(
+        sessionID: String, path: String, time: Date, tool: String, turnID: String? = nil,
+        oldString: String? = nil, newString: String? = nil, ranges: [NormalizedEvent.LineRange] = []
+    ) {
+        self.sessionID = sessionID
+        self.path = path
+        self.time = time
+        self.tool = tool
+        self.turnID = turnID
+        self.oldString = oldString
+        self.newString = newString
+        self.ranges = ranges
+    }
 }
 
 /// Sessions, events and file touches in SQLite.
@@ -72,6 +86,9 @@ public struct SessionDatabase: Sendable {
         }
         migrator.registerMigration("v3") { db in
             try db.execute(sql: "ALTER TABLE touches ADD COLUMN turnID TEXT")
+        }
+        migrator.registerMigration("v4") { db in
+            try db.execute(sql: "CREATE TABLE settings(key TEXT PRIMARY KEY, value DOUBLE NOT NULL)")
         }
         return migrator
     }
