@@ -337,8 +337,9 @@ Accepted on 2026-12-09 after the plan review.
   actions, ⌘1 to ⌘5 and ⌘, for pages. Sessions is a read-only status board (Working, Needs you,
   Done; ended and stale sit in Done): nothing is dragged, edited or planned, so it is not the
   kanban board excluded from version 1. In the main window a file's diff shows inline next to its
-  group; A28's own-window rule stays for the panel. Themes Classic and Indigo, each following the
-  system's light or dark. The app has a Dock icon only while the main window is open. The
+  group; A28's own-window rule stays for the panel. Themes Classic and Indigo, each with a light and
+  a dark side; the app is light by default, with Dark and Match system in Settings, Appearance
+  (owner, 2026-12-11). The app has a Dock icon only while the main window is open. The
   Preferences, About, Sessions and Event log windows are folded into the main window. Usage and
   cost charts, voice, answering permission prompts and dev servers are out of scope. Chosen by
   the owner.

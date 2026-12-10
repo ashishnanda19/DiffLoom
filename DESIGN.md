@@ -313,7 +313,8 @@ hearagent.app's dashboard. Tokens live in `App/Main/Theme.swift`.
 - **Sessions board.** Three tinted lanes with a coloured dot and a monospaced capital title;
   white session cards with the agent mark, the first prompt, state, age, folder and files.
 - **Themes.** Classic (near-black accent, neutral greys) and Indigo (#4F46E5 light, #8B85FF dark,
-  cool greys). Both follow light and dark. Risk and session colours never change with the theme.
+  cool greys). Both have a light and a dark side; the app opens light, and Settings offers Dark
+  and Match system. Risk and session colours never change with the theme.
 
 ## Do's and Don'ts
 

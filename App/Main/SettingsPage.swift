@@ -86,10 +86,18 @@ private struct PaneRow: View {
 /// Theme cards, each with a small drawing of the window in its colours.
 private struct AppearancePane: View {
     @AppStorage(Theme.key) private var themeName = Theme.Name.classic.rawValue
+    @AppStorage(Appearance.key) private var appearance = Appearance.fallback
     @Environment(\.theme) private var theme
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
+            Picker("Appearance", selection: $appearance) {
+                ForEach(Appearance.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .frame(maxWidth: 360)
+            .onChange(of: appearance) { _, new in new.apply() }
             HStack(spacing: 14) {
                 ForEach(Theme.Name.allCases) { name in
                     ThemeCard(theme: .named(name), selected: themeName == name.rawValue) {
@@ -99,7 +107,7 @@ private struct AppearancePane: View {
             }
             .padding(10)
             .background(theme.well.opacity(0.6), in: .rect(cornerRadius: 18))
-            Text("Each theme follows your Mac's light or dark setting. Risk colours stay the same in both.")
+            Text("Diffloom is light unless you choose Dark or Match system. Risk colours stay the same in both.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }

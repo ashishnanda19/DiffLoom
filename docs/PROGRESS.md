@@ -823,3 +823,11 @@ white, blended to 30 fps and cut to about 8 s with ffmpeg (H.264 MP4 and VP9 Web
   "Works with Claude Code and Codex." below. Only what the app does today; "In development"
   stays on the Diffloom column (A13). The vague "agent tools" column and its caveats are gone.
 - Lint, typecheck, build pass; Playwright 33 passed, 1 skipped. Checked at 1440 px and 390 px.
+
+## Mac app: light by default (2026-12-11)
+- The app opens in light mode whatever the Mac is set to. Settings, Appearance has Light (the
+  default), Dark and Match system; the choice applies at once to the main window and the menu
+  bar panel and is kept across launches (`Appearance` in `App/Main/Theme.swift`, applied at
+  launch). SPEC A33 and DESIGN.md updated.
+- Checks: `swift test` 335 passed; `xcodegen generate`, `xcodebuild build` succeeded. With the Mac
+  in Dark mode and no saved choice, the main window opened light.

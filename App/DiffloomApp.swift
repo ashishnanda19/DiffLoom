@@ -59,6 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 #endif
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        Appearance.saved.apply()
 #if DEBUG
         // For screenshots: DIFFLOOM_APPEARANCE=light or dark forces that look.
         // The theme can be picked the same way, without saving it: launch with `-theme indigo`.

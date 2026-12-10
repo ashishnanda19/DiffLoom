@@ -1,8 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// The main window's colours. Each theme has a light and a dark side and follows the
-/// system. Status colours (red, amber, green, blue) are not part of a theme.
+/// The main window's colours. Each theme has a light and a dark side; which one shows is
+/// the app's `Appearance`, light by default. Status colours (red, amber, green, blue) are not part of a theme.
 struct Theme: Equatable {
     enum Name: String, CaseIterable, Identifiable {
         case classic
@@ -84,5 +84,38 @@ extension EnvironmentValues {
     var theme: Theme {
         get { self[ThemeKey.self] }
         set { self[ThemeKey.self] = newValue }
+    }
+}
+
+/// Light or dark for the whole app. Light unless the person picks otherwise.
+enum Appearance: String, CaseIterable, Identifiable {
+    case light
+    case dark
+    case system
+
+    static let key = "appearance"
+    static let fallback = Appearance.light
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .light: "Light"
+        case .dark: "Dark"
+        case .system: "Match system"
+        }
+    }
+
+    /// The saved choice, or Light.
+    static var saved: Appearance {
+        UserDefaults.standard.string(forKey: key).flatMap(Appearance.init) ?? fallback
+    }
+
+    /// Sets it on every window and the menu bar panel.
+    func apply() {
+        switch self {
+        case .light: NSApp.appearance = NSAppearance(named: .aqua)
+        case .dark: NSApp.appearance = NSAppearance(named: .darkAqua)
+        case .system: NSApp.appearance = nil
+        }
     }
 }
