@@ -175,27 +175,6 @@ html[data-motion="off"] .scrub {
   }
 }
 
-/* Risk rules: the rows arrive one after another, each with its dot popping in. */
-.rule-row span[aria-hidden="true"] {
-  transform-origin: center;
-}
-[data-reveal="pending"] .rule-row {
-  opacity: 0;
-  transform: translateX(-16px);
-}
-[data-reveal="pending"] .rule-row span[aria-hidden="true"] {
-  transform: scale(0);
-}
-[data-reveal="done"] .rule-row {
-  transition:
-    opacity 450ms ease-out calc(300ms + var(--r, 0) * 70ms),
-    transform 650ms cubic-bezier(0.16, 1, 0.3, 1) calc(300ms + var(--r, 0) * 70ms),
-    background-color 200ms ease-out;
-}
-[data-reveal="done"] .rule-row span[aria-hidden="true"] {
-  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(450ms + var(--r, 0) * 70ms);
-}
-
 /* Privacy: the list ticks in one line at a time. */
 [data-reveal="pending"] .priv-li {
   opacity: 0;

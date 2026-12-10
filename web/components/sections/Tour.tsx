@@ -28,7 +28,7 @@ const clips = [
   {
     id: "risk",
     label: "Risk",
-    caption: "Ten rules check every change. The red group shows which file and session set them off.",
+    caption: "Every change is checked for risk. Red means stop and look, yellow means look closely.",
     alt: "The Risk rules table counting flags as they arrive: Sensitive file 1, Publishing command 1, Money-sensitive 3. Then the red group with its .env and git push flags.",
     duration: 8600,
   },

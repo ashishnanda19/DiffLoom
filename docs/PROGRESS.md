@@ -808,3 +808,11 @@ white, blended to 30 fps and cut to about 8 s with ffmpeg (H.264 MP4 and VP9 Web
   required), served from the site so visitors make no third-party request. A faint dark veil
   keeps the white threads readable; the fake menu bar now blurs what is behind it.
 - Lint, typecheck, build pass; Playwright 33 passed, 1 skipped. Checked at 1440 px and 390 px.
+
+## Website: rules table removed (2026-12-11)
+- The owner found the "Caught before you read a line" rules table too detailed for the landing
+  page. Removed the section, its rule list (`web/lib/rules.ts`), its CSS and Bit's line for it.
+  The review tour's Risk caption now says it in one line: "Every change is checked for risk.
+  Red means stop and look, yellow means look closely."
+- Lint, typecheck, build pass; Playwright 33 passed, 1 skipped (one earlier run timed out while
+  the Mac was under heavy load, load average 75; it passed once the load settled).

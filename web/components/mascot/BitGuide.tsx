@@ -7,7 +7,6 @@ import { BitBot } from "./BitBot";
 /** What Bit says when each section reaches the middle of the screen. Only true things. */
 const sectionLines: Record<string, string> = {
   "hero-title": "Hi, I’m Bit! Scroll and I’ll show you around.",
-  "rules-title": "These rules flag risky changes for you.",
   "problem-title": "Lots of agents, lots of slices. Messy!",
   "features-title": "Related changes get grouped, with the reason.",
   "review-title": "Peek inside the review window!",

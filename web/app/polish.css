@@ -42,26 +42,6 @@
   }
 }
 
-/* Risk panel: a scan line passes over the rules, once in a while. */
-.risk-scan {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, transparent 80%, rgba(79, 70, 229, 0.09) 97%, rgba(79, 70, 229, 0.55) 100%);
-  animation: scan-down 9s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite;
-  transform: translateY(-101%);
-}
-@keyframes scan-down {
-  0% {
-    transform: translateY(-101%);
-  }
-  38%,
-  100% {
-    transform: translateY(101%);
-  }
-}
-
 /* Section connector: draws down from the section above, then its node lands. */
 .conn {
   position: relative;
