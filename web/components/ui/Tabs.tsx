@@ -3,7 +3,17 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { useInView, useMotion, useReducedMotion } from "../motion/motionStore";
 
-export type TabItem = { id: string; label: string; caption: string; panel: ReactNode };
+/** What a panel may react to: whether it is shown, and whether it may move. */
+export type PanelState = { active: boolean; moving: boolean };
+
+export type TabItem = {
+  id: string;
+  label: string;
+  caption: string;
+  panel: ReactNode | ((state: PanelState) => ReactNode);
+  /** How long this tab stays before the next, in milliseconds. */
+  duration?: number;
+};
 
 const turn = 5000;
 
@@ -23,9 +33,9 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
 
   useEffect(() => {
     if (!turning) return;
-    const timer = window.setTimeout(() => setActive((now) => (now + 1) % items.length), turn);
+    const timer = window.setTimeout(() => setActive((now) => (now + 1) % items.length), items[active].duration ?? turn);
     return () => window.clearTimeout(timer);
-  }, [turning, active, items.length]);
+  }, [turning, active, items]);
 
   function choose(index: number) {
     setAuto(false);
@@ -72,7 +82,7 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
           >
             {item.label}
             {i === active && turning ? (
-              <span aria-hidden="true" className="tab-fill absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-accent" style={{ animationDuration: `${turn}ms` } as CSSProperties} />
+              <span aria-hidden="true" className="tab-fill absolute inset-x-3 bottom-1 h-0.5 rounded-full bg-accent" style={{ animationDuration: `${item.duration ?? turn}ms` } as CSSProperties} />
             ) : null}
           </button>
         ))}
@@ -88,7 +98,7 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
             data-active={i === active}
             className={`panel col-start-1 row-start-1 min-w-0 rounded-card ${i === active ? "visible opacity-100" : "invisible opacity-0"}`}
           >
-            {item.panel}
+            {typeof item.panel === "function" ? item.panel({ active: i === active, moving: motionOn && !reduced && Boolean(inView) }) : item.panel}
           </div>
         ))}
       </div>

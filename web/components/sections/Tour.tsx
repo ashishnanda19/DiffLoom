@@ -1,64 +1,52 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
+"use client";
+
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Tabs, type TabItem } from "../ui/Tabs";
+import { TourClip } from "./TourClip";
 
 /**
- * Real screenshots of the Mac app, taken from the "showcase" simulator scenario
- * (tools/sim/scenarios/showcase.json), so every flag shown is one the rules raised.
- * While the tabs turn, each picture drifts slowly towards `focus`.
+ * Screen recordings of the Mac app while the "showcase" simulator scenario runs
+ * (tools/sim/scenarios/showcase.json), so every change and flag shown is real.
+ * Each tab stays as long as its clip.
  */
-const shots = [
+const clips = [
   {
     id: "groups",
     label: "Groups",
-    caption: "Related changes from every session in one list, each with its risk and the reason.",
-    alt: "The Groups page: four groups on the left, the red “Point the app at the staging API” group open with two critical flags, a changed .env file and a git push.",
-    focus: "55% 35%",
+    caption: "As the agents work, related changes from every session gather into groups, each with its risk.",
+    alt: "The Groups page filling in live: a coupon group turns yellow, a staging API group turns red, a README group is green and a search group is still in progress.",
+    duration: 8000,
   },
   {
     id: "diff",
     label: "Diff",
-    caption: "Open any file to read its diff with the flags beside it, then approve or revert it.",
-    alt: "The coupon group open with checkout.js beside it as a diff: lines removed in red, lines added in green, and a money-related flag above.",
-    focus: "85% 35%",
+    caption: "Open each file's diff beside its group, then approve it.",
+    alt: "The coupon group open: coupon.js, checkout.js and coupon.test.js open one after another as diffs, and two of them are approved.",
+    duration: 8600,
   },
   {
     id: "risk",
     label: "Risk",
-    caption: "Ten rules check every change, and show how many flags each one raised.",
-    alt: "The Risk rules page: rules R1 to R10 with their severity. Sensitive file and Publishing command each raised one flag, Money-sensitive raised three.",
-    focus: "45% 30%",
+    caption: "Ten rules check every change. The red group shows which file and session set them off.",
+    alt: "The Risk rules table counting flags as they arrive: Sensitive file 1, Publishing command 1, Money-sensitive 3. Then the red group with its .env and git push flags.",
+    duration: 8600,
   },
   {
     id: "sessions",
     label: "Sessions",
-    caption: "Who is working, who is waiting for you and who is done.",
-    alt: "The Sessions board: a Codex session working, a Claude Code session waiting for you, and five finished sessions.",
-    focus: "50% 25%",
+    caption: "Sessions move from Working to Needs you to Done as the agents go.",
+    alt: "The Sessions board filling in live: cards appear under Working, one waits under Needs you, and finished sessions move to Done.",
+    duration: 8200,
   },
 ] as const;
 
-const items: TabItem[] = shots.map(({ id, label, caption, alt, focus }, i) => ({
+const items: TabItem[] = clips.map(({ id, label, caption, alt, duration }) => ({
   id,
   label,
   caption,
-  panel: (
-    <div className="shot-frame overflow-hidden rounded-[14px] border border-line shadow-soft sm:rounded-[18px]">
-      <Image
-        src={`/tour/${id}.webp`}
-        alt={alt}
-        width={2640}
-        height={1680}
-        quality={90}
-        priority={i === 0}
-        sizes="(min-width: 1220px) 1120px, 96vw"
-        className="shot block h-auto w-full"
-        style={{ "--focus": focus } as CSSProperties}
-      />
-    </div>
-  ),
+  duration,
+  panel: (state) => <TourClip id={id} label={alt} {...state} />,
 }));
 
 export function Tour() {

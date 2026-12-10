@@ -63,7 +63,7 @@
     {
       "session": "B",
       "event": "needs_input",
-      "delay": 4
+      "delay": 1.5
     },
     {
       "session": "B",

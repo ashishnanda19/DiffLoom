@@ -755,22 +755,30 @@ SPEC amendment A33.
 - Clicking through approve, send back and revert in the main window was not done by hand; they
   call the same `ReviewModel` actions as the panel, which are tested in Core.
 
-## Website: real app screenshots in the review tour (2026-12-11)
-The "A look inside" tour showed a hand-drawn HTML mock of an older window. It now shows real
-screenshots of the main window, taken from a simulator run, so every flag in them is one the
-rules really raised (A13).
+## Website: real app recordings in the review tour (2026-12-11)
+The "A look inside" tour showed a hand-drawn HTML mock of an older window. It now plays screen
+recordings of the real main window while a simulator scenario runs, so every change and flag in
+them is one the rules really raised (A13). A first version used still screenshots with a slow
+zoom; the owner wanted things happening inside the window, so it was replaced the same day.
 
 ### Built
 - Scenario `tools/sim/scenarios/showcase.json` (+ expected file, added to the golden simulator
   tests): seven sessions, Claude Code and Codex. Groups: staging API change (red: `.env`, git
   push), coupon feature (yellow: three money flags), README tidy (green), search filters (in
   progress). One session waits for you, one is working.
-- Website: `Tour.tsx` shows `public/tour/{groups,diff,risk,sessions}.webp` (2640×1680, Indigo
-  light) in the same four tabs. They cross-fade and turn on their own as before, and the shown
-  picture drifts slowly towards its point of interest. With motion switched off or reduced,
-  the full picture is shown, still. Old mock (`mockups/tour/`), its demo data, icons and CSS
-  were removed. `next.config.ts` allows image quality 90.
-- App fixes found in the screenshots:
+- Website: `Tour.tsx` + `TourClip.tsx` play `public/tour/{groups,diff,risk,sessions}.{webm,mp4}`
+  (2240 wide, 8 to 8.6 s each) in the same four tabs:
+  - Groups: the list fills in live as the agents edit files.
+  - Diff: three files' diffs open in turn, two get approved.
+  - Risk: the rules table counts flags as they arrive, then the red group's flags.
+  - Sessions: cards appear under Working, wait under Needs you, settle in Done.
+  Each clip restarts when its tab is shown and holds its last frame; each tab stays as long as
+  its clip (`TabItem.duration`). With motion off or reduced, or off screen, a still of the
+  finished picture (`.webp`) shows instead. Old mock (`mockups/tour/`), its demo data, icons and
+  CSS were removed. `next.config.ts` allows image quality 90.
+- Debug only: `DIFFLOOM_SCRIPT="1 file coupon.js; 2.5 approve; ..."` drives the main window
+  (`page`, `file`, `group`, `approve`, `close`) and leaves focus with the person's app.
+- App fixes found in the recordings:
   - Groups: choosing a group no longer clears a file opened in it, and the group list is a
     themed list whose selection stays visible when the window is in the background (↑↓ still
     move).
@@ -781,12 +789,14 @@ rules really raised (A13).
 
 ### Checks
 - `swift test`: 335 passed, 0 failed. `xcodegen generate`, `xcodebuild build`: succeeded.
-- `run-scenario.sh showcase` in a clean `DIFFLOOM_HOME`: PASS.
-- Web: lint, typecheck, build pass; Playwright 33 passed, 1 skipped. Checked the section at
-  1440px and 390px wide.
+- `run-scenario.sh showcase`: PASS (B's wait is now 1.5 s instead of 4; timing only).
+- Web: lint, typecheck, build pass; Playwright 33 passed, 1 skipped. In Chromium the clips load
+  (WebM), play from the start and the tabs move on when each ends.
 
-### To refresh the screenshots
-Run the Debug app with `DIFFLOOM_HOME=<empty folder>`, run `tools/sim/run-scenario.sh showcase`,
-then open the main window with `DIFFLOOM_OPEN=main DIFFLOOM_PAGE=groups|rules|sessions`
-(`DIFFLOOM_DIFF=checkout.js` for the diff), `-theme indigo`, `DIFFLOOM_APPEARANCE=light`, capture
-the window only, and encode with `cwebp -q 90`.
+### To record the clips again
+Recording only ever captures the Debug app's own window (`screencapture -l <window id>` about 15
+times a second); nothing else on screen. For each clip: an empty `DIFFLOOM_HOME`; the Debug app
+with `DIFFLOOM_OPEN=main DIFFLOOM_PAGE=<page> DIFFLOOM_APPEARANCE=light -theme indigo` and a
+`DIFFLOOM_SCRIPT`; the `diffloom-sim` binary running `showcase --delay 0.05` during the capture
+(Groups, Risk, Sessions) or before it (Diff). Frames are timed by their capture time, put on
+white, blended to 30 fps and cut to about 8 s with ffmpeg (H.264 MP4 and VP9 WebM).
