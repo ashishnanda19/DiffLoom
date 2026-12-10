@@ -16,13 +16,6 @@
   }
 }
 
-/* A faint dot grid behind the hero, fading out towards the edges. */
-.hero-grid {
-  background-image: radial-gradient(rgba(14, 18, 32, 0.16) 1px, transparent 1.2px);
-  background-size: 26px 26px;
-  mask-image: radial-gradient(60% 55% at 50% 38%, #000 10%, transparent 75%);
-}
-
 /* The primary button gets a slow glint, so the call to action keeps catching the eye. */
 .btn-primary {
   position: relative;

@@ -13,7 +13,6 @@ const threads = [
 export function HeroBackdrop() {
   return (
     <Motion className="pointer-events-none absolute inset-x-0 -top-[130px] -z-10 h-[780px] overflow-hidden">
-      <span aria-hidden="true" className="hero-grid absolute inset-x-0 top-[130px] h-[620px]" />
       <svg aria-hidden="true" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" className="hero-mask absolute inset-x-0 top-[60px] h-[600px] w-full" fill="none">
         {threads.map((thread) => (
           <g key={thread.d}>
