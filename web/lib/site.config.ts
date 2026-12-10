@@ -16,6 +16,7 @@ export const site = {
   links: {
     linkedin: "https://www.linkedin.com/in/ashishnanda19/",
     github: "https://github.com/ashishnanda19",
+    x: "https://x.com/ashish19n",
   },
   announcement: {
     text: "Early access is open. Local-first, no account.",

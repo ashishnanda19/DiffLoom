@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { navLinks, site } from "@/lib/site.config";
-import { GitHubIcon, LinkedInIcon } from "../ui/icons";
+import { GitHubIcon, LinkedInIcon, XIcon } from "../ui/icons";
 import { LogoLockup } from "../ui/Logo";
 
 type Column = { title: string; links: readonly { label: string; href: string }[] };
@@ -28,6 +28,7 @@ const columns: Column[] = [
 const profiles = [
   { label: "LinkedIn", href: site.links.linkedin, Icon: LinkedInIcon },
   { label: "GitHub", href: site.links.github, Icon: GitHubIcon },
+  { label: "X", href: site.links.x, Icon: XIcon },
 ];
 
 const linkClass = "inline-block py-1.5 text-[15px] text-muted hover:text-ink hover:underline";
