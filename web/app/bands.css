@@ -1,25 +1,28 @@
 /*
- * A colour for every section. Each home section has a pastel ground (--wash) and one vivid
- * colour (--pop) that glows in two slow blobs, tints its label and lends Bit its glow.
- * Top and bottom edges feather into the lavender page, so colours melt into each other.
+ * A colour for every section, as one slow walk around the colour wheel. Each section steps
+ * only 25 to 40 degrees of hue from the one before, and every wash shares one lightness and
+ * one low chroma (OKLCH), so neighbours differ but never clash and each hand-off is a gentle
+ * drift. --pop is the same hue, muted, for the glow, the label and Bit's antenna.
  * Order follows web/app/page.tsx: hero, rules, problem, features, review, compare, how,
- * privacy, pricing, FAQ, closing.
+ * privacy, pricing, FAQ, closing (back where it began).
  */
 main > section {
-  --wash: #efe8ff;
-  --pop: #8b5cf6;
+  --h: 292;
+  --wash: oklch(0.955 0.03 var(--h));
+  --pop: oklch(0.68 0.11 var(--h));
   position: relative;
   isolation: isolate;
 }
-main > section:nth-of-type(2) { --wash: #ffe6f1; --pop: #ff5fa2; }
-main > section:nth-of-type(3) { --wash: #fff0d9; --pop: #ff9f43; }
-main > section:nth-of-type(4) { --wash: #ddf3ff; --pop: #38bdf8; }
-main > section:nth-of-type(5) { --wash: #e7e4ff; --pop: #6366f1; }
-main > section:nth-of-type(6) { --wash: #fffad0; --pop: #f5c518; }
-main > section:nth-of-type(7) { --wash: #d9f8ee; --pop: #20c9a6; }
-main > section:nth-of-type(8) { --wash: #f7e4ff; --pop: #d946ef; }
-main > section:nth-of-type(9) { --wash: #ffe5de; --pop: #fb7185; }
-main > section:nth-of-type(10) { --wash: #dcf6ff; --pop: #22c3ee; }
+main > section:nth-of-type(2) { --h: 318; }  /* orchid */
+main > section:nth-of-type(3) { --h: 345; }  /* rose */
+main > section:nth-of-type(4) { --h: 15; }   /* blush */
+main > section:nth-of-type(5) { --h: 50; }   /* peach */
+main > section:nth-of-type(6) { --h: 85; }   /* cream */
+main > section:nth-of-type(7) { --h: 150; }  /* sage */
+main > section:nth-of-type(8) { --h: 190; }  /* aqua */
+main > section:nth-of-type(9) { --h: 225; }  /* sky */
+main > section:nth-of-type(10) { --h: 258; } /* periwinkle */
+main > section:nth-of-type(11) { --h: 290; } /* lilac again */
 
 main > section::before,
 main > section::after {
@@ -30,18 +33,31 @@ main > section::after {
   pointer-events: none;
   mask-image: linear-gradient(to bottom, transparent 0, #000 110px, #000 calc(100% - 110px), transparent 100%);
 }
+/*
+ * Seamless hand-off: each wash runs 220px past its section's bottom, solid, and the next
+ * section's wash fades in over that same strip. The two colours cross-fade directly, with
+ * no stripe of page colour between them. The last section stays inside its own box.
+ */
 main > section::before {
   z-index: -30;
+  bottom: -220px;
   background: var(--wash);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 220px);
+}
+main > section:first-of-type::before {
+  mask-image: none;
+}
+main > section:last-of-type::before {
+  bottom: 0;
 }
 /* Two vivid blobs that drift slowly; transform only, so it stays smooth. */
 main > section::after {
   z-index: -29;
   inset: -6% -4%;
   background:
-    radial-gradient(34% 30% at 14% 26%, color-mix(in srgb, var(--pop) 30%, transparent), transparent 72%),
-    radial-gradient(30% 28% at 88% 72%, color-mix(in srgb, var(--pop) 24%, transparent), transparent 72%),
-    radial-gradient(22% 20% at 70% 12%, color-mix(in srgb, var(--pop) 14%, transparent), transparent 70%);
+    radial-gradient(34% 30% at 14% 26%, color-mix(in srgb, var(--pop) 22%, transparent), transparent 72%),
+    radial-gradient(30% 28% at 88% 72%, color-mix(in srgb, var(--pop) 16%, transparent), transparent 72%),
+    radial-gradient(22% 20% at 70% 12%, color-mix(in srgb, var(--pop) 10%, transparent), transparent 70%);
   animation: wash-drift 18s ease-in-out infinite alternate;
 }
 main > section:nth-of-type(even)::after {
@@ -54,7 +70,10 @@ main > section:nth-of-type(even)::after {
   }
 }
 @media (max-width: 767px) {
-  main > section::before,
+  main > section::before {
+    bottom: -120px;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 120px);
+  }
   main > section::after {
     mask-image: linear-gradient(to bottom, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
   }
@@ -116,13 +135,14 @@ main > section .eyebrow-pill::before {
  * sharpens as you scroll; on the way off it thins out. Its colour comes and goes with it.
  * Without script the variables are unset and nothing changes.
  */
-html:not([data-motion="off"]) [data-seam] {
+/* The content dissolves; the section colour underneath stays steady, so seams never flicker. */
+html:not([data-motion="off"]) [data-seam] > * {
   opacity: calc((0.08 + 0.92 * var(--in, 1)) * (1 - 0.6 * var(--out, 0)));
   filter: blur(calc((1 - var(--in, 1)) * 16px));
   will-change: opacity, filter;
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-seam] {
+  [data-seam] > * {
     opacity: 1 !important;
     filter: none !important;
   }

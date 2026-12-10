@@ -280,11 +280,12 @@ reveals, backdrop light, drawn underlines, rotating borders.
   blurred and faint and sharpens over about two-thirds of a screen of scrolling; every second
   home section sits on a feathered indigo wash.
 - **A colour for every section (web/app/bands.css).** Each home section has a pastel ground
-  (`--wash`) and one vivid colour (`--pop`): hero lavender/violet, risk rules bubblegum/pink,
-  problem cream/orange, features sky/blue, review periwinkle/indigo, compare lemon/yellow, how it
-  works mint/teal, privacy orchid/fuchsia, pricing peach/coral, FAQ aqua/cyan, closing lavender.
-  A long 110px feather (64px on phones) melts each colour into the next. A 5% film grain sits
-  over the page.
+  (`--wash`) and a muted accent (`--pop`), both from one hue `--h` in OKLCH (wash L 0.955 C 0.03,
+  pop L 0.68 C 0.11). The hues walk slowly round the wheel, 25 to 40 degrees per section: lilac
+  292, orchid 318, rose 345, blush 15, peach 50, cream 85, sage 150, aqua 190, sky 225, periwinkle
+  258, lilac 290. Each wash runs 220px (120px on phones) past its section, and the next fades in
+  over that strip, so neighbours cross-fade directly with no page colour between. The scroll
+  dissolve acts on a section's content (`[data-seam] > *`), never its colour. 5% film grain.
   The pop colour glows in slowly drifting blobs and tints the section label. Edges feather into the
   page, so colours melt into each other. Buttons wobble like jelly on hover; labels pop in.
 - **Cards that belong to their section (web/app/embed.css).** Inside each home section the

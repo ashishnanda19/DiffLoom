@@ -704,3 +704,4 @@ Rules: SPEC A32.
   so it no longer resembles any company's mascot. `TokenBot.tsx` and `PixelSky.tsx` removed.
 - Section colours and their slow drifting glows restored to the earlier approved version (soft
   pastels, long feather), at the owner's request. Background plus/X sparkles removed.
+- Section colours rebuilt as a slow OKLCH hue walk (lilac, orchid, rose, blush, peach, cream, sage, aqua, sky, periwinkle, lilac) at one lightness and low chroma; neighbours cross-fade directly (220px overlap), and the scroll dissolve now acts on content only, so seams never flicker.
