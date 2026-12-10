@@ -69,7 +69,7 @@ export function ScrollFx() {
       }
       for (const el of seams) {
         const box = el.getBoundingClientRect();
-        el.style.setProperty("--in", clamp((vh - box.top) / (vh * 0.5)).toFixed(3));
+        el.style.setProperty("--in", clamp((vh - box.top) / (vh * 0.65)).toFixed(3));
         el.style.setProperty("--out", clamp(1 - box.bottom / (vh * 0.5)).toFixed(3));
       }
       for (const el of shifts) {

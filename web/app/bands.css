@@ -21,14 +21,17 @@ main > .section:nth-of-type(even)::before {
 }
 
 /*
- * The dissolve between sections. ScrollFx writes --in (0 as a section's top rises into view,
- * 1 once it is half-way up) and --out (0 until its bottom is half-way up, 1 once it is gone).
- * The section fades up from a haze on the way in and thins out on the way off, while its
- * wash grows and fades with it. Without script the variables are unset and nothing changes.
+ * The dissolve between sections. ScrollFx writes --in (0 as a section's top enters the
+ * bottom of the screen, 1 once it is two-thirds of the way up) and --out (0 until its
+ * bottom is half-way up, 1 once it is gone). A section arrives blurred and faint and
+ * sharpens as you scroll; on the way off it thins out. The wash grows and fades with it.
+ * Without script the variables are unset and nothing changes.
  */
 html:not([data-motion="off"]) main > .section,
 html:not([data-motion="off"]) main > section:last-of-type {
-  opacity: calc((0.2 + 0.8 * var(--in, 1)) * (1 - 0.6 * var(--out, 0)));
+  opacity: calc((0.08 + 0.92 * var(--in, 1)) * (1 - 0.6 * var(--out, 0)));
+  filter: blur(calc((1 - var(--in, 1)) * 16px));
+  will-change: opacity, filter;
 }
 html:not([data-motion="off"]) main > .section:nth-of-type(even)::before {
   opacity: calc(var(--in, 1) * (1 - 0.5 * var(--out, 0)));
@@ -38,5 +41,6 @@ html:not([data-motion="off"]) main > .section:nth-of-type(even)::before {
   main > section:last-of-type,
   main > .section::before {
     opacity: 1 !important;
+    filter: none !important;
   }
 }
