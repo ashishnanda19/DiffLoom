@@ -9,7 +9,7 @@ struct DiffloomApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            PanelView(model: delegate.model)
+            PanelView(model: delegate.model, nav: delegate.nav)
         } label: {
             MenuBarLabel(review: delegate.model.review)
         }
@@ -17,10 +17,17 @@ struct DiffloomApp: App {
 
 #if DEBUG
         Window("Panel", id: "panel") {
-            DemoWindow(model: delegate.model)
+            DemoWindow(model: delegate.model, nav: delegate.nav)
         }
         .windowResizability(.contentSize)
 #endif
+
+        Window("Diffloom", id: "main") {
+            MainWindow(model: delegate.model, setup: delegate.setup, nav: delegate.nav)
+        }
+        .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: 1320, height: 840)
+        .commands { MainCommands(nav: delegate.nav) }
 
         Window("Diff", id: "diff") {
             DiffView(review: delegate.model.review)
@@ -32,30 +39,10 @@ struct DiffloomApp: App {
         }
         .defaultSize(width: 480, height: 600)
 
-        Window("Preferences", id: "preferences") {
-            PreferencesView(model: delegate.model)
-        }
-        .windowResizability(.contentSize)
-
         Window("Welcome to Diffloom", id: "welcome") {
             WelcomeView(setup: delegate.setup)
         }
         .windowResizability(.contentSize)
-
-        Window("About Diffloom", id: "about") {
-            AboutView()
-        }
-        .windowResizability(.contentSize)
-
-        Window("Sessions", id: "sessions") {
-            SessionsView(model: delegate.model)
-        }
-        .defaultSize(width: 560, height: 320)
-
-        Window("Event log", id: "event-log") {
-            EventLogView(model: delegate.model)
-        }
-        .defaultSize(width: 640, height: 420)
     }
 }
 
@@ -64,6 +51,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let paths = AppHome.support
     private(set) lazy var model = CaptureModel(paths: paths)
     let notifier = Notifier()
+    let nav = Navigator()
     private(set) lazy var setup = SetupModel(capture: model, notifier: notifier)
     private var lock: InstanceLock?
 #if DEBUG
@@ -72,9 +60,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
 #if DEBUG
-        // For screenshots: DIFFLOOM_APPEARANCE=light forces the light look on a dark Mac.
-        if ProcessInfo.processInfo.environment["DIFFLOOM_APPEARANCE"] == "light" {
-            NSApp.appearance = NSAppearance(named: .aqua)
+        // For screenshots: DIFFLOOM_APPEARANCE=light or dark forces that look.
+        // The theme can be picked the same way, without saving it: launch with `-theme indigo`.
+        switch ProcessInfo.processInfo.environment["DIFFLOOM_APPEARANCE"] {
+        case "light": NSApp.appearance = NSAppearance(named: .aqua)
+        case "dark": NSApp.appearance = NSAppearance(named: .darkAqua)
+        default: break
         }
 #endif
         do { try paths.prepare() } catch { Logger(subsystem: "com.ashish.diffloom", category: "capture").error("prepare: \(String(describing: error), privacy: .public)") }
@@ -88,6 +79,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.review.notifier = notifier
         model.start()
 #if DEBUG
+        // For screenshots: DIFFLOOM_PAGE=groups (or a settings pane: appearance, agents...).
+        let env = ProcessInfo.processInfo.environment
+        if let name = env["DIFFLOOM_PAGE"] {
+            if let page = Page(rawValue: name) { nav.go(page) }
+            if let pane = SettingsPane(rawValue: name) { nav.open(pane) }
+        }
         if ProcessInfo.processInfo.environment["DIFFLOOM_OPEN"] == "uninstall" {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [model] in UninstallFlow.run(capture: model) }
         }

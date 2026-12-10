@@ -7,10 +7,11 @@
     /// DIFFLOOM_SENDBACK=1 then open those windows.
     struct DemoWindow: View {
         let model: CaptureModel
+        let nav: Navigator
         @Environment(\.openWindow) private var openWindow
 
         var body: some View {
-            PanelView(model: model).task { await drive() }
+            PanelView(model: model, nav: nav).task { await drive() }
         }
 
         private func drive() async {

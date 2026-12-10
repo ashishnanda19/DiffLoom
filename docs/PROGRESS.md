@@ -716,3 +716,41 @@ Rules: SPEC A32.
 - Cards are solid white with grey hairlines and neutral shadows; inner panels are light grey
   (#f6f7f9); section labels all use the indigo accent. Hero dot grid and threads kept.
 - Lint, typecheck, build and Playwright tests pass (33 passed, 1 skipped); no horizontal overflow.
+- Hero dot grid removed at the owner's request; only the thin threads remain behind the headline.
+
+## Mac app: main window (2026-12-11)
+Modeled on hearagent.app's dashboard (look only). Owner's choices: Diffloom's own pages, a
+read-only Sessions board, Dock icon only while the window is open, Classic and Indigo themes.
+SPEC amendment A33.
+
+### Built
+- Core (pure, tested): `SessionBoard.lanes`, `OverviewSummary.make` and `DayPart`,
+  `CommandIndex.search`, `RuleCatalog.rows`, `Ago.text` in `Sources/DiffloomCore/Dashboard/`;
+  15 new tests (most table-driven) in `DashboardTests.swift`.
+- App (`App/Main/`): main window with sidebar and sheet; Overview (greeting, status card with the
+  next step, ready groups, agent connections, tip); Groups (group list, group detail, inline diff,
+  keyboard: ⇧⌘↩ approve group, ⌘↩ approve file, ⌘E editor); Sessions board; Risk rules (R1 to R10,
+  on or off from risk.json, flags now); Activity (event log); Settings (General, Appearance,
+  Agents, Notifications, AI review, About); ⌘K command palette; Go menu with ⌘1 to ⌘5 and ⌘,.
+- Panel footer: "Open Diffloom" (⌘O) and Settings open the main window; About and Diagnostics
+  open its pages. The Preferences, About, Sessions and Event log windows are gone; their content
+  lives in the main window. `CaptureModel` lost the unused session-changes debug code.
+- Debug-only screenshot switches: `DIFFLOOM_OPEN=main`, `DIFFLOOM_PAGE=<page or settings pane>`,
+  `DIFFLOOM_DIFF=<file>`, `DIFFLOOM_SEARCH=<text>`, `DIFFLOOM_APPEARANCE=light|dark`,
+  `DIFFLOOM_CLOSE_AFTER=<seconds>`; the theme with the launch argument `-theme indigo`.
+
+### Checks
+- `swift test`: 333 passed, 0 failed. `xcodegen generate`, `xcodebuild build`: succeeded, no warnings in the
+  new files.
+- In a clean `DIFFLOOM_HOME`, `tools/sim/run-scenario.sh coupon` passed; the main window showed
+  the Coupon group on Overview and Groups, the inline diff of checkout.js, three sessions in Done,
+  R10 with 3 flags, 17 events in Activity, and ⌘K found the group and sessions for "coup".
+  Captured in Classic light, Classic dark and Indigo light and dark.
+- Dock: panel only is a menu bar app (UIElement); with the main window open it is a normal app
+  (Foreground); after the window closes it is a menu bar app again.
+
+### Known gaps
+- A main window that macOS restores at launch should get its Dock icon from a re-check after
+  launch; the restore itself could not be reproduced on demand, so that path is untested.
+- Clicking through approve, send back and revert in the main window was not done by hand; they
+  call the same `ReviewModel` actions as the panel, which are tested in Core.

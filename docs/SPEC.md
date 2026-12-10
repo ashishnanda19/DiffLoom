@@ -331,6 +331,17 @@ Accepted on 2026-12-09 after the plan review.
   `scripts/build-release.sh` archives with hardened runtime, Developer ID signs, notarizes with
   `notarytool`, staples and makes the DMG; `--adhoc` skips signing identity and notarization.
   The bundle id is `com.ashish.diffloom`.
+- **A33 Main window (2026-12-11).** Besides the menu bar panel, one main window holds the app,
+  styled after hearagent.app (look only, none of its features): a sidebar with Overview, Groups,
+  Sessions, Risk rules, Activity and Settings, a ⌘K palette over pages, groups, sessions and
+  actions, ⌘1 to ⌘5 and ⌘, for pages. Sessions is a read-only status board (Working, Needs you,
+  Done; ended and stale sit in Done): nothing is dragged, edited or planned, so it is not the
+  kanban board excluded from version 1. In the main window a file's diff shows inline next to its
+  group; A28's own-window rule stays for the panel. Themes Classic and Indigo, each following the
+  system's light or dark. The app has a Dock icon only while the main window is open. The
+  Preferences, About, Sessions and Event log windows are folded into the main window. Usage and
+  cost charts, voice, answering permission prompts and dev servers are out of scope. Chosen by
+  the owner.
 
 (A10 and A11 were process fixes: this file, and the phase rules in CLAUDE.md.)
 

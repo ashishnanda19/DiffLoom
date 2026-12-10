@@ -7,6 +7,10 @@ struct GroupView: View {
     let card: GroupCard
     let review: ReviewModel
     let show: (String) -> Void
+    /// The panel shows a way back to its list; the main window does not need one.
+    var back = true
+    /// The file whose diff is showing, marked in the list.
+    var selected: String?
     @State private var showReasons = false
     @State private var showAllFlags = false
     /// Past this many flags, the rest wait behind "Show more", so the files stay in view.
@@ -14,15 +18,17 @@ struct GroupView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Button {
-                review.openGroup = nil
-            } label: {
-                Label("Groups", systemImage: "chevron.left")
+            if back {
+                Button {
+                    review.openGroup = nil
+                } label: {
+                    Label("Groups", systemImage: "chevron.left")
+                }
+                .buttonStyle(.link)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                Divider()
             }
-            .buttonStyle(.link)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            Divider()
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     header
@@ -30,7 +36,7 @@ struct GroupView: View {
                     flags
                     AIReviewSection(card: card, review: review)
                     ForEach(GroupDetail.sections(card)) { section in
-                        SessionSection(section: section, card: card, review: review, open: open)
+                        SessionSection(section: section, card: card, review: review, selected: selected, open: open)
                     }
                 }
                 .padding(14)
@@ -202,6 +208,7 @@ private struct SessionSection: View {
     let section: GroupDetail.Section
     let card: GroupCard
     let review: ReviewModel
+    let selected: String?
     let open: (String) -> Void
 
     var body: some View {
@@ -219,6 +226,7 @@ private struct SessionSection: View {
             ForEach(section.files) { entry in
                 FileRow(
                     entry: entry, state: card.reviews[entry.file.path] ?? .unreviewed,
+                    selected: entry.file.path == selected,
                     open: { open(entry.file.path) },
                     approve: { review.toggleApproval(entry.file, now: card.reviews[entry.file.path]?.state ?? .unreviewed) },
                     editor: { review.openInEditor(entry.file.path, line: entry.file.hunks.first?.newStart) })
@@ -230,6 +238,7 @@ private struct SessionSection: View {
 private struct FileRow: View {
     let entry: GroupDetail.Entry
     let state: FileReview
+    let selected: Bool
     let open: () -> Void
     let approve: () -> Void
     let editor: () -> Void
@@ -268,7 +277,7 @@ private struct FileRow: View {
                 EditorButton(action: editor)
             }
             .padding(.horizontal, 6)
-            .background(Color.primary.opacity(hovering ? 0.07 : 0), in: .rect(cornerRadius: 6))
+            .background(Color.primary.opacity(selected ? 0.1 : hovering ? 0.07 : 0), in: .rect(cornerRadius: 6))
             .onHover { hovering = $0 }
             .animation(.easeOut(duration: 0.12), value: hovering)
             ForEach(Array(entry.overlaps.enumerated()), id: \.offset) { _, overlap in

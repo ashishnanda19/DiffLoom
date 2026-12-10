@@ -282,7 +282,7 @@ reveals, backdrop light, drawn underlines, rotating borders.
   washes, drifting glows, auroras or film grain. Section labels and their live dots use the one
   indigo accent (`--pop`). Cards are solid white with a hairline grey rim and a soft neutral
   shadow; the review window frame is light grey (#eef0f4); inner panels use `bg`. The hero keeps
-  its faint dot grid and the thin indigo threads. Buttons wobble like jelly on hover; labels pop in.
+  only the thin indigo threads (no dot grid). Buttons wobble like jelly on hover; labels pop in.
 - **Bit, the pixel critter (web/components/mascot/BitBot.tsx, BitGuide.tsx, web/app/mascot.css).**
   Small and quiet (58px docked, 44px on phones), with a deep indigo palette, a soft ground shadow
   and no coloured glow; motion is slow (5px bob, 2° sway). Glass speech bubble beside its head.
@@ -294,6 +294,26 @@ reveals, backdrop light, drawn underlines, rotating borders.
   antenna wiggles, feet step, eyes follow the pointer (wander on touch). Hover: ^ ^ eyes, smile,
   blush, waving arm, hearts. Tap: coin flip and confetti. Decorative, `aria-hidden`.
 - CSS and IntersectionObserver only; no animation library.
+
+## Mac app main window
+
+The app's main window (`App/Main/`) follows the same calm rules, with a native feel modeled on
+hearagent.app's dashboard. Tokens live in `App/Main/Theme.swift`.
+
+- **Frame.** A grey canvas holds a 236pt sidebar and a rounded sheet (radius 18, hairline rim,
+  soft shadow) inset 10pt from the window edge. The title bar is hidden; traffic lights sit on
+  the canvas.
+- **Sidebar.** "Diffloom." wordmark (the full stop in the accent), a Search field showing ⌘K,
+  pages under small spaced-capital headings (Review, Rules, Workspace). The selected row is a
+  white pill whose icon sits in a filled accent square. A card at the bottom says whether
+  Diffloom is listening and which agents are connected.
+- **Pages.** A 30pt bold title with a one-line grey subtitle, then white cards (radius 16) and
+  spaced-capital section labels. Buttons are capsules: filled accent for the main action, white
+  with a hairline for the rest. Key hints are small grey chips ("⇧⌘↩ Approve group").
+- **Sessions board.** Three tinted lanes with a coloured dot and a monospaced capital title;
+  white session cards with the agent mark, the first prompt, state, age, folder and files.
+- **Themes.** Classic (near-black accent, neutral greys) and Indigo (#4F46E5 light, #8B85FF dark,
+  cool greys). Both follow light and dark. Risk and session colours never change with the theme.
 
 ## Do's and Don'ts
 

@@ -148,7 +148,7 @@ struct WelcomeView: View {
     }
 }
 
-private struct AgentCard: View {
+struct AgentCard: View {
     let target: HookTarget
     let state: SetupModel.Agent
     let install: () -> Void

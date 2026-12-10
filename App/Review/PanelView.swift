@@ -5,6 +5,8 @@ import SwiftUI
 /// The menu bar panel: the sessions, the groups, and one group in detail.
 struct PanelView: View {
     let model: CaptureModel
+    /// The main window's place, so the panel can open a page of it. Previews get their own.
+    var nav = Navigator()
     @Environment(\.openWindow) private var openWindow
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage(Notifier.quietKey) private var quiet = false
@@ -123,18 +125,27 @@ struct PanelView: View {
 
     private var footer: some View {
         HStack(spacing: 2) {
-            IconButton(symbol: "gearshape", help: "Preferences") { show("preferences") }
+            Button {
+                open(.overview)
+            } label: {
+                Label("Open Diffloom", systemImage: "macwindow")
+                    .padding(.horizontal, 4)
+            }
+            .buttonStyle(.borderless)
+            .keyboardShortcut("o")
+            .help("Open the Diffloom window (⌘O)")
+            IconButton(symbol: "gearshape", help: "Settings") { open(.settings) }
             IconButton(
                 symbol: quiet ? "bell.slash.fill" : "bell",
                 help: quiet ? "Do Not Disturb is on. Click to get notifications again." : "Turn on Do Not Disturb"
             ) { quiet.toggle() }
             Menu {
-                Button("About Diffloom") { show("about") }
+                Button("About Diffloom") { open(.settings, pane: .about) }
                 Button("Set up again…") { show("welcome") }
                 Divider()
                 Menu("Diagnostics") {
-                    Button("Sessions") { show("sessions") }
-                    Button("Event log") { show("event-log") }
+                    Button("Sessions") { open(.sessions) }
+                    Button("Event log") { open(.activity) }
                 }
             } label: {
                 Image(systemName: "ellipsis")
@@ -171,6 +182,12 @@ struct PanelView: View {
     private func show(_ window: String) {
         openWindow(id: window)
         NSApplication.shared.activate()
+    }
+
+    /// Opens the main window on a page.
+    private func open(_ page: Page, pane: SettingsPane? = nil) {
+        if let pane { nav.open(pane) } else { nav.go(page) }
+        show("main")
     }
 }
 

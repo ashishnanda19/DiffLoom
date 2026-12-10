@@ -12,6 +12,7 @@ struct DiffView: View {
             DiffPageView(
                 file: file, page: DiffPage.make(file, flags: card.risk.flags), card: card,
                 review: review)
+            .frame(minWidth: 520, minHeight: 320)
         } else {
             VStack(spacing: 4) {
                 Text("No file open").font(.headline)
@@ -53,7 +54,6 @@ struct DiffPageView: View {
                 }
             }
         }
-        .frame(minWidth: 520, minHeight: 320)
     }
 
     /// Who changed the file: "Claude Code · Codex".

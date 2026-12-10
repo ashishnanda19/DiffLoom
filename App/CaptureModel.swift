@@ -16,11 +16,11 @@ final class CaptureModel {
     private(set) var rows: [Row] = []
     private(set) var sessions: [Session] = []
     private(set) var problem: String?
+    /// False while the listener is down and restarting; events wait in the spool meanwhile.
+    var isListening: Bool { problem?.hasPrefix("Not listening") != true }
     /// How many setup test events the listener has heard (see `ConnectionTest`).
     private(set) var testEvents = 0
     /// The row picked in the Sessions window, and the report on what it changed.
-    var selection: Session.ID?
-    private(set) var changes = ""
     private var database: SessionDatabase?
     let review: ReviewModel
 
@@ -191,22 +191,6 @@ final class CaptureModel {
                     self.queue.async { intake.prune(log: log) }
                 }
                 try? await Task.sleep(for: .seconds(24 * 60 * 60))
-            }
-        }
-    }
-
-    /// Works out the selected session's changes. Off the capture queue, so a long diff
-    /// never delays a hook.
-    func loadChanges() {
-        guard let database, let id = selection else {
-            changes = "Pick a session in the Sessions window first."
-            return
-        }
-        changes = "Reading changes…"
-        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-            let text = DiffService(database: database).report(sessionID: id)
-            Task { @MainActor in
-                if self?.selection == id { self?.changes = text }
             }
         }
     }
