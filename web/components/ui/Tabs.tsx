@@ -53,7 +53,7 @@ export function Tabs({ items, label }: { items: TabItem[]; label: string }) {
         aria-label={label}
         onKeyDown={onKeyDown}
         onFocus={() => setAuto(false)}
-        className="mx-auto mb-7 flex w-fit max-w-full gap-1 rounded-full border border-line bg-[#eceef5] p-1"
+        className="mx-auto mb-7 flex w-fit max-w-full gap-1 rounded-full glass-pill border border-line p-1"
       >
         {items.map((item, i) => (
           <button

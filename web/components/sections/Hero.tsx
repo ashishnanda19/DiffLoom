@@ -12,7 +12,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate pt-8 md:pt-12">
       <HeroBackdrop />
-      <div data-bit-home aria-hidden="true" className="pointer-events-none absolute top-[300px] right-[max(24px,calc(50%-610px))] hidden h-[102px] w-[120px] xl:block" />
+      <div data-bit-home aria-hidden="true" className="pointer-events-none absolute top-[300px] right-[max(24px,calc(50%-610px))] hidden h-[82px] w-[96px] xl:block" />
       <div className="shell text-center">
         <p style={hd(0)} className="hero-in inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-[22px] border border-line bg-surface px-4 py-2 text-[13.5px] text-muted shadow-chip">
           Built for

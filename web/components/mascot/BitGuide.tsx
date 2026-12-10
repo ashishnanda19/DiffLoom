@@ -68,9 +68,9 @@ export function BitGuide() {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const small = vw < 640;
-      const cs = small ? 54 : 74;
-      const cx = small ? 14 : 24;
-      const cy = vh - cs * 0.85 - (small ? 22 : 30);
+      const cs = small ? 44 : 58;
+      const cx = small ? 14 : 22;
+      const cy = vh - cs * 0.85 - (small ? 20 : 26);
       const home = document.querySelector<HTMLElement>("[data-bit-home]")?.getBoundingClientRect();
       const t = !reduced && home && home.width > 0 ? clamp(window.scrollY / (vh * 0.6)) : 1;
       const e = t * t * (3 - 2 * t);
@@ -78,7 +78,7 @@ export function BitGuide() {
       const hy = home?.top ?? cy;
       const hs = home?.width || cs;
       const x = hx + (cx - hx) * e;
-      const y = hy + (cy - hy) * e - Math.sin(Math.PI * e) * 70;
+      const y = hy + (cy - hy) * e - Math.sin(Math.PI * e) * 56;
       const s = hs + (cs - hs) * e;
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       el.style.setProperty("--size", `${s.toFixed(1)}px`);

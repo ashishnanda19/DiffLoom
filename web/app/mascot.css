@@ -10,12 +10,12 @@
   initial-value: #8b5cf6;
 }
 .bit {
-  --bot-ink: #2b2566;
-  --bot-body: #8f80ff;
-  --bot-light: #c6bdff;
-  --bot-deep: #6a5be6;
-  --size: 88px;
-  --scale: 0.6875;
+  --bot-ink: #1d1a45;
+  --bot-body: #7a6df2;
+  --bot-light: #b7aefe;
+  --bot-deep: #5546cf;
+  --size: 58px;
+  --scale: 0.4531;
   position: fixed;
   top: 0;
   left: 0;
@@ -55,16 +55,16 @@
 }
 @keyframes bot-bob {
   50% {
-    translate: 0 -10px;
+    translate: 0 -5px;
   }
 }
 @keyframes bot-sway {
   0%,
   100% {
-    rotate: -4deg;
+    rotate: -2deg;
   }
   50% {
-    rotate: 4deg;
+    rotate: 2deg;
   }
 }
 .bot-art {
@@ -72,8 +72,7 @@
   width: 100%;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 10px 16px rgba(43, 37, 102, 0.22))
-    drop-shadow(0 0 18px color-mix(in srgb, var(--bot-pop) 55%, transparent));
+  filter: drop-shadow(0 6px 10px rgba(29, 26, 69, 0.2)) drop-shadow(0 1px 1px rgba(29, 26, 69, 0.18));
 }
 .bot-shadow {
   position: absolute;
@@ -82,7 +81,7 @@
   bottom: -10px;
   height: 12px;
   border-radius: 50%;
-  background: rgba(43, 37, 102, 0.2);
+  background: rgba(29, 26, 69, 0.16);
   filter: blur(5px);
   animation: bot-shadow 3.2s ease-in-out infinite;
 }
@@ -97,7 +96,7 @@
 .bot-antenna {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: bot-antenna 3s ease-in-out infinite;
+  animation: bot-antenna 5s ease-in-out infinite;
 }
 @keyframes bot-antenna {
   0%,
@@ -106,18 +105,18 @@
     rotate: 0deg;
   }
   70% {
-    rotate: -12deg;
+    rotate: -7deg;
   }
   80% {
-    rotate: 9deg;
+    rotate: 5deg;
   }
   90% {
-    rotate: -4deg;
+    rotate: -2deg;
   }
 }
 .bot-bulb {
   fill: var(--bot-pop);
-  animation: bot-bulb 1.6s ease-in-out infinite;
+  animation: bot-bulb 2.8s ease-in-out infinite;
 }
 @keyframes bot-bulb {
   50% {
@@ -127,10 +126,10 @@
 
 /* Feet take turns stepping, a little march in place. */
 .bot-foot {
-  animation: bot-step 0.9s steps(1) infinite;
+  animation: bot-step 1.6s steps(1) infinite;
 }
 .bot-foot-r {
-  animation-delay: -0.45s;
+  animation-delay: -0.8s;
 }
 @keyframes bot-step {
   0% {
@@ -223,17 +222,21 @@
   z-index: 2;
   width: max-content;
   max-width: min(220px, calc(100vw - 40px));
-  padding: 9px 13px;
-  border: 2px solid #2b2566;
-  border-radius: 14px;
-  background: #fff;
-  color: #2b2566;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.35;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--bot-pop) 28%, rgba(29, 26, 69, 0.12));
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  color: #1d1a45;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  line-height: 1.4;
   box-shadow:
-    0 10px 24px rgba(43, 37, 102, 0.16),
-    0 0 0 4px color-mix(in srgb, var(--bot-pop) 22%, transparent);
+    0 12px 28px -8px rgba(29, 26, 69, 0.22),
+    0 1px 2px rgba(29, 26, 69, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   opacity: 0;
   scale: 0.5;
   pointer-events: none;
@@ -242,9 +245,8 @@
     scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .bit[data-docked="true"] .bit-bubble {
-  left: calc(var(--size) * 0.62);
-  bottom: calc(var(--size) * -0.08);
-  translate: 0 -100%;
+  left: calc(var(--size) * 0.7);
+  bottom: calc(var(--size) * -0.12);
   transform-origin: left bottom;
   border-bottom-left-radius: 4px;
 }
@@ -258,7 +260,7 @@
 @media (max-width: 639px) {
   .bit-bubble {
     max-width: 190px;
-    font-size: 12.5px;
+    font-size: 12px;
   }
 }
 
@@ -296,7 +298,7 @@
   scale: 1;
 }
 .bit:is([data-happy], :has(.bit-scale:hover)) .bot-flip {
-  scale: 1.08;
+  scale: 1.06;
 }
 .bit:is([data-happy], :has(.bit-scale:hover)) :is(.bot-eyes-open, .bot-mouth) {
   opacity: 0;

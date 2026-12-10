@@ -5,36 +5,55 @@
  * like a pane of tinted glass, instead of a white box pasted on top.
  */
 main > section {
-  --color-surface: color-mix(in srgb, var(--wash) 24%, #fff);
-  --color-bg: color-mix(in srgb, var(--wash) 72%, #fff);
-  --color-line: color-mix(in srgb, var(--pop) 20%, #fff);
-  --color-tint: color-mix(in srgb, var(--pop) 12%, #fff);
+  /* Chips and inner panels: solid, but made of the section's colour. */
+  --color-surface: color-mix(in srgb, var(--wash) 42%, #fff);
+  --color-bg: color-mix(in srgb, var(--wash) 88%, var(--pop) 4%);
+  --color-line: color-mix(in srgb, var(--pop) 24%, transparent);
+  --color-tint: color-mix(in srgb, var(--pop) 14%, transparent);
   --shadow-soft:
-    0 24px 60px color-mix(in srgb, var(--pop) 18%, transparent),
-    0 2px 8px rgba(14, 18, 32, 0.04);
-  --shadow-chip: 0 6px 16px color-mix(in srgb, var(--pop) 16%, transparent);
+    0 28px 64px -18px color-mix(in srgb, var(--pop) 34%, transparent),
+    0 2px 6px color-mix(in srgb, var(--pop) 10%, transparent);
+  --shadow-chip: 0 6px 16px -4px color-mix(in srgb, var(--pop) 26%, transparent);
 }
 
-/* A bright top edge and a faint inner rim, so the card reads as glass set into the colour. */
+/*
+ * Cards sink into the colour: blurred glass that picks up the wash and glows behind it, a
+ * bright top edge like light on glass, and a hairline rim of the section's hue. Opaque
+ * fallbacks stay for browsers without backdrop-filter.
+ */
+main > section :is(.card, .win-frame, .glass-pill) {
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+}
+/* Cards themselves are frosted glass of the section's colour. */
 main > section .card {
+  background: color-mix(in srgb, color-mix(in srgb, var(--wash) 50%, #fff) 58%, transparent);
   box-shadow:
     var(--shadow-soft),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px color-mix(in srgb, var(--pop) 6%, transparent);
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 0 0 1px color-mix(in srgb, #fff 35%, transparent);
 }
-
-/* Hover light and the ring that circles a card's edge take the section's colour too. */
-main > section .glow::after {
-  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--pop) 16%, transparent), transparent 70%);
+.win-frame {
+  background: color-mix(in srgb, var(--wash, #e9ebf3) 70%, #dfe3ee);
 }
-main > section :is(.spot, .glow)::before {
-  background: conic-gradient(
-    from var(--ang),
-    transparent 0 52%,
-    color-mix(in srgb, var(--pop) 95%, transparent) 72%,
-    color-mix(in srgb, var(--pop) 40%, #fff) 82%,
-    transparent 94%
-  );
+main > section .win-frame {
+  background: color-mix(in srgb, color-mix(in srgb, var(--wash) 80%, var(--pop) 8%) 70%, transparent);
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.glass-pill {
+  background: color-mix(in srgb, var(--color-bg) 90%, #fff);
+}
+main > section .glass-pill {
+  background: color-mix(in srgb, color-mix(in srgb, var(--wash) 60%, #fff) 60%, transparent);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  main > section .card,
+  main > section .win-frame,
+  main > section .glass-pill {
+    background: color-mix(in srgb, var(--wash) 40%, #fff);
+  }
 }
 
 /* The pricing card's header: a soft gradient of the section's own colour. */

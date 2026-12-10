@@ -705,3 +705,7 @@ Rules: SPEC A32.
 - Section colours and their slow drifting glows restored to the earlier approved version (soft
   pastels, long feather), at the owner's request. Background plus/X sparkles removed.
 - Section colours rebuilt as a slow OKLCH hue walk (lilac, orchid, rose, blush, peach, cream, sage, aqua, sky, periwinkle, lilac) at one lightness and low chroma; neighbours cross-fade directly (220px overlap), and the scroll dissolve now acts on content only, so seams never flicker.
+- Palette re-walked to be mostly cool (lilac, periwinkle, sky, mint, blue, aqua, sage, butter, peach, rose, lilac) instead of four pinks in a row; the review section is blue to match its window card.
+- Cards are frosted glass of their section's colour (backdrop blur), so they sink into the background; the review window frame and tab bar lost their fixed greys; turning borders now draw only in their ring.
+- Removed every light inside cards (pointer light, hover ring, turning borders on the privacy and pricing cards); hover now just lifts the card with a section-coloured edge.
+- Bit made smaller (58px docked, 44px on phones, 96px in the hero) and calmer: deeper indigo palette, no neon glow, slower bob, sway, antenna and steps; the speech bubble is frosted glass with a thin border and sits right beside Bit's head.

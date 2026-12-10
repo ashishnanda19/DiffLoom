@@ -96,7 +96,7 @@ export function HeroDemo() {
                   aria-current={i === step ? "step" : undefined}
                   className={`block min-h-11 w-full cursor-pointer rounded-[10px] pt-1 text-left text-[13px] font-semibold ${i === step ? "text-ink" : "text-muted hover:text-ink"}`}
                 >
-                  <span className="block h-1 overflow-hidden rounded-full bg-[#d9dce8]">
+                  <span className="block h-1 overflow-hidden rounded-full bg-line">
                     <span
                       key={i === step ? `${loop}-run` : "still"}
                       style={i === step && !jumped ? { animationDuration: `${stepMs(i)}ms` } : undefined}

@@ -8,21 +8,21 @@
  */
 main > section {
   --h: 292;
-  --wash: oklch(0.955 0.03 var(--h));
+  --wash: oklch(0.955 0.034 var(--h));
   --pop: oklch(0.68 0.11 var(--h));
   position: relative;
   isolation: isolate;
 }
-main > section:nth-of-type(2) { --h: 318; }  /* orchid */
-main > section:nth-of-type(3) { --h: 345; }  /* rose */
-main > section:nth-of-type(4) { --h: 15; }   /* blush */
-main > section:nth-of-type(5) { --h: 50; }   /* peach */
-main > section:nth-of-type(6) { --h: 85; }   /* cream */
-main > section:nth-of-type(7) { --h: 150; }  /* sage */
-main > section:nth-of-type(8) { --h: 190; }  /* aqua */
-main > section:nth-of-type(9) { --h: 225; }  /* sky */
-main > section:nth-of-type(10) { --h: 258; } /* periwinkle */
-main > section:nth-of-type(11) { --h: 290; } /* lilac again */
+main > section:nth-of-type(2) { --h: 258; }  /* periwinkle: risk rules */
+main > section:nth-of-type(3) { --h: 215; }  /* sky: the problem */
+main > section:nth-of-type(4) { --h: 165; }  /* mint: features */
+main > section:nth-of-type(5) { --h: 238; }  /* blue: review window, matches its card */
+main > section:nth-of-type(6) { --h: 190; }  /* aqua: comparison */
+main > section:nth-of-type(7) { --h: 140; }  /* sage: how it works */
+main > section:nth-of-type(8) { --h: 92; }   /* butter: privacy */
+main > section:nth-of-type(9) { --h: 52; }   /* peach: pricing */
+main > section:nth-of-type(10) { --h: 355; } /* rose: FAQ */
+main > section:nth-of-type(11) { --h: 292; } /* lilac again: closing */
 
 main > section::before,
 main > section::after {

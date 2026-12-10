@@ -65,7 +65,7 @@ export function BitBot() {
           </g>
         </g>
       </g>
-      <g className="bot-blush" fill="#ff8fb8">{[px(8, 16, 2, 1), px(22, 16, 2, 1)]}</g>
+      <g className="bot-blush" fill="#f3a3c0" opacity="0.75">{[px(8, 16, 2, 1), px(22, 16, 2, 1)]}</g>
       <g className="bot-mouth" style={ink}>{[px(13, 17), px(14, 18), px(15, 17, 2, 1), px(17, 18), px(18, 17)]}</g>
       <g className="bot-smile">
         <g style={ink}>{[px(13, 17, 6, 1), px(14, 18), px(17, 18)]}</g>

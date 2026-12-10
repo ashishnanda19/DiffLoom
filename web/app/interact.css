@@ -5,56 +5,9 @@
  * are unset and the fallbacks below give the finished look.
  */
 
-@property --ang {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-/* Cards: a light under the pointer, and a ring of colour that circles the edge on hover. */
+/* Cards: no light or ring inside them; a hover lifts the card a little (sections.css). */
 .glow {
   position: relative;
-}
-.glow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 300ms ease-out;
-  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(79, 70, 229, 0.1), transparent 70%);
-}
-.glow:hover::after {
-  opacity: 1;
-}
-.spot::before,
-.glow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  padding: 1.5px;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: conic-gradient(from var(--ang), transparent 0 52%, rgba(79, 70, 229, 0.95) 72%, #a5b4fc 82%, transparent 94%);
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  transition: opacity 350ms ease-out;
-  animation: ring-turn 3.4s linear infinite paused;
-}
-.spot:hover::before,
-.glow:hover::before {
-  opacity: 1;
-  animation-play-state: running;
-}
-@keyframes ring-turn {
-  to {
-    --ang: 360deg;
-  }
 }
 
 /* A big panel leans a few degrees towards the pointer. */

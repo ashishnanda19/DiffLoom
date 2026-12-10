@@ -18,10 +18,10 @@ type Props = { active: ViewId; title: string; sub: string; children: ReactNode }
 /** A mock macOS window: window buttons, sidebar, inset content panel. */
 export function Window({ active, title, sub, children }: Props) {
   return (
-    <div className="flex h-full flex-col rounded-card border border-line bg-[#e9ebf3] p-2 text-left shadow-soft">
+    <div className="flex h-full flex-col rounded-card win-frame border border-line p-2 text-left shadow-soft">
       <div className="flex items-center gap-2 px-2.5 py-2">
         {[0, 1, 2].map((i) => (
-          <span key={i} className="size-3 rounded-full bg-[#c3c7d5]" />
+          <span key={i} className="size-3 rounded-full bg-line" />
         ))}
       </div>
       <div className="grid flex-1 gap-2 md:grid-cols-[196px_1fr]">

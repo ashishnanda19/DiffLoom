@@ -264,8 +264,8 @@ reveals, backdrop light, drawn underlines, rotating borders.
   logo); the risk panel gets a slow scan line; How it works fills its nodes in order; the privacy
   wire touches both cards; the closing section runs light along threads into the mark. The primary
   button glints every few seconds.
-- **Interaction layer (web/app/interact.css, `ScrollFx`).** Cards carry a pointer-following light
-  and a ring of colour that circles the edge on hover (`.spot` lifts, `.glow` does not); the
+- **Interaction layer (web/app/interact.css, `ScrollFx`).** Cards carry no light inside them;
+  on hover `.spot` lifts with a section-coloured border and shadow; the
   pricing card leans towards the pointer (`data-tilt`); the hero walkthrough, review window and
   privacy diagram rise and flatten as they scroll in (`data-scrub`); background light moves at its
   own pace (`data-parallax`); headline words rise from masks; a soft light trails the pointer
@@ -280,19 +280,25 @@ reveals, backdrop light, drawn underlines, rotating borders.
   blurred and faint and sharpens over about two-thirds of a screen of scrolling; every second
   home section sits on a feathered indigo wash.
 - **A colour for every section (web/app/bands.css).** Each home section has a pastel ground
-  (`--wash`) and a muted accent (`--pop`), both from one hue `--h` in OKLCH (wash L 0.955 C 0.03,
-  pop L 0.68 C 0.11). The hues walk slowly round the wheel, 25 to 40 degrees per section: lilac
-  292, orchid 318, rose 345, blush 15, peach 50, cream 85, sage 150, aqua 190, sky 225, periwinkle
-  258, lilac 290. Each wash runs 220px (120px on phones) past its section, and the next fades in
+  (`--wash`) and a muted accent (`--pop`), both from one hue `--h` in OKLCH (wash L 0.955 C 0.034,
+  pop L 0.68 C 0.11). Mostly cool with warm accents near the end, and no two neighbours more
+  than about 75 degrees apart, so every cross-fade stays clean: hero lilac 292, rules periwinkle
+  258, problem sky 215, features mint 165, review blue 238 (matches its card), compare aqua 190,
+  how it works sage 140, privacy butter 92, pricing peach 52, FAQ rose 355, closing lilac 292. Each wash runs 220px (120px on phones) past its section, and the next fades in
   over that strip, so neighbours cross-fade directly with no page colour between. The scroll
   dissolve acts on a section's content (`[data-seam] > *`), never its colour. 5% film grain.
   The pop colour glows in slowly drifting blobs and tints the section label. Edges feather into the
   page, so colours melt into each other. Buttons wobble like jelly on hover; labels pop in.
-- **Cards that belong to their section (web/app/embed.css).** Inside each home section the
-  `surface`, `bg`, `line`, `tint` and shadow tokens are re-mixed from its `--wash` and `--pop`, so
-  cards, inner panels, chips, the pricing header and hover rings carry the section's colour, with a
-  bright top edge like tinted glass. Terminals and status colours are untouched.
+- **Cards that sink into their section (web/app/embed.css).** Cards, the review window frame and
+  the tab bar are frosted glass of the section's colour (translucent wash plus
+  `backdrop-filter: blur(22px) saturate(1.5)`), so the wash and its glows show through. Chips and
+  inner panels stay solid but are mixed from the wash; lines, tints and shadows come from `--pop`.
+  A white top edge catches the light. No glows, sweeps or turning borders inside or around cards.
+  Opaque tinted fallback without backdrop-filter. Terminals and status colours
+  are untouched.
 - **Bit, the pixel critter (web/components/mascot/BitBot.tsx, BitGuide.tsx, web/app/mascot.css).**
+  Small and quiet (58px docked, 44px on phones), with a deep indigo palette, a soft ground shadow
+  and no coloured glow; motion is slow (5px bob, 2° sway). Glass speech bubble beside its head.
   An original character: a rounded violet block (32 by 27 art pixels) with an ink outline, an
   antenna whose bulb glows in the section's `--pop`, shiny eyes, blush, a cat mouth, stubby arms
   and two chunky feet. One Bit for the whole site: it starts beside the hero headline on wide
