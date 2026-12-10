@@ -831,3 +831,9 @@ white, blended to 30 fps and cut to about 8 s with ffmpeg (H.264 MP4 and VP9 Web
   launch). SPEC A33 and DESIGN.md updated.
 - Checks: `swift test` 335 passed; `xcodegen generate`, `xcodebuild build` succeeded. With the Mac
   in Dark mode and no saved choice, the main window opened light.
+
+## Website: Bit removed (2026-12-11)
+- The owner found the pixel mascot unnecessary. Removed `BitBot.tsx`, `BitGuide.tsx`,
+  `mascot.css`, its hook in the layout and its spot beside the hero headline; DESIGN.md no
+  longer describes it.
+- Lint, typecheck, build pass; Playwright 33 passed, 1 skipped.

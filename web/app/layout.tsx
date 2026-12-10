@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/site/Footer";
 import { ScrollFx } from "@/components/motion/ScrollFx";
 import { MotionToggle } from "@/components/motion/MotionToggle";
-import { BitGuide } from "@/components/mascot/BitGuide";
 import { Announcement } from "@/components/site/Header";
 import { Nav } from "@/components/site/Nav";
 import { site, siteUrl } from "@/lib/site.config";
@@ -45,7 +44,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Footer />
         <MotionToggle />
         <ScrollFx />
-        <BitGuide />
       </body>
     </html>
   );

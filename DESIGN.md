@@ -283,16 +283,6 @@ reveals, backdrop light, drawn underlines, rotating borders.
   indigo accent (`--pop`). Cards are solid white with a hairline grey rim and a soft neutral
   shadow; the review window frame is light grey (#eef0f4); inner panels use `bg`. The hero keeps
   only the thin indigo threads (no dot grid). Buttons wobble like jelly on hover; labels pop in.
-- **Bit, the pixel critter (web/components/mascot/BitBot.tsx, BitGuide.tsx, web/app/mascot.css).**
-  Small and quiet (58px docked, 44px on phones), with a deep indigo palette, a soft ground shadow
-  and no coloured glow; motion is slow (5px bob, 2° sway). Glass speech bubble beside its head.
-  An original character: a rounded violet block (32 by 27 art pixels) with an ink outline, an
-  antenna whose bulb glows in the section's `--pop`, shiny eyes, blush, a cat mouth, stubby arms
-  and two chunky feet. One Bit for the whole site: it starts beside the hero headline on wide
-  screens (`[data-bit-home]`) and flies in an arc to the bottom-left corner as you scroll; on phones
-  it starts in the corner. It says one true line per section. Idle: bobs, sways, blinks twice,
-  antenna wiggles, feet step, eyes follow the pointer (wander on touch). Hover: ^ ^ eyes, smile,
-  blush, waving arm, hearts. Tap: coin flip and confetti. Decorative, `aria-hidden`.
 - CSS and IntersectionObserver only; no animation library.
 
 ## Mac app main window
