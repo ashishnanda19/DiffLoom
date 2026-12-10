@@ -3,7 +3,6 @@ import { DownloadButton } from "../ui/DownloadButton";
 import { CheckIcon } from "../ui/icons";
 import { LogoMark } from "../ui/Logo";
 import { Ambient } from "./Ambient";
-import { PixelBot } from "../mascot/PixelBot";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -12,15 +11,12 @@ export function Pricing() {
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="section relative isolate">
       <Ambient side="left" />
-      <div className="shell relative">
-        <div className="absolute top-[340px] left-[max(24px,calc(50%-420px))] z-10 hidden xl:block">
-          <PixelBot size={92} bubble="left" accessory="heart" lines={["It\u2019s free right now.", "No account needed.", "Your code stays on your Mac."]} />
-        </div>
+      <div className="shell">
         <SectionHeading id="pricing-title" eyebrow="Pricing" first="One plan." second="Simple." />
         <Reveal from="scale" className="mx-auto max-w-[420px]">
           <div className="price-ring" data-tilt>
           <div className="glow card relative overflow-hidden">
-            <div className="border-b border-line bg-[linear-gradient(170deg,#e3f1ff_0%,#e6e8ff_55%,#eef0ff_100%)] px-7 pt-7 pb-6">
+            <div className="price-head border-b border-line px-7 pt-7 pb-6">
               <div className="flex items-center gap-3">
                 <LogoMark size={40} />
                 <h3 className="text-[17px] font-semibold">{plan}</h3>

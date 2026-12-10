@@ -2,6 +2,7 @@ import Link from "next/link";
 import { navLinks, site } from "@/lib/site.config";
 import { GitHubIcon, LinkedInIcon, XIcon } from "../ui/icons";
 import { LogoLockup } from "../ui/Logo";
+import { MadeWith } from "./MadeWith";
 
 type Column = { title: string; links: readonly { label: string; href: string }[] };
 
@@ -71,6 +72,7 @@ export function Footer() {
           <p>© 2026 · Built by {site.owner}</p>
           <p>Made for people who run more agents than they can watch.</p>
         </div>
+        <MadeWith />
       </div>
 
       <div aria-hidden="true" data-name={site.name} className="wordmark mt-4 text-center" />

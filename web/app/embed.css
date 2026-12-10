@@ -1,0 +1,60 @@
+/*
+ * Cards that belong to their section. Inside each home section the surface, panel, line,
+ * tint and shadow tokens are re-mixed from that section's --wash and --pop, so every card,
+ * inner panel, chip and hover state takes a breath of the section's colour and sits in it
+ * like a pane of tinted glass, instead of a white box pasted on top.
+ */
+main > section {
+  --color-surface: color-mix(in srgb, var(--wash) 24%, #fff);
+  --color-bg: color-mix(in srgb, var(--wash) 72%, #fff);
+  --color-line: color-mix(in srgb, var(--pop) 20%, #fff);
+  --color-tint: color-mix(in srgb, var(--pop) 12%, #fff);
+  --shadow-soft:
+    0 24px 60px color-mix(in srgb, var(--pop) 18%, transparent),
+    0 2px 8px rgba(14, 18, 32, 0.04);
+  --shadow-chip: 0 6px 16px color-mix(in srgb, var(--pop) 16%, transparent);
+}
+
+/* A bright top edge and a faint inner rim, so the card reads as glass set into the colour. */
+main > section .card {
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px color-mix(in srgb, var(--pop) 6%, transparent);
+}
+
+/* Hover light and the ring that circles a card's edge take the section's colour too. */
+main > section .glow::after {
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--pop) 16%, transparent), transparent 70%);
+}
+main > section :is(.spot, .glow)::before {
+  background: conic-gradient(
+    from var(--ang),
+    transparent 0 52%,
+    color-mix(in srgb, var(--pop) 95%, transparent) 72%,
+    color-mix(in srgb, var(--pop) 40%, #fff) 82%,
+    transparent 94%
+  );
+}
+
+/* The pricing card's header: a soft gradient of the section's own colour. */
+.price-head {
+  background: linear-gradient(
+    170deg,
+    color-mix(in srgb, var(--wash, #e6e8ff) 85%, #fff) 0%,
+    color-mix(in srgb, var(--pop, #4f46e5) 16%, #fff) 60%,
+    color-mix(in srgb, var(--wash, #eef0ff) 40%, #fff) 100%
+  );
+}
+
+/* A fine film grain over the whole page, so the colour reads as printed, not flat. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

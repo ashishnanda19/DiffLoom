@@ -14,7 +14,7 @@ Proof: HTML mockups with demo data. No testimonials, counts or logos. App is in 
 ## Direction contract
 THESIS: Several agent threads become one review. Show that happening in the first screen,
 not a feature list under a slogan.
-OWN-WORLD: Lavender mist ground (#f1edff), a pixel robot mascot, ink, one indigo accent; red, amber and green only for risk
+OWN-WORLD: Lavender mist ground (#f1edff) with a pastel colour per section, Bit the token robot guide, ink, one indigo accent; red, amber and green only for risk
 and session state. White 24px cards, 16px inner panels, round buttons, soft deep shadow.
 Inter 700 with an Instrument Serif italic second line. The owner's slanted-bars D mark, and threads.
 STORY: Agents change things apart; Diffloom joins them and shows why; setup is short;

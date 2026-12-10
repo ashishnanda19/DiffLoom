@@ -1,30 +1,119 @@
 /*
- * Section seams: every second section sits on a soft tinted wash whose top and bottom
- * edges dissolve into the page, so one section melts into the next with no hard line.
- * The resting style is the finished picture; the scroll dissolve below is script-driven
- * and skipped for reduced motion.
+ * A colour for every section. Each home section has a pastel ground (--wash) and one vivid
+ * colour (--pop) that glows in two slow blobs, tints its label and lends Bit its glow.
+ * Top and bottom edges feather into the lavender page, so colours melt into each other.
+ * Order follows web/app/page.tsx: hero, rules, problem, features, review, compare, how,
+ * privacy, pricing, FAQ, closing.
  */
-main > .section {
+main > section {
+  --wash: #efe8ff;
+  --pop: #8b5cf6;
   position: relative;
   isolation: isolate;
 }
-main > .section:nth-of-type(even)::before {
+main > section:nth-of-type(2) { --wash: #ffe6f1; --pop: #ff5fa2; }
+main > section:nth-of-type(3) { --wash: #fff0d9; --pop: #ff9f43; }
+main > section:nth-of-type(4) { --wash: #ddf3ff; --pop: #38bdf8; }
+main > section:nth-of-type(5) { --wash: #e7e4ff; --pop: #6366f1; }
+main > section:nth-of-type(6) { --wash: #fffad0; --pop: #f5c518; }
+main > section:nth-of-type(7) { --wash: #d9f8ee; --pop: #20c9a6; }
+main > section:nth-of-type(8) { --wash: #f7e4ff; --pop: #d946ef; }
+main > section:nth-of-type(9) { --wash: #ffe5de; --pop: #fb7185; }
+main > section:nth-of-type(10) { --wash: #dcf6ff; --pop: #22c3ee; }
+
+main > section::before,
+main > section::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 110px, #000 calc(100% - 110px), transparent 100%);
+}
+main > section::before {
+  z-index: -30;
+  background: var(--wash);
+}
+/* Two vivid blobs that drift slowly; transform only, so it stays smooth. */
+main > section::after {
+  z-index: -29;
+  inset: -6% -4%;
   background:
-    radial-gradient(60% 55% at 50% 0%, rgba(79, 70, 229, 0.11), transparent 70%),
-    linear-gradient(to bottom, rgba(79, 70, 229, 0.055), rgba(120, 150, 255, 0.08) 55%, rgba(79, 70, 229, 0.04));
-  mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+    radial-gradient(34% 30% at 14% 26%, color-mix(in srgb, var(--pop) 30%, transparent), transparent 72%),
+    radial-gradient(30% 28% at 88% 72%, color-mix(in srgb, var(--pop) 24%, transparent), transparent 72%),
+    radial-gradient(22% 20% at 70% 12%, color-mix(in srgb, var(--pop) 14%, transparent), transparent 70%);
+  animation: wash-drift 18s ease-in-out infinite alternate;
+}
+main > section:nth-of-type(even)::after {
+  animation-duration: 22s;
+  animation-direction: alternate-reverse;
+}
+@keyframes wash-drift {
+  to {
+    transform: translate3d(3%, -2.5%, 0) scale(1.05);
+  }
+}
+@media (max-width: 767px) {
+  main > section::before,
+  main > section::after {
+    mask-image: linear-gradient(to bottom, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+  }
+}
+
+/* Each section's label and live dot take its colour. */
+main > section .eyebrow-pill {
+  border-color: color-mix(in srgb, var(--pop) 35%, white);
+  color: color-mix(in srgb, var(--pop) 45%, #0e1220);
+}
+main > section .eyebrow-pill::before {
+  background: var(--pop);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--pop) 50%, transparent);
+  animation-name: live-dot-pop;
+}
+@keyframes live-dot-pop {
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+/* Playful touches: buttons wobble like jelly on hover, section labels pop in. */
+.btn:hover {
+  animation: jelly 620ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes jelly {
+  0% {
+    scale: 1 1;
+  }
+  30% {
+    scale: 1.07 0.93;
+  }
+  50% {
+    scale: 0.96 1.04;
+  }
+  70% {
+    scale: 1.02 0.98;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+[data-reveal="done"] .eyebrow-pill {
+  animation: pill-pop 760ms cubic-bezier(0.34, 1.56, 0.64, 1) 120ms backwards;
+}
+@keyframes pill-pop {
+  from {
+    scale: 0.4;
+    rotate: -8deg;
+    opacity: 0;
+  }
 }
 
 /*
  * The dissolve between sections. ScrollFx writes --in (0 as a section's top enters the
  * bottom of the screen, 1 once it is two-thirds of the way up) and --out (0 until its
  * bottom is half-way up, 1 once it is gone). A section arrives blurred and faint and
- * sharpens as you scroll; on the way off it thins out. The wash grows and fades with it.
+ * sharpens as you scroll; on the way off it thins out. Its colour comes and goes with it.
  * Without script the variables are unset and nothing changes.
  */
 html:not([data-motion="off"]) [data-seam] {
@@ -32,13 +121,12 @@ html:not([data-motion="off"]) [data-seam] {
   filter: blur(calc((1 - var(--in, 1)) * 16px));
   will-change: opacity, filter;
 }
-html:not([data-motion="off"]) main > .section:nth-of-type(even)::before {
-  opacity: calc(var(--in, 1) * (1 - 0.5 * var(--out, 0)));
-}
 @media (prefers-reduced-motion: reduce) {
-  [data-seam],
-  main > .section::before {
+  [data-seam] {
     opacity: 1 !important;
     filter: none !important;
+  }
+  main > section::after {
+    animation: none;
   }
 }

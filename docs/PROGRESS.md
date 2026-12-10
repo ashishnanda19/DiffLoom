@@ -679,3 +679,28 @@ Rules: SPEC A32.
   hero headline, the pricing card and the FAQ on wide screens.
 - `PixelSky`: fixed drifting, twinkling pixel sparks in the side gutters on every page.
 - All of it stops for reduced motion and the pause switch. Lint, typecheck, build, 33 Playwright tests pass.
+
+## Section colours and Bit the token robot (2026-12-11)
+- Every home section has its own pastel ground and vivid glow colour (`web/app/bands.css`), feathered
+  so they blend; section labels take the colour; buttons wobble on hover; labels pop in.
+- The robot is now Bit, a round pixel token (`TokenBot.tsx`) driven by `BitGuide.tsx`: one Bit for
+  the whole site, on phones too. It flies from the hero to the bottom-left corner as you scroll,
+  changes colour per section, says a line about each section, smiles and waves on hover, flips like
+  a coin with confetti on tap. `PixelBot.tsx` removed.
+- Lint, typecheck, build, 33 Playwright tests pass; checked at 1440 and 390 wide, no console errors.
+- Section colours made more vivid and alternating warm/cool (pink, aqua, tangerine, sky, lemon, grape, lime, coral, cyan) with a shorter feather, so neighbours contrast instead of merging. A solid-colour trial was tried and reverted at the owner's request. Bit made about 15% smaller.
+- Cards adapt to their section (`web/app/embed.css`): surface, panel, line, tint and shadow tokens are mixed from the section colour, so every card looks set into its background; the pricing header follows the section too.
+
+## Spark bot, curated palette, sign-off (2026-12-11)
+- Bit redrawn as an original spark bot: clay-orange face in a halo of eight twinkling pixel rays
+  (evokes a friendly coding assistant without copying any company's logo).
+- Section palette rewritten in OKLCH with matched lightness and chroma (violet, rose, lagoon,
+  apricot, cobalt, butter, orchid, mint, coral, sky); fine film grain over the page.
+- Footer ends with "Made with ♥ by Ashish", the heart beating and floating little hearts.
+- Lint, typecheck, build, Playwright tests pass; no console errors.
+
+## Pixel critter, colours restored (2026-12-11)
+- Bit redrawn as an original pixel critter (violet block, antenna, arms, two feet) in `BitBot.tsx`,
+  so it no longer resembles any company's mascot. `TokenBot.tsx` and `PixelSky.tsx` removed.
+- Section colours and their slow drifting glows restored to the earlier approved version (soft
+  pastels, long feather), at the owner's request. Background plus/X sparkles removed.

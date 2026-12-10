@@ -242,6 +242,8 @@ for the review-carefully rule. Still, apart from the usual reveal and a row tint
 Wording follows `docs/SPEC.md`.
 
 ### Closing section and footer
+The footer ends with "Made with ♥ by Ashish": a gradient pink heart that double-beats and lets
+three little hearts float up (web/components/site/MadeWith.tsx, web/app/heart.css).
 Both sit on the page's own background, with one hairline between them. The closing section:
 the mark, bobbing gently, the two-voice heading, one sentence, the Download button at 52px
 and the requirement line. The footer: brand with profile icons, three link columns (two per
@@ -277,16 +279,26 @@ reveals, backdrop light, drawn underlines, rotating borders.
 - **Section dissolve (web/app/bands.css, `ScrollFx`).** Each `[data-seam]` block arrives
   blurred and faint and sharpens over about two-thirds of a screen of scrolling; every second
   home section sits on a feathered indigo wash.
-- **Bit, the pixel robot (web/components/mascot/PixelBot.tsx, web/app/mascot.css).** A 24 by 27
-  pixel robot drawn in SVG rects: ink outline, white shell, navy face screen with cyan eyes, indigo
-  ears and arms, pink antenna bulb and thruster. Idle: bobs, blinks, chest lights step, eyes follow
-  the pointer. Hover or tap: ^ ^ eyes, smile, pink cheeks, a two-frame pixel wave, hearts, and a
-  speech bubble whose line changes on each hover. Three places, wide screens only (xl): beside the
-  hero headline, left of the pricing card (heart), right of the FAQ (question mark). Decorative,
-  `aria-hidden`; the bubble lines only say true things.
-- **Pixel sky (web/components/mascot/PixelSky.tsx).** About 38 fixed pixel sparks (dots, plus signs,
-  stars in indigo, lilac, pink and sky blue), mostly in the side gutters, that drift and twinkle
-  behind everything and lean away from the pointer in two depths.
+- **A colour for every section (web/app/bands.css).** Each home section has a pastel ground
+  (`--wash`) and one vivid colour (`--pop`): hero lavender/violet, risk rules bubblegum/pink,
+  problem cream/orange, features sky/blue, review periwinkle/indigo, compare lemon/yellow, how it
+  works mint/teal, privacy orchid/fuchsia, pricing peach/coral, FAQ aqua/cyan, closing lavender.
+  A long 110px feather (64px on phones) melts each colour into the next. A 5% film grain sits
+  over the page.
+  The pop colour glows in slowly drifting blobs and tints the section label. Edges feather into the
+  page, so colours melt into each other. Buttons wobble like jelly on hover; labels pop in.
+- **Cards that belong to their section (web/app/embed.css).** Inside each home section the
+  `surface`, `bg`, `line`, `tint` and shadow tokens are re-mixed from its `--wash` and `--pop`, so
+  cards, inner panels, chips, the pricing header and hover rings carry the section's colour, with a
+  bright top edge like tinted glass. Terminals and status colours are untouched.
+- **Bit, the pixel critter (web/components/mascot/BitBot.tsx, BitGuide.tsx, web/app/mascot.css).**
+  An original character: a rounded violet block (32 by 27 art pixels) with an ink outline, an
+  antenna whose bulb glows in the section's `--pop`, shiny eyes, blush, a cat mouth, stubby arms
+  and two chunky feet. One Bit for the whole site: it starts beside the hero headline on wide
+  screens (`[data-bit-home]`) and flies in an arc to the bottom-left corner as you scroll; on phones
+  it starts in the corner. It says one true line per section. Idle: bobs, sways, blinks twice,
+  antenna wiggles, feet step, eyes follow the pointer (wander on touch). Hover: ^ ^ eyes, smile,
+  blush, waving arm, hearts. Tap: coin flip and confetti. Decorative, `aria-hidden`.
 - CSS and IntersectionObserver only; no animation library.
 
 ## Do's and Don'ts
