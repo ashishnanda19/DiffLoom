@@ -10,6 +10,7 @@ const clamp = (n: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
  *  - [data-tilt]      a gentle 3D lean towards the pointer (--rx, --ry)
  *  - [data-scrub]     --p goes 0 to 1 as the element rises into view
  *  - [data-parallax]  --py moves with scroll, scaled by the attribute
+ *  - main > section   --in and --out (0 to 1): the section dissolves in on the way up, and out as it leaves
  *  - html --cx, --cy  the pointer, for the glow that trails it in the hero
  * Without script, or with reduced motion, none of this runs and every element rests finished.
  */
@@ -55,6 +56,7 @@ export function ScrollFx() {
 
     const scrubs = Array.from(document.querySelectorAll<HTMLElement>("[data-scrub]"));
     const shifts = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
+    const seams = Array.from(document.querySelectorAll<HTMLElement>("main > section")).slice(1);
     let frame = 0;
     const paint = () => {
       frame = 0;
@@ -64,6 +66,11 @@ export function ScrollFx() {
         const box = el.getBoundingClientRect();
         if (box.bottom < -100 || box.top > vh + 100) continue;
         el.style.setProperty("--p", clamp((vh - box.top) / (vh * 0.75)).toFixed(3));
+      }
+      for (const el of seams) {
+        const box = el.getBoundingClientRect();
+        el.style.setProperty("--in", clamp((vh - box.top) / (vh * 0.5)).toFixed(3));
+        el.style.setProperty("--out", clamp(1 - box.bottom / (vh * 0.5)).toFixed(3));
       }
       for (const el of shifts) {
         const box = el.getBoundingClientRect();
