@@ -25,8 +25,6 @@ export const coupon = {
   ],
 };
 
-export const docsGroup = { name: "Docs cleanup", sessions: 1, files: 2 };
-
 export const flags = [
   { tone: "red", level: "Critical", title: "Two sessions changed the same lines", where: "cart.js, lines 18 to 22, A and B" },
   { tone: "amber", level: "Warning", title: "A dependency was added", where: "package.json, B" },
@@ -38,20 +36,6 @@ export const aiFindings = [
   { file: "coupon.js", title: "applyCoupon can return a negative total" },
   { file: "coupon.test.js", title: "No test covers an expired code" },
 ] as const;
-
-export type DiffLine = { kind: "ctx" | "add" | "del"; old?: number; new?: number; text: string };
-
-export const checkoutDiff: DiffLine[] = [
-  { kind: "ctx", old: 12, new: 12, text: "export function checkout(cart, code) {" },
-  { kind: "ctx", old: 13, new: 13, text: "  const subtotal = sum(cart.items);" },
-  { kind: "del", old: 14, text: "  const total = subtotal + cart.shipping;" },
-  { kind: "add", new: 14, text: "  const discount = applyCoupon(cart, code);" },
-  { kind: "add", new: 15, text: "  const total = subtotal - discount + cart.shipping;" },
-  { kind: "ctx", old: 15, new: 16, text: "  return { subtotal, total };" },
-  { kind: "ctx", old: 16, new: 17, text: "}" },
-];
-/** Index in checkoutDiff of the line the margin note points at. */
-export const flaggedLine = 4;
 
 export const sessionList: { name: string; task: string; state: "Working" | "Needs you" | "Done" | "Stale"; when: string }[] = [
   { name: "Search filters", task: "shop-search", state: "Working", when: "now" },

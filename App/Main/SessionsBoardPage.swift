@@ -135,7 +135,6 @@ private struct SessionCard: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(item.groupID == nil)
         .onHover { hovering = $0 }
         .animation(.easeOut(duration: 0.12), value: hovering)
         .help(item.groupID == nil ? (session.firstPrompt ?? session.id) : "Open its group")

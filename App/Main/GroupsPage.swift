@@ -59,16 +59,14 @@ struct GroupsPage: View {
             Divider()
             if let card {
                 GroupView(card: card, review: review, show: show, back: false, selected: nav.file)
-                    .frame(minWidth: 340, idealWidth: 380, maxWidth: nav.file == nil ? .infinity : 420)
+                    .frame(minWidth: 300, idealWidth: 340, maxWidth: nav.file == nil ? .infinity : 340)
                     .id(card.id)
                 if let path = nav.file, let file = card.group.files.first(where: { $0.path == path }) {
                     Divider()
-                    DiffPageView(file: file, page: DiffPage.make(file, flags: card.risk.flags), card: card, review: review)
+                    DiffPageView(
+                        file: file, page: DiffPage.make(file, flags: card.risk.flags), card: card, review: review,
+                        close: { nav.file = nil })
                         .frame(maxWidth: .infinity)
-                        .overlay(alignment: .topTrailing) {
-                            IconButton(symbol: "xmark", help: "Close the diff") { nav.file = nil }
-                                .padding(8)
-                        }
                 }
             } else {
                 EmptyState(symbol: "square.stack.3d.up", title: "Pick a group", detail: "Its files, flags and sessions show here.")
@@ -77,14 +75,37 @@ struct GroupsPage: View {
     }
 
     private var list: some View {
-        List(selection: $nav.group) {
-            ForEach(board.cards) { card in
-                GroupListRow(card: card).tag(card.id)
+        ScrollView {
+            LazyVStack(spacing: 2) {
+                ForEach(board.cards) { card in
+                    Button { nav.group = card.id } label: {
+                        GroupListRow(card: card)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 10)
+                            .background(
+                                RoundedRectangle(cornerRadius: 8)
+                                    .fill(nav.group == card.id ? theme.accent.opacity(0.1) : .clear))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
             }
+            .padding(8)
         }
-        .listStyle(.sidebar)
-        .scrollContentBackground(.hidden)
-        .onChange(of: nav.group) { _, _ in nav.file = nil }
+        .focusable()
+        .focusEffectDisabled()
+        .onKeyPress(.upArrow) { step(-1) }
+        .onKeyPress(.downArrow) { step(1) }
+        .onChange(of: nav.group) { keepSelection() }
+    }
+
+    /// Moves the group selection up or down by one.
+    private func step(_ by: Int) -> KeyPress.Result {
+        let ids = board.cards.map(\.id)
+        guard !ids.isEmpty else { return .ignored }
+        let now = nav.group.flatMap { ids.firstIndex(of: $0) } ?? -by
+        nav.group = ids[min(max(now + by, 0), ids.count - 1)]
+        return .handled
     }
 
     /// The panel's group view asks for windows by name; here they open in place.

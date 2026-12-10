@@ -49,8 +49,11 @@ struct OverviewPage: View {
         }
     }
 
-    private var installed: [HookTarget] {
-        HookTarget.allCases.filter { setup.agents[$0]?.installed == true }
+    /// Hooks found, or sessions heard from.
+    private var installed: [Agent] {
+        Connection.agents(
+            installed: Set(HookTarget.allCases.filter { setup.agents[$0]?.installed == true }.map(\.agent)),
+            board: review.board)
     }
 
     private var problems: [String] {
@@ -104,7 +107,7 @@ struct OverviewPage: View {
             VStack(spacing: 0) {
                 ForEach(Array(HookTarget.allCases.enumerated()), id: \.element) { index, target in
                     if index > 0 { Divider().padding(.leading, 52) }
-                    let on = setup.agents[target]?.installed == true
+                    let on = installed.contains(target.agent)
                     ConnectionLine(
                         mark: AnyView(AgentMark(title: target.title)), title: target.title, ok: on,
                         state: on ? "Ready" : "Connect"

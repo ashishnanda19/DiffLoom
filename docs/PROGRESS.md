@@ -754,3 +754,39 @@ SPEC amendment A33.
   launch; the restore itself could not be reproduced on demand, so that path is untested.
 - Clicking through approve, send back and revert in the main window was not done by hand; they
   call the same `ReviewModel` actions as the panel, which are tested in Core.
+
+## Website: real app screenshots in the review tour (2026-12-11)
+The "A look inside" tour showed a hand-drawn HTML mock of an older window. It now shows real
+screenshots of the main window, taken from a simulator run, so every flag in them is one the
+rules really raised (A13).
+
+### Built
+- Scenario `tools/sim/scenarios/showcase.json` (+ expected file, added to the golden simulator
+  tests): seven sessions, Claude Code and Codex. Groups: staging API change (red: `.env`, git
+  push), coupon feature (yellow: three money flags), README tidy (green), search filters (in
+  progress). One session waits for you, one is working.
+- Website: `Tour.tsx` shows `public/tour/{groups,diff,risk,sessions}.webp` (2640×1680, Indigo
+  light) in the same four tabs. They cross-fade and turn on their own as before, and the shown
+  picture drifts slowly towards its point of interest. With motion switched off or reduced,
+  the full picture is shown, still. Old mock (`mockups/tour/`), its demo data, icons and CSS
+  were removed. `next.config.ts` allows image quality 90.
+- App fixes found in the screenshots:
+  - Groups: choosing a group no longer clears a file opened in it, and the group list is a
+    themed list whose selection stays visible when the window is in the background (↑↓ still
+    move).
+  - The diff header wraps onto two lines when narrow, and its close button is part of the header.
+  - Session cards without a group are no longer dimmed.
+  - The sidebar and Overview count an agent as connected when Diffloom has heard from it, even
+    without hooks found on this Mac (`Connection.agents`, `HookTarget.agent`, tested).
+
+### Checks
+- `swift test`: 335 passed, 0 failed. `xcodegen generate`, `xcodebuild build`: succeeded.
+- `run-scenario.sh showcase` in a clean `DIFFLOOM_HOME`: PASS.
+- Web: lint, typecheck, build pass; Playwright 33 passed, 1 skipped. Checked the section at
+  1440px and 390px wide.
+
+### To refresh the screenshots
+Run the Debug app with `DIFFLOOM_HOME=<empty folder>`, run `tools/sim/run-scenario.sh showcase`,
+then open the main window with `DIFFLOOM_OPEN=main DIFFLOOM_PAGE=groups|rules|sessions`
+(`DIFFLOOM_DIFF=checkout.js` for the diff), `-theme indigo`, `DIFFLOOM_APPEARANCE=light`, capture
+the window only, and encode with `cwebp -q 90`.

@@ -1,0 +1,51 @@
+{
+  "sessions": {
+    "A": "ended",
+    "B": "done",
+    "C": "done",
+    "D": "done",
+    "E": "working",
+    "F": "needsYou",
+    "G": "done"
+  },
+  "groups": [
+    {
+      "files": [".env", "config.js"],
+      "sessions": ["D"],
+      "status": "red",
+      "flags": ["R1 critical .env", "R4 critical D"],
+      "overlaps": [],
+      "reasons": [".env and config.js changed in the same session"]
+    },
+    {
+      "files": ["CONTRIBUTING.md", "README.md"],
+      "sessions": ["G"],
+      "status": "green",
+      "flags": [],
+      "overlaps": [],
+      "reasons": ["CONTRIBUTING.md and README.md changed in the same session"]
+    },
+    {
+      "files": ["checkout.js", "coupon.js", "coupon.test.js"],
+      "sessions": ["A", "B", "C"],
+      "status": "yellow",
+      "flags": ["R10 review checkout.js", "R10 review coupon.js", "R10 review coupon.test.js"],
+      "overlaps": [],
+      "reasons": [
+        "checkout.js references applyCoupon from coupon.js",
+        "coupon.test.js tests coupon.js"
+      ]
+    },
+    {
+      "files": ["search.js", "search.test.js"],
+      "sessions": ["E"],
+      "status": "inProgress",
+      "flags": [],
+      "overlaps": [],
+      "reasons": [
+        "search.test.js references byCategory from search.js",
+        "search.test.js tests search.js"
+      ]
+    }
+  ]
+}

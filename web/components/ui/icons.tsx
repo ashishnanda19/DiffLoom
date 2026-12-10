@@ -42,9 +42,6 @@ export const NoSignalIcon = icon(
   <path d="M4 4l16 16M8.2 15.2a5.4 5.4 0 0 1 5-1.2M4.8 11.4a10 10 0 0 1 3.6-2.2M12 6.3a10 10 0 0 1 7.2 3.1M12 19h.01" />,
 );
 export const FlagIcon = icon(<path d="M6 21V4.5m0 0h11l-2.2 3.8L17 12H6" />);
-export const GroupsIcon = icon(<path d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z" />);
-export const DiffIcon = icon(<path d="M12 4v8M8 8h8M8 18h8" />);
-export const SessionsIcon = icon(<path d="M4 7h16M4 12h16M4 17h10" />);
 export const WifiIcon = icon(<path d="M4.5 10a11 11 0 0 1 15 0M8 13.7a6 6 0 0 1 8 0M12 17.5h.01" />);
 export const BatteryIcon = icon(<path d="M3 8.500h15v7H3zM21 10.500v3M5.500 11h8v2h-8z" />);
 export const MenuIcon = icon(<path d="M4 8h16M4 16h16" />);

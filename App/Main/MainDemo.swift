@@ -3,7 +3,7 @@
     import SwiftUI
 
     /// For screenshots only (Debug builds): DIFFLOOM_DIFF=<file name> opens that file's diff on
-    /// the Groups page once the board has it; DIFFLOOM_SEARCH=<text> opens ⌘K;
+    /// the Groups page, in whichever group holds it, once the board has it; DIFFLOOM_SEARCH=<text> opens ⌘K;
     /// DIFFLOOM_CLOSE_AFTER=<seconds> closes the window, to check the Dock icon goes away.
     struct MainDemo: ViewModifier {
         let review: ReviewModel
@@ -20,7 +20,7 @@
                 }
                 guard let name = env["DIFFLOOM_DIFF"] else { return }
                 for _ in 0..<100 {
-                    if let card = review.board.cards.first,
+                    if let card = review.board.cards.first(where: { $0.group.files.contains { $0.name == name } }),
                         let file = card.group.files.first(where: { $0.name == name })
                     {
                         nav.open(group: card.id, file: file.path)

@@ -78,3 +78,22 @@ public enum DayPart: String, Sendable, CaseIterable {
         }
     }
 }
+
+/// Which agents count as connected: hooks found in their settings, or sessions heard from.
+/// Hooks can also live in a project's own settings, which Diffloom does not read.
+public enum Connection {
+    public static func agents(installed: Set<Agent>, board: ReviewBoard) -> [Agent] {
+        let heard = Set(board.chips.map(\.session.agent))
+        return Agent.allCases.filter { installed.contains($0) || heard.contains($0) }
+    }
+}
+
+extension HookTarget {
+    /// The agent whose settings this is.
+    public var agent: Agent {
+        switch self {
+        case .claude: .claude
+        case .codex: .codex
+        }
+    }
+}

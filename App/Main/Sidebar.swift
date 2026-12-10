@@ -81,7 +81,8 @@ struct Sidebar: View {
     /// Whether Diffloom is listening, and which agents it hears.
     private var status: some View {
         let listening = model.isListening
-        let agents = HookTarget.allCases.filter { setup.agents[$0]?.installed == true }.map(\.title)
+        let hooked = Set(HookTarget.allCases.filter { setup.agents[$0]?.installed == true }.map(\.agent))
+        let agents = Connection.agents(installed: hooked, board: model.review.board).map(\.title)
         return Button { nav.open(.agents) } label: {
             HStack(spacing: 10) {
                 ZStack(alignment: .bottomTrailing) {

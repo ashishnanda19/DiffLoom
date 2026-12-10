@@ -210,3 +210,33 @@ struct AgoTests {
         #expect(Ago.text(now.addingTimeInterval(-seconds), now: now) == expected)
     }
 }
+
+@Suite("Connection")
+struct ConnectionTests {
+    typealias Case = (installed: Set<Agent>, heard: [Agent], expected: [Agent])
+    static let cases: [Case] = [
+        ([], [], []),
+        ([.codex], [], [.codex]),
+        ([], [.codex], [.codex]),
+        ([.codex], [.claude], [.claude, .codex]),
+        ([.claude], [.claude], [.claude]),
+    ]
+
+    @Test("installed or heard, in a fixed order", arguments: cases)
+    func agents(installed: Set<Agent>, heard: [Agent], expected: [Agent]) {
+        let chips = heard.enumerated().map { index, agent in
+            SessionChip(
+                session: Session(
+                    id: "s\(index)", agent: agent, cwd: "/shop", startedAt: .distantPast, state: .done,
+                    lastEventAt: .distantPast),
+                flags: [])
+        }
+        #expect(Connection.agents(installed: installed, board: ReviewBoard(cards: [], chips: chips)) == expected)
+    }
+
+    @Test("each hook target names its agent")
+    func targets() {
+        #expect(HookTarget.allCases.map(\.agent) == [.claude, .codex])
+        #expect(HookTarget.allCases.map(\.title) == HookTarget.allCases.map(\.agent.title))
+    }
+}

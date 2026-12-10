@@ -1,0 +1,331 @@
+{
+  "about": "seven sessions across Claude Code and Codex, for the website's screenshots: a yellow coupon group, a red staging change with a push, a green README, one session working and one waiting for you",
+  "agents": {
+    "E": "codex"
+  },
+  "steps": [
+    {
+      "session": "A",
+      "event": "session_start"
+    },
+    {
+      "session": "A",
+      "event": "prompt",
+      "text": "Add coupon codes to the shop"
+    },
+    {
+      "session": "B",
+      "event": "session_start"
+    },
+    {
+      "session": "B",
+      "event": "prompt",
+      "text": "Let customers enter a coupon at checkout"
+    },
+    {
+      "session": "C",
+      "event": "session_start"
+    },
+    {
+      "session": "C",
+      "event": "prompt",
+      "text": "Write tests for the coupon codes"
+    },
+    {
+      "session": "A",
+      "event": "pre_tool_use",
+      "file": "coupon.js"
+    },
+    {
+      "write": "coupon.js",
+      "content": [
+        "// Coupon codes the shop accepts. Amounts are in cents.",
+        "const coupons = {",
+        "  SAVE10: { percent: 10 },",
+        "  WELCOME5: { amount: 500 },",
+        "};",
+        "",
+        "function applyCoupon(cart, code) {",
+        "  const coupon = coupons[code.trim().toUpperCase()];",
+        "  if (!coupon) return 0;",
+        "  const total = cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);",
+        "  return coupon.amount ?? Math.round((total * coupon.percent) / 100);",
+        "}",
+        "",
+        "module.exports = { applyCoupon };"
+      ]
+    },
+    {
+      "session": "A",
+      "event": "post_tool_use",
+      "file": "coupon.js"
+    },
+    {
+      "session": "B",
+      "event": "needs_input",
+      "delay": 4
+    },
+    {
+      "session": "B",
+      "event": "pre_tool_use",
+      "file": "checkout.js"
+    },
+    {
+      "write": "checkout.js",
+      "content": [
+        "const { applyCoupon } = require(\"./coupon\");",
+        "",
+        "// Prices are in cents.",
+        "function cartTotal(cart) {",
+        "  return cart.items.reduce((sum, item) => sum + item.price * item.quantity, 0);",
+        "}",
+        "",
+        "function checkout(cart, code = \"\") {",
+        "  const total = cartTotal(cart) - applyCoupon(cart, code);",
+        "  return { total, items: cart.items.length };",
+        "}",
+        "",
+        "module.exports = { cartTotal, checkout };"
+      ]
+    },
+    {
+      "session": "B",
+      "event": "post_tool_use",
+      "file": "checkout.js"
+    },
+    {
+      "session": "C",
+      "event": "pre_tool_use",
+      "file": "coupon.test.js"
+    },
+    {
+      "write": "coupon.test.js",
+      "content": [
+        "const test = require(\"node:test\");",
+        "const assert = require(\"node:assert/strict\");",
+        "const { applyCoupon } = require(\"./coupon\");",
+        "",
+        "const cart = { items: [{ price: 2000, quantity: 1 }] };",
+        "",
+        "test(\"takes ten percent off\", () => {",
+        "  assert.equal(applyCoupon(cart, \"SAVE10\"), 200);",
+        "});",
+        "",
+        "test(\"takes a fixed amount off for a welcome code\", () => {",
+        "  assert.equal(applyCoupon(cart, \"welcome5\"), 500);",
+        "});"
+      ]
+    },
+    {
+      "session": "C",
+      "event": "post_tool_use",
+      "file": "coupon.test.js"
+    },
+    {
+      "session": "A",
+      "event": "stop"
+    },
+    {
+      "session": "B",
+      "event": "stop"
+    },
+    {
+      "session": "C",
+      "event": "stop"
+    },
+    {
+      "session": "A",
+      "event": "session_end"
+    },
+    {
+      "session": "D",
+      "event": "session_start"
+    },
+    {
+      "session": "D",
+      "event": "prompt",
+      "text": "Point the app at the staging API"
+    },
+    {
+      "session": "D",
+      "event": "pre_tool_use",
+      "file": ".env"
+    },
+    {
+      "write": ".env",
+      "content": [
+        "API_URL=https://staging.example.com",
+        "LOG_LEVEL=debug"
+      ]
+    },
+    {
+      "session": "D",
+      "event": "post_tool_use",
+      "file": ".env"
+    },
+    {
+      "session": "D",
+      "event": "pre_tool_use",
+      "file": "config.js"
+    },
+    {
+      "write": "config.js",
+      "content": [
+        "// Settings read from the environment.",
+        "const apiUrl = process.env.API_URL;",
+        "const logLevel = process.env.LOG_LEVEL ?? \"info\";",
+        "",
+        "module.exports = { apiUrl, logLevel };"
+      ]
+    },
+    {
+      "session": "D",
+      "event": "post_tool_use",
+      "file": "config.js"
+    },
+    {
+      "session": "D",
+      "event": "pre_tool_use",
+      "command": "git push origin main"
+    },
+    {
+      "session": "D",
+      "event": "post_tool_use",
+      "command": "git push origin main"
+    },
+    {
+      "session": "D",
+      "event": "stop"
+    },
+    {
+      "session": "G",
+      "event": "session_start"
+    },
+    {
+      "session": "G",
+      "event": "prompt",
+      "text": "Tidy the README"
+    },
+    {
+      "session": "G",
+      "event": "pre_tool_use",
+      "file": "README.md"
+    },
+    {
+      "write": "README.md",
+      "content": [
+        "# Shop",
+        "",
+        "A small demo shop.",
+        "",
+        "## Run it",
+        "",
+        "    node checkout.js",
+        "",
+        "## Test it",
+        "",
+        "    node --test"
+      ]
+    },
+    {
+      "session": "G",
+      "event": "post_tool_use",
+      "file": "README.md"
+    },
+    {
+      "session": "G",
+      "event": "pre_tool_use",
+      "file": "CONTRIBUTING.md"
+    },
+    {
+      "write": "CONTRIBUTING.md",
+      "content": [
+        "# Contributing",
+        "",
+        "Open a pull request with a short description.",
+        "Run the tests before you push."
+      ]
+    },
+    {
+      "session": "G",
+      "event": "post_tool_use",
+      "file": "CONTRIBUTING.md"
+    },
+    {
+      "session": "G",
+      "event": "stop"
+    },
+    {
+      "session": "F",
+      "event": "session_start"
+    },
+    {
+      "session": "F",
+      "event": "prompt",
+      "text": "Send an email when an order is placed"
+    },
+    {
+      "session": "F",
+      "event": "needs_input"
+    },
+    {
+      "session": "E",
+      "event": "session_start"
+    },
+    {
+      "session": "E",
+      "event": "prompt",
+      "text": "Add search filters to the product list"
+    },
+    {
+      "session": "E",
+      "event": "pre_tool_use",
+      "file": "search.js"
+    },
+    {
+      "write": "search.js",
+      "content": [
+        "// Filters for the product list.",
+        "function byCategory(products, category) {",
+        "  return products.filter((p) => p.category === category);",
+        "}",
+        "",
+        "module.exports = { byCategory };"
+      ]
+    },
+    {
+      "session": "E",
+      "event": "post_tool_use",
+      "file": "search.js"
+    },
+    {
+      "session": "E",
+      "event": "pre_tool_use",
+      "file": "search.test.js"
+    },
+    {
+      "write": "search.test.js",
+      "content": [
+        "const test = require(\"node:test\");",
+        "const assert = require(\"node:assert/strict\");",
+        "const { byCategory } = require(\"./search\");",
+        "",
+        "test(\"keeps one category\", () => {",
+        "  const items = [{ category: \"tea\" }, { category: \"cups\" }];",
+        "  assert.deepEqual(byCategory(items, \"tea\"), [{ category: \"tea\" }]);",
+        "});"
+      ]
+    },
+    {
+      "session": "E",
+      "event": "post_tool_use",
+      "file": "search.test.js"
+    }
+  ],
+  "setup": {
+    "delete": [
+      "coupon.js",
+      "coupon.test.js"
+    ]
+  }
+}

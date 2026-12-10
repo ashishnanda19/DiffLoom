@@ -2,9 +2,6 @@
  * Cards on a white page: solid white surfaces, a hairline grey rim and a soft neutral
  * shadow. Inner panels use the light grey --color-bg so they still read as inset.
  */
-.win-frame {
-  background: #eef0f4;
-}
 .glass-pill {
   background: #ffffff;
 }

@@ -35,7 +35,7 @@ func play(_ name: String) throws -> (SessionDatabase, [String: String]) {
 @Suite("Scenarios")
 struct SimulatorTests {
     @Test("each matches its expected file", arguments: [
-        "coupon", "overlap", "risky", "single", "stuck", "mixed", "prod",
+        "coupon", "overlap", "risky", "single", "stuck", "mixed", "prod", "showcase",
     ])
     func golden(name: String) throws {
         let (database, names) = try play(name)

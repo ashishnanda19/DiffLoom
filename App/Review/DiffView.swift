@@ -28,6 +28,8 @@ struct DiffPageView: View {
     let page: DiffPage
     let card: GroupCard
     let review: ReviewModel
+    /// Shown as a close button at the end of the header when set.
+    var close: (() -> Void)?
 
     private var state: FileReview { card.reviews[file.path] ?? .unreviewed }
 
@@ -62,12 +64,35 @@ struct DiffPageView: View {
         return Agent.allCases.filter(who.contains).map(\.title).joined(separator: " · ")
     }
 
+    /// One line when it fits, otherwise the name above the buttons.
     private var header: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                title
+                Spacer(minLength: 8)
+                actions
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                title
+                HStack(spacing: 8) {
+                    Spacer(minLength: 0)
+                    actions
+                }
+            }
+        }
+        .font(.callout.monospacedDigit())
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .animation(.snappy(duration: 0.2), value: state.state)
+    }
+
+    private var title: some View {
         HStack(spacing: 8) {
             Text(file.name)
                 .font(.system(.headline, design: .monospaced))
                 .lineLimit(1)
                 .truncationMode(.middle)
+                .layoutPriority(1)
             if !file.isBinary {
                 Text("+\(page.rows.filter { $0.kind == .added }.count)")
                     .foregroundStyle(Color(.systemGreen))
@@ -75,10 +100,15 @@ struct DiffPageView: View {
                     .foregroundStyle(Color(.systemRed))
             }
             if !agents.isEmpty {
-                Text(agents).font(.caption).foregroundStyle(.secondary)
+                Text(agents).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             ReviewTag(review: state)
-            Spacer()
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var actions: some View {
+        HStack(spacing: 8) {
             Button(state.state == .approved ? "Unapprove" : "Approve") {
                 review.toggleApproval(file, now: state.state)
             }
@@ -87,11 +117,11 @@ struct DiffPageView: View {
             Button("Revert file…") { review.revert(file, in: card) }
                 .help("Put the file back as it was before the agent changed it. A copy is kept.")
             EditorButton { review.openInEditor(file.path, line: file.hunks.first?.newStart) }
+            if let close {
+                IconButton(symbol: "xmark", help: "Close the diff", action: close)
+            }
         }
-        .font(.callout.monospacedDigit())
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .animation(.snappy(duration: 0.2), value: state.state)
+        .fixedSize()
     }
 }
 
