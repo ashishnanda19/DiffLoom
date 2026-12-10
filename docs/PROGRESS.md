@@ -709,3 +709,10 @@ Rules: SPEC A32.
 - Cards are frosted glass of their section's colour (backdrop blur), so they sink into the background; the review window frame and tab bar lost their fixed greys; turning borders now draw only in their ring.
 - Removed every light inside cards (pointer light, hover ring, turning borders on the privacy and pricing cards); hover now just lifts the card with a section-coloured edge.
 - Bit made smaller (58px docked, 44px on phones, 96px in the hero) and calmer: deeper indigo palette, no neon glow, slower bob, sway, antenna and steps; the speech bubble is frosted glass with a thin border and sits right beside Bit's head.
+
+## Plain white background (2026-12-11)
+- The page is plain white. Removed the per-section colour washes, drifting glow blobs, hero and
+  section auroras (`Ambient.tsx` deleted), the pointer glow, the closing glow and the film grain.
+- Cards are solid white with grey hairlines and neutral shadows; inner panels are light grey
+  (#f6f7f9); section labels all use the indigo accent. Hero dot grid and threads kept.
+- Lint, typecheck, build and Playwright tests pass (33 passed, 1 skipped); no horizontal overflow.

@@ -12,7 +12,6 @@ const clamp = (n: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
  *  - [data-scrub]     --p goes 0 to 1 as the element rises into view
  *  - [data-parallax]  --py moves with scroll, scaled by the attribute
  *  - [data-seam]      (set on the home page's sections, or by hand) --in and --out (0 to 1): the section dissolves in on the way up, and out as it leaves
- *  - html --cx, --cy  the pointer, for the glow that trails it in the hero
  * Without script, or with reduced motion, none of this runs and every element rests finished.
  */
 export function ScrollFx() {
@@ -25,8 +24,6 @@ export function ScrollFx() {
     let tiltEl: HTMLElement | null = null;
     const move = (event: PointerEvent) => {
       if (off() || event.pointerType === "touch") return;
-      root.style.setProperty("--cx", `${event.clientX}px`);
-      root.style.setProperty("--cy", `${event.clientY}px`);
       const target = event.target as HTMLElement | null;
       const spot = target?.closest<HTMLElement>(".spot");
       if (spot) {

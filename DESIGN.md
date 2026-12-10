@@ -2,7 +2,7 @@
 name: Diffloom
 description: Several agent threads become one review.
 colors:
-  bg: "#f1edff"
+  bg: "#f6f7f9"
   surface: "#ffffff"
   ink: "#0e1220"
   muted: "#5b6173"
@@ -128,8 +128,8 @@ A cool neutral field with a single accent and a separate set of status hues.
   bright end of the primary button gradient. `tint` is its soft fill.
 
 ### Neutral
-- **Lavender mist** (`bg`, #f1edff): one soft lilac for the page ground (owner's choice,
-  2026-12-11) and the inner panels of cards.
+- **White**: the page ground is plain white (owner's choice, 2026-12-11).
+- **Mist** (`bg`, #f6f7f9): the inner panels of cards, so they read as inset on white.
 - **White** (`surface`): cards and popovers.
 - **Ink** (`ink`), **Slate** (`muted`), **Hairline** (`line`): text, secondary text, borders.
 - **Night** (`dark`): terminals.
@@ -277,25 +277,12 @@ reveals, backdrop light, drawn underlines, rotating borders.
   animation. The nav progress line stays, since the visitor's own scroll drives it.
 - **Reduced motion** removes every animation and the switch.
 - **Section dissolve (web/app/bands.css, `ScrollFx`).** Each `[data-seam]` block arrives
-  blurred and faint and sharpens over about two-thirds of a screen of scrolling; every second
-  home section sits on a feathered indigo wash.
-- **A colour for every section (web/app/bands.css).** Each home section has a pastel ground
-  (`--wash`) and a muted accent (`--pop`), both from one hue `--h` in OKLCH (wash L 0.955 C 0.034,
-  pop L 0.68 C 0.11). Mostly cool with warm accents near the end, and no two neighbours more
-  than about 75 degrees apart, so every cross-fade stays clean: hero lilac 292, rules periwinkle
-  258, problem sky 215, features mint 165, review blue 238 (matches its card), compare aqua 190,
-  how it works sage 140, privacy butter 92, pricing peach 52, FAQ rose 355, closing lilac 292. Each wash runs 220px (120px on phones) past its section, and the next fades in
-  over that strip, so neighbours cross-fade directly with no page colour between. The scroll
-  dissolve acts on a section's content (`[data-seam] > *`), never its colour. 5% film grain.
-  The pop colour glows in slowly drifting blobs and tints the section label. Edges feather into the
-  page, so colours melt into each other. Buttons wobble like jelly on hover; labels pop in.
-- **Cards that sink into their section (web/app/embed.css).** Cards, the review window frame and
-  the tab bar are frosted glass of the section's colour (translucent wash plus
-  `backdrop-filter: blur(22px) saturate(1.5)`), so the wash and its glows show through. Chips and
-  inner panels stay solid but are mixed from the wash; lines, tints and shadows come from `--pop`.
-  A white top edge catches the light. No glows, sweeps or turning borders inside or around cards.
-  Opaque tinted fallback without backdrop-filter. Terminals and status colours
-  are untouched.
+  blurred and faint and sharpens over about two-thirds of a screen of scrolling.
+- **Plain white page (web/app/bands.css, web/app/embed.css).** Every section sits on white: no
+  washes, drifting glows, auroras or film grain. Section labels and their live dots use the one
+  indigo accent (`--pop`). Cards are solid white with a hairline grey rim and a soft neutral
+  shadow; the review window frame is light grey (#eef0f4); inner panels use `bg`. The hero keeps
+  its faint dot grid and the thin indigo threads. Buttons wobble like jelly on hover; labels pop in.
 - **Bit, the pixel critter (web/components/mascot/BitBot.tsx, BitGuide.tsx, web/app/mascot.css).**
   Small and quiet (58px docked, 44px on phones), with a deep indigo palette, a soft ground shadow
   and no coloured glow; motion is slow (5px bob, 2° sway). Glass speech bubble beside its head.

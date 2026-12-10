@@ -11,7 +11,8 @@
 @import "./mascot.css";
 
 @theme {
-  --color-bg: #f1edff;
+  /* Inset panels inside cards; the page itself is white. */
+  --color-bg: #f6f7f9;
   --color-surface: #ffffff;
   --color-ink: #0e1220;
   --color-muted: #5b6173;
@@ -50,7 +51,7 @@
     scroll-padding-top: 92px;
   }
   body {
-    background: var(--color-bg);
+    background: #ffffff;
     color: var(--color-ink);
     caret-color: var(--color-accent);
     -webkit-font-smoothing: antialiased;

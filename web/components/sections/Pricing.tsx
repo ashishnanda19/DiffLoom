@@ -2,7 +2,6 @@ import { site } from "@/lib/site.config";
 import { DownloadButton } from "../ui/DownloadButton";
 import { CheckIcon } from "../ui/icons";
 import { LogoMark } from "../ui/Logo";
-import { Ambient } from "./Ambient";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -10,7 +9,6 @@ export function Pricing() {
   const { plan, price, line, features } = site.pricing;
   return (
     <section id="pricing" aria-labelledby="pricing-title" className="section relative isolate">
-      <Ambient side="left" />
       <div className="shell">
         <SectionHeading id="pricing-title" eyebrow="Pricing" first="One plan." second="Simple." />
         <Reveal from="scale" className="mx-auto max-w-[420px]">

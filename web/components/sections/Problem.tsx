@@ -3,7 +3,6 @@ import { sessions } from "@/lib/demo";
 import { Terminal } from "../mockups/Terminal";
 import { Motion } from "../motion/Motion";
 import { AgentLogo } from "../ui/AgentLogo";
-import { Ambient } from "./Ambient";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 import { FlagIcon } from "../ui/icons";
@@ -107,7 +106,6 @@ function WithDiffloom() {
 export function Problem() {
   return (
     <section aria-labelledby="problem-title" className="section relative isolate">
-      <Ambient side="right" />
       <div className="shell">
         <SectionHeading
           id="problem-title"

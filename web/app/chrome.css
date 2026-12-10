@@ -102,18 +102,7 @@
   }
 }
 
-/* Behind the headline: drifting colour and threads with light running along them. */
-.aurora {
-  position: absolute;
-  border-radius: 999px;
-  background: radial-gradient(closest-side, var(--glow), transparent);
-  animation: drift 16s ease-in-out infinite alternate;
-}
-@keyframes drift {
-  to {
-    transform: translate(var(--dx, 60px), var(--dy, 40px)) scale(1.15);
-  }
-}
+/* Behind the headline: threads with light running along them. */
 .thread-pulse {
   opacity: 0;
   stroke-dasharray: 9 91;

@@ -18,7 +18,6 @@ export function FinalCta() {
   return (
     <section aria-labelledby="cta-title" className="relative isolate overflow-hidden">
       <Motion className="relative">
-        <span aria-hidden="true" className="cta-glow -z-10" />
         <svg aria-hidden="true" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMin slice" className="hero-mask pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] w-full" fill="none">
           {threads.map((thread) => (
             <g key={thread.d}>

@@ -1,79 +1,15 @@
 /*
- * Cards that belong to their section. Inside each home section the surface, panel, line,
- * tint and shadow tokens are re-mixed from that section's --wash and --pop, so every card,
- * inner panel, chip and hover state takes a breath of the section's colour and sits in it
- * like a pane of tinted glass, instead of a white box pasted on top.
+ * Cards on a white page: solid white surfaces, a hairline grey rim and a soft neutral
+ * shadow. Inner panels use the light grey --color-bg so they still read as inset.
  */
-main > section {
-  /* Chips and inner panels: solid, but made of the section's colour. */
-  --color-surface: color-mix(in srgb, var(--wash) 42%, #fff);
-  --color-bg: color-mix(in srgb, var(--wash) 88%, var(--pop) 4%);
-  --color-line: color-mix(in srgb, var(--pop) 24%, transparent);
-  --color-tint: color-mix(in srgb, var(--pop) 14%, transparent);
-  --shadow-soft:
-    0 28px 64px -18px color-mix(in srgb, var(--pop) 34%, transparent),
-    0 2px 6px color-mix(in srgb, var(--pop) 10%, transparent);
-  --shadow-chip: 0 6px 16px -4px color-mix(in srgb, var(--pop) 26%, transparent);
-}
-
-/*
- * Cards sink into the colour: blurred glass that picks up the wash and glows behind it, a
- * bright top edge like light on glass, and a hairline rim of the section's hue. Opaque
- * fallbacks stay for browsers without backdrop-filter.
- */
-main > section :is(.card, .win-frame, .glass-pill) {
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
-}
-/* Cards themselves are frosted glass of the section's colour. */
-main > section .card {
-  background: color-mix(in srgb, color-mix(in srgb, var(--wash) 50%, #fff) 58%, transparent);
-  box-shadow:
-    var(--shadow-soft),
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    inset 0 0 0 1px color-mix(in srgb, #fff 35%, transparent);
-}
 .win-frame {
-  background: color-mix(in srgb, var(--wash, #e9ebf3) 70%, #dfe3ee);
-}
-main > section .win-frame {
-  background: color-mix(in srgb, color-mix(in srgb, var(--wash) 80%, var(--pop) 8%) 70%, transparent);
-  box-shadow:
-    var(--shadow-soft),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  background: #eef0f4;
 }
 .glass-pill {
-  background: color-mix(in srgb, var(--color-bg) 90%, #fff);
-}
-main > section .glass-pill {
-  background: color-mix(in srgb, color-mix(in srgb, var(--wash) 60%, #fff) 60%, transparent);
-}
-@supports not (backdrop-filter: blur(1px)) {
-  main > section .card,
-  main > section .win-frame,
-  main > section .glass-pill {
-    background: color-mix(in srgb, var(--wash) 40%, #fff);
-  }
+  background: #ffffff;
 }
 
-/* The pricing card's header: a soft gradient of the section's own colour. */
+/* The pricing card's header: a quiet tint of the accent. */
 .price-head {
-  background: linear-gradient(
-    170deg,
-    color-mix(in srgb, var(--wash, #e6e8ff) 85%, #fff) 0%,
-    color-mix(in srgb, var(--pop, #4f46e5) 16%, #fff) 60%,
-    color-mix(in srgb, var(--wash, #eef0ff) 40%, #fff) 100%
-  );
-}
-
-/* A fine film grain over the whole page, so the colour reads as printed, not flat. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background: linear-gradient(170deg, #f7f8fb 0%, var(--color-tint) 100%);
 }

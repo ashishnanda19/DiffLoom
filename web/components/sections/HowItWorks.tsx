@@ -4,7 +4,6 @@ import { AgentLogo } from "../ui/AgentLogo";
 import { ArrowRightIcon } from "../ui/icons";
 import { Motion } from "../motion/Motion";
 import { LogoMark } from "../ui/Logo";
-import { Ambient } from "./Ambient";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -81,7 +80,6 @@ const steps: { title: string; note?: string; mock: ReactNode }[] = [
 export function HowItWorks() {
   return (
     <section id="how" aria-labelledby="how-title" className="section relative isolate">
-      <Ambient side="left" />
       <div className="shell">
         <SectionHeading id="how-title" eyebrow="How it works" first="Two minutes to set up." second="Then it just collects." />
         <Reveal className="mb-5 hidden md:block">

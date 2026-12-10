@@ -151,25 +151,6 @@
   margin-right: -4.5px;
 }
 
-/* Closing section: light running in along the threads towards the mark. */
-.cta-glow {
-  position: absolute;
-  left: 50%;
-  top: 40px;
-  width: 520px;
-  height: 320px;
-  margin-left: -260px;
-  border-radius: 999px;
-  background: radial-gradient(closest-side, rgba(126, 112, 255, 0.28), transparent);
-  animation: breathe 6s ease-in-out infinite;
-}
-@keyframes breathe {
-  50% {
-    transform: scale(1.18);
-    opacity: 0.7;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .btn-primary::after {
     display: none;
