@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const clamp = (n: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
@@ -10,11 +11,12 @@ const clamp = (n: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
  *  - [data-tilt]      a gentle 3D lean towards the pointer (--rx, --ry)
  *  - [data-scrub]     --p goes 0 to 1 as the element rises into view
  *  - [data-parallax]  --py moves with scroll, scaled by the attribute
- *  - main > section   --in and --out (0 to 1): the section dissolves in on the way up, and out as it leaves
+ *  - [data-seam]      (set on the home page's sections, or by hand) --in and --out (0 to 1): the section dissolves in on the way up, and out as it leaves
  *  - html --cx, --cy  the pointer, for the glow that trails it in the hero
  * Without script, or with reduced motion, none of this runs and every element rests finished.
  */
 export function ScrollFx() {
+  const path = usePathname();
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = document.documentElement;
@@ -56,7 +58,13 @@ export function ScrollFx() {
 
     const scrubs = Array.from(document.querySelectorAll<HTMLElement>("[data-scrub]"));
     const shifts = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
-    const seams = Array.from(document.querySelectorAll<HTMLElement>("main > section")).slice(1);
+    const home = Array.from(document.querySelectorAll<HTMLElement>("main > section")).slice(1);
+    // Hand-marked blocks that already show on arrival stay sharp; only what lies below the fold dissolves in.
+    const marked = Array.from(document.querySelectorAll<HTMLElement>("main [data-seam]")).filter(
+      (el) => !home.includes(el) && el.getBoundingClientRect().top > window.innerHeight * 0.9,
+    );
+    const seams = [...home, ...marked];
+    for (const el of home) el.dataset.seam = "";
     let frame = 0;
     const paint = () => {
       frame = 0;
@@ -95,7 +103,7 @@ export function ScrollFx() {
       document.removeEventListener("pointerleave", leave);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [path]);
 
   return null;
 }

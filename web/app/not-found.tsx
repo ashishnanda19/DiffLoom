@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="shell py-[120px] text-center">
+    <div className="shell hero-in py-[120px] text-center">
       <h1 className="display text-[clamp(36px,6vw,64px)]">
         No page here. <span className="serif-line">Nothing was changed.</span>
       </h1>

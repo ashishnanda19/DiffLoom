@@ -11,7 +11,7 @@ export function LegalPage({ title, sections }: { title: string; sections: LegalS
       <h1 className="display mt-5 text-[clamp(36px,5vw,56px)]">{title}</h1>
       <p className="mt-3 text-[14px] text-muted">Last updated December 2026.</p>
       {sections.map((section) => (
-        <section key={section.title} className="mt-10">
+        <section key={section.title} data-seam className="mt-10">
           <h2 className="text-[20px] font-semibold tracking-[-0.015em]">{section.title}</h2>
           <div className="mt-3 max-w-[65ch] space-y-3 text-[16px] leading-7 text-muted">{section.body}</div>
         </section>
