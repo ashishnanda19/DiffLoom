@@ -18,7 +18,7 @@ export default async function Image() {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "#f5f6fa", color: "#0e1220", fontFamily: "Inter" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "#f1edff", color: "#0e1220", fontFamily: "Inter" }}>
         <img src={logo} alt="" width={288} height={61} />
         <div style={{ marginTop: 48, fontSize: 92, letterSpacing: "-0.03em" }}>Your agents wrote it.</div>
         <div style={{ fontFamily: "Instrument Serif", fontSize: 108, lineHeight: 1.1 }}>Review it once.</div>

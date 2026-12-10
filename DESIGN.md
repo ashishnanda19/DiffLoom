@@ -2,7 +2,7 @@
 name: Diffloom
 description: Several agent threads become one review.
 colors:
-  bg: "#f5f6fa"
+  bg: "#f1edff"
   surface: "#ffffff"
   ink: "#0e1220"
   muted: "#5b6173"
@@ -128,7 +128,8 @@ A cool neutral field with a single accent and a separate set of status hues.
   bright end of the primary button gradient. `tint` is its soft fill.
 
 ### Neutral
-- **Cool paper** (`bg`): page ground and the inner panels of cards.
+- **Lavender mist** (`bg`, #f1edff): one soft lilac for the page ground (owner's choice,
+  2026-12-11) and the inner panels of cards.
 - **White** (`surface`): cards and popovers.
 - **Ink** (`ink`), **Slate** (`muted`), **Hairline** (`line`): text, secondary text, borders.
 - **Night** (`dark`): terminals.
@@ -273,6 +274,19 @@ reveals, backdrop light, drawn underlines, rotating borders.
 - **One switch.** "Pause animations" (bottom right; in the menu on phones) stops every
   animation. The nav progress line stays, since the visitor's own scroll drives it.
 - **Reduced motion** removes every animation and the switch.
+- **Section dissolve (web/app/bands.css, `ScrollFx`).** Each `[data-seam]` block arrives
+  blurred and faint and sharpens over about two-thirds of a screen of scrolling; every second
+  home section sits on a feathered indigo wash.
+- **Bit, the pixel robot (web/components/mascot/PixelBot.tsx, web/app/mascot.css).** A 24 by 27
+  pixel robot drawn in SVG rects: ink outline, white shell, navy face screen with cyan eyes, indigo
+  ears and arms, pink antenna bulb and thruster. Idle: bobs, blinks, chest lights step, eyes follow
+  the pointer. Hover or tap: ^ ^ eyes, smile, pink cheeks, a two-frame pixel wave, hearts, and a
+  speech bubble whose line changes on each hover. Three places, wide screens only (xl): beside the
+  hero headline, left of the pricing card (heart), right of the FAQ (question mark). Decorative,
+  `aria-hidden`; the bubble lines only say true things.
+- **Pixel sky (web/components/mascot/PixelSky.tsx).** About 38 fixed pixel sparks (dots, plus signs,
+  stars in indigo, lilac, pink and sky blue), mostly in the side gutters, that drift and twinkle
+  behind everything and lean away from the pointer in two depths.
 - CSS and IntersectionObserver only; no animation library.
 
 ## Do's and Don'ts

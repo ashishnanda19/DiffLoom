@@ -1,10 +1,13 @@
 import type { CSSProperties } from "react";
 import { site } from "@/lib/site.config";
 import { HeroBackdrop } from "./HeroBackdrop";
+import { PixelBot } from "../mascot/PixelBot";
 import { HeroDemo } from "../mockups/hero/HeroDemo";
 import { AgentLogo } from "../ui/AgentLogo";
 import { DownloadButton } from "../ui/DownloadButton";
 import { Words } from "../ui/Words";
+
+const heroLines = ["Hi! I\u2019m Bit.", "I keep an eye on your agents.", "Psst. Watch the demo below.", "One review. Not five terminals."] as const;
 
 const hd = (step: number) => ({ "--hd": `${step * 110}ms` }) as CSSProperties;
 
@@ -12,6 +15,9 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate pt-8 md:pt-12">
       <HeroBackdrop />
+      <div style={hd(5)} className="hero-in absolute top-[300px] right-[max(24px,calc(50%-610px))] z-10 hidden xl:block">
+        <PixelBot size={116} bubble="left" lines={heroLines} />
+      </div>
       <div className="shell text-center">
         <p style={hd(0)} className="hero-in inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-[22px] border border-line bg-surface px-4 py-2 text-[13.5px] text-muted shadow-chip">
           Built for

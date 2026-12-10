@@ -6,9 +6,10 @@
 @import "./polish.css";
 @import "./interact.css";
 @import "./bands.css";
+@import "./mascot.css";
 
 @theme {
-  --color-bg: #f5f6fa;
+  --color-bg: #f1edff;
   --color-surface: #ffffff;
   --color-ink: #0e1220;
   --color-muted: #5b6173;

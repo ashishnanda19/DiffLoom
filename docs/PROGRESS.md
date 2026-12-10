@@ -671,3 +671,11 @@ Rules: SPEC A32.
 - Section dissolve made script-driven so it works in every browser: `ScrollFx` writes `--in`/`--out` on each `main > section`; `bands.css` turns them into opacity (a section fades up from a haze as it rises, thins out as it leaves) and fades its wash with it. Reduced motion and no-script keep the finished style. Lint, typecheck, build, 33 tests pass.
 - Section dissolve strengthened: each section now arrives with up to 16px blur and low opacity and sharpens over about two-thirds of a screen of scrolling (`--in` range widened). Checked in a mid-transition screenshot.
 - Section dissolve extended to the other pages: `[data-seam]` marks blocks that blur in as they scroll (privacy and terms sections, the download page's instruction blocks); the download card and 404 page enter with the hero entrance. `ScrollFx` now re-runs on route change. Blocks visible on arrival stay sharp. Lint, typecheck, build, 33 tests pass.
+
+## Lavender ground, pixel robot, pixel sky (2026-12-11)
+- Page background is one soft lilac, `#f1edff` (was `#f5f6fa`); the share image matches.
+- Bit, a pixel-art robot (`web/components/mascot/PixelBot.tsx`): eyes follow the pointer, it blinks
+  and bobs; on hover or tap it smiles, blushes, waves, shows hearts and says a line. Placed beside the
+  hero headline, the pricing card and the FAQ on wide screens.
+- `PixelSky`: fixed drifting, twinkling pixel sparks in the side gutters on every page.
+- All of it stops for reduced motion and the pause switch. Lint, typecheck, build, 33 Playwright tests pass.

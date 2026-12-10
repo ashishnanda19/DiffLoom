@@ -1,12 +1,16 @@
 import { faq } from "@/lib/faq";
 import { PlusIcon } from "../ui/icons";
+import { PixelBot } from "../mascot/PixelBot";
 import { Reveal } from "../ui/Reveal";
 import { SectionHeading } from "../ui/SectionHeading";
 
 export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section">
-      <div className="shell max-w-[808px]">
+      <div className="shell relative max-w-[808px]">
+        <div className="absolute top-[330px] left-[calc(100%+40px)] z-10 hidden xl:block">
+          <PixelBot size={92} bubble="top" accessory="question" lines={["Ask away!", "Open any question.", "Still stuck? Write to us."]} />
+        </div>
         <SectionHeading id="faq-title" eyebrow="FAQ" first="Questions," second="answered." />
         <Reveal>
           <div className="glow card divide-y divide-line px-5 sm:px-7">
