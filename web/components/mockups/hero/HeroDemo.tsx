@@ -14,7 +14,7 @@ import { useTimeline } from "./useTimeline";
 
 function MenuBar({ ready }: { ready: boolean }) {
   return (
-    <div className="relative z-10 flex h-9 items-center justify-between bg-white/70 px-4 text-[12px] font-medium text-ink">
+    <div className="relative z-10 flex h-9 items-center justify-between bg-white/70 px-4 text-[12px] backdrop-blur-md font-medium text-ink">
       <div className="flex gap-4">
         <span className="font-bold">Finder</span>
         <span className="hidden sm:inline">File</span>

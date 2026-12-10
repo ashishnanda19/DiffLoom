@@ -1,7 +1,12 @@
+/*
+ * The desktop: mountains above a sea of clouds at dusk (Unsplash photo-1506905925346, Unsplash
+ * License, served from this site). A faint veil keeps the dashed threads readable.
+ */
 .demo-wallpaper {
   background:
-    radial-gradient(90% 70% at 18% 8%, rgba(255, 255, 255, 0.85), transparent 62%),
-    linear-gradient(168deg, #cfe9ff 0%, #b9d2ff 34%, #9aa0f6 68%, #5a51e8 100%);
+    linear-gradient(180deg, rgba(15, 18, 40, 0.12), rgba(15, 18, 40, 0.04) 40%, rgba(15, 18, 40, 0.18)),
+    url("/hero/landscape.webp") center 38% / cover no-repeat,
+    #8c92c4;
 }
 
 /* Things appear by fading and rising. Nothing is ever blurred or left half faded. */

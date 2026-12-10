@@ -800,3 +800,11 @@ with `DIFFLOOM_OPEN=main DIFFLOOM_PAGE=<page> DIFFLOOM_APPEARANCE=light -theme i
 `DIFFLOOM_SCRIPT`; the `diffloom-sim` binary running `showcase --delay 0.05` during the capture
 (Groups, Risk, Sessions) or before it (Diff). Frames are timed by their capture time, put on
 white, blended to 30 fps and cut to about 8 s with ffmpeg (H.264 MP4 and VP9 WebM).
+
+## Website: landscape desktop in the hero demo (2026-12-11)
+- The hero demo's desktop was a purple gradient; it is now a photo of mountains above a sea of
+  clouds at dusk (`web/public/hero/landscape.webp`, 2800 px, 290 KB). Unsplash photo
+  `photo-1506905925346-21bda4d32df4`, Unsplash License (free for commercial use, no attribution
+  required), served from the site so visitors make no third-party request. A faint dark veil
+  keeps the white threads readable; the fake menu bar now blurs what is behind it.
+- Lint, typecheck, build pass; Playwright 33 passed, 1 skipped. Checked at 1440 px and 390 px.
