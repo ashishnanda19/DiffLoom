@@ -664,3 +664,7 @@ Rules: SPEC A32.
 - Bug found and fixed: when a session that started later edited a file before an earlier-started session did, the diff was taken from the earlier-started session's "before" copy, which already held the other's change. That change was missing from the diff and from Revert. `ReviewLoader` now takes the diff from the session that touched the file first. Regression test: `DiffCacheTests` "a session that starts later but edits first...".
 - Noted, not changed: a group's label is the first 60 characters of the first prompt, so a long prompt shows cut mid-word (spec rule, tested). Codex was not run (not installed here); its path is covered only by fixtures and the simulator. A failed `git push` is still reported as "Ran git push" (critical).
 - Checks: swift test 318 passed, xcodebuild succeeds. Not committed.
+
+## X profile, About window, section seams (2026-12-11)
+- X account @ashish19n added to the website footer and to the About window (links to X and GitHub).
+- Website: `web/app/bands.css` gives every second section a tinted wash with feathered top and bottom edges, so sections melt into each other. In Chromium and Safari the wash and the section also fade in with scroll (CSS scroll-driven animation); other browsers and reduced motion see the finished style. Lint, typecheck, build and 33 Playwright tests pass; macOS app builds.

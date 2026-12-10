@@ -1,0 +1,48 @@
+/*
+ * Section seams: every second section sits on a soft tinted wash whose top and bottom
+ * edges dissolve into the page, so one section melts into the next with no hard line.
+ * The resting style is the finished picture. Scroll-linked fades are an enhancement
+ * (Chromium and Safari), skipped when the browser lacks them or motion is reduced.
+ */
+main > .section {
+  position: relative;
+  isolation: isolate;
+}
+main > .section:nth-of-type(even)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(79, 70, 229, 0.11), transparent 70%),
+    linear-gradient(to bottom, rgba(79, 70, 229, 0.055), rgba(120, 150, 255, 0.08) 55%, rgba(79, 70, 229, 0.04));
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The wash grows in as its section rises into view. */
+    main > .section:nth-of-type(even)::before {
+      animation: band-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    /* The section itself clears from a soft haze, so the hand-off from the one above is gradual. */
+    main > .section {
+      animation: section-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes band-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes section-in {
+  from {
+    opacity: 0.35;
+  }
+}

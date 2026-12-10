@@ -5,6 +5,7 @@
 @import "./ending.css";
 @import "./polish.css";
 @import "./interact.css";
+@import "./bands.css";
 
 @theme {
   --color-bg: #f5f6fa;
