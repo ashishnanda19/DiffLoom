@@ -28,7 +28,6 @@ function icon(paths: ReactNode) {
 export const DownloadIcon = icon(<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />);
 export const CheckIcon = icon(<path d="m5 12.5 4.5 4.5L19 7.5" />);
 export const CrossIcon = icon(<path d="m7 7 10 10M17 7 7 17" />);
-export const DashIcon = icon(<path d="M6 12h12" />);
 export const PlusIcon = icon(<path d="M12 5v14M5 12h14" />);
 export const ArrowRightIcon = icon(<path d="M4 12h15m0 0-5-5m5 5-5 5" />);
 export const LaptopIcon = icon(<path d="M5 16V6.5A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5V16M3 19h18" />);

@@ -816,3 +816,10 @@ white, blended to 30 fps and cut to about 8 s with ffmpeg (H.264 MP4 and VP9 Web
   Red means stop and look, yellow means look closely."
 - Lint, typecheck, build pass; Playwright 33 passed, 1 skipped (one earlier run timed out while
   the Mac was under heavy load, load average 75; it passed once the load settled).
+
+## Website: shorter comparison (2026-12-11)
+- "Isn't this just git diff?" was a seven-row, three-column table with notes under every mark
+  and a footnote. Now: five rows, git diff against Diffloom only, no notes, 760 px wide, with
+  "Works with Claude Code and Codex." below. Only what the app does today; "In development"
+  stays on the Diffloom column (A13). The vague "agent tools" column and its caveats are gone.
+- Lint, typecheck, build pass; Playwright 33 passed, 1 skipped. Checked at 1440 px and 390 px.
