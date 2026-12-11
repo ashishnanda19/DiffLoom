@@ -18,11 +18,6 @@ export const site = {
     github: "https://github.com/ashishnanda19",
     x: "https://x.com/ashish19n",
   },
-  announcement: {
-    text: "Early access is open. Local-first, no account.",
-    linkLabel: "See how it works",
-    href: "/#how",
-  },
   pricing: {
     /** Plus and Pro cannot be bought yet, so the page says so (SPEC A13). */
     note: "Early access: everything in the app today is free. Plus and Pro start later, and early users hear first.",

@@ -253,3 +253,19 @@ test("sections are joined by drawn threads, and reduced motion keeps them whole"
   const node = page.locator(".conn-node").first();
   await expect(node).toHaveCSS("transform", "none");
 });
+
+test("the corner video opens with sound and closes with Escape", async ({ page }) => {
+  await page.goto("/");
+  const peek = page.getByRole("button", { name: "Play the Diffloom video with sound" });
+  await page.mouse.wheel(0, 1600);
+  await expect(peek).toBeInViewport();
+  await peek.click();
+  const dialog = page.getByRole("dialog", { name: "Diffloom video" });
+  await expect(dialog).toBeVisible();
+  await expect.poll(() => dialog.locator("video").evaluate((v: HTMLVideoElement) => !v.muted && !v.paused)).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  expect(await page.locator("dialog video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await page.getByRole("button", { name: "Hide the video preview" }).click();
+  await expect(peek).toHaveCount(0);
+});

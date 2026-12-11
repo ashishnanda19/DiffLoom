@@ -3,8 +3,6 @@ import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/site/Footer";
 import { ScrollFx } from "@/components/motion/ScrollFx";
-import { MotionToggle } from "@/components/motion/MotionToggle";
-import { Announcement } from "@/components/site/Header";
 import { Nav } from "@/components/site/Nav";
 import { site, siteUrl } from "@/lib/site.config";
 import "./globals.css";
@@ -36,13 +34,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main" className="sr-only rounded-full bg-surface px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]">
           Skip to content
         </a>
-        <Announcement />
         <Nav />
         <main id="main" className="overflow-x-clip pt-[84px]">
           {children}
         </main>
         <Footer />
-        <MotionToggle />
         <ScrollFx />
       </body>
     </html>

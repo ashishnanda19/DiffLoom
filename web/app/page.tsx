@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Connector } from "@/components/ui/Connector";
+import { VideoPeek } from "@/components/ui/VideoPeek";
 import { Comparison } from "@/components/sections/Comparison";
 import { Faq } from "@/components/sections/Faq";
 import { Features } from "@/components/sections/Features";
@@ -48,6 +49,7 @@ export default function Home() {
       <Connector />
       <Faq />
       <FinalCta />
+      <VideoPeek />
     </>
   );
 }

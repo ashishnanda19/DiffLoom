@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { navLinks, site } from "@/lib/site.config";
+import { MotionToggle } from "../motion/MotionToggle";
 import { GitHubIcon, LinkedInIcon, XIcon } from "../ui/icons";
 import { LogoLockup } from "../ui/Logo";
 import { MadeWith } from "./MadeWith";
@@ -70,6 +71,7 @@ export function Footer() {
       <div className="shell">
         <div className="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line pt-7 text-[13.5px] text-muted">
           <p>© 2026 · Built by {site.owner}</p>
+          <MotionToggle />
           <p>Made for people who run more agents than they can watch.</p>
         </div>
         <MadeWith />

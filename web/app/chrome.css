@@ -1,4 +1,4 @@
-/* Page furniture: navigation, announcement, buttons, hero backdrop. */
+/* Page furniture: navigation, buttons, hero backdrop. */
 
 .nav-bar {
   background: rgba(255, 255, 255, 0.72);
@@ -67,19 +67,6 @@
   }
 }
 
-.announce {
-  background: linear-gradient(100deg, #1c1a45 20%, #38318f 50%, #1c1a45 80%);
-  background-size: 220% 100%;
-  animation: announce 9s linear infinite;
-}
-@keyframes announce {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -120% 0;
-  }
-}
 /* Layered, so a utility such as `absolute` still wins. */
 @layer components {
   .live-dot {

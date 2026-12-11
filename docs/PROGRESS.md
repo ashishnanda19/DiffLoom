@@ -850,3 +850,24 @@ white, blended to 30 fps and cut to about 8 s with ffmpeg (H.264 MP4 and VP9 Web
   offline, keeping "no account, no network"), review search and export.
 - The structured data still offers only the free download.
 - Lint, typecheck, build pass; Playwright 33 passed, 1 skipped. Checked at 1440 px and 390 px.
+
+## Website: corner video (2026-12-12)
+- Like hearagent.app's "watch it with sound" card: `web/components/ui/VideoPeek.tsx` on the home
+  page shows a muted, looping preview of the v3 marketing video in the bottom-right corner once
+  the hero is scrolled past (tablet width up, above the Pause animations switch). Pressing it
+  opens a dialog that plays the full 55 s video with sound; Escape, the close button or a click
+  outside closes and pauses it; the cross hides the card for the visit. Follows the motion switch
+  and reduced motion. DESIGN.md updated.
+- Video files in `web/public/video/`: full 1080p 30 fps with sound (6.9 MB, loaded only when
+  opened), 360p muted preview (648 KB), poster (34 KB).
+- New Playwright test for open with sound, Escape and hide. Lint, typecheck, build pass;
+  Playwright 34 passed, 1 skipped.
+
+## Website: no top strip, no floating pause button (2026-12-12)
+- Removed the dark "Early access is open" strip above the nav (`Announcement`, its config and its
+  CSS), as the owner asked.
+- Removed the round Pause button in the bottom-right corner. The switch itself stays, because the
+  page has moving pictures and a way to stop them is required: it is now a plain "Pause
+  animations" text button in the footer's bottom row (still in the menu on phones, still hidden
+  under reduced motion). The corner video card moved down to the corner. DESIGN.md updated.
+- Lint, typecheck, build pass; Playwright 34 passed, 1 skipped.

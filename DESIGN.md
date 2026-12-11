@@ -115,8 +115,8 @@ around them.
 **Key Characteristics:**
 - Cool off-white ground, deep ink, one indigo accent.
 - Two-voice headings: heavy Inter, then an italic serif line.
-- Soft, deep shadows and generous corners. Dark is for terminals and the announcement
-  strip; the page ends as light as it starts.
+- Soft, deep shadows and generous corners. Dark is for terminals; the page ends as light
+  as it starts.
 - Pictures move to explain what happens, and one switch stops them all.
 
 ## Colors
@@ -273,9 +273,16 @@ reveals, backdrop light, drawn underlines, rotating borders.
   feature mocks swell on hover and keep moving between beats (bobbing chips, beating dots, sheen on
   bars, glowing session card, waving flags), risk rows and privacy lines arrive one by one, review
   panels slide as they trade places. All of it is driven by data attributes, with finished fallbacks.
-- **One switch.** "Pause animations" (bottom right; in the menu on phones) stops every
+- **One switch.** "Pause animations" (a text button in the footer's bottom row; in the menu on phones) stops every
   animation. The nav progress line stays, since the visitor's own scroll drives it.
 - **Reduced motion** removes every animation and the switch.
+- **Corner video (`VideoPeek`, home page, tablet width up).** After the hero, a small white card
+  in the bottom-right corner plays the v3 marketing video muted and looping, under "watch it with sound".
+  Pressing it opens a `<dialog>` with the full video, sound and controls; Escape, the round close
+  button or a click outside closes it and pauses. The small cross hides the card for the visit.
+  The preview pauses with the switch and never plays under reduced motion (it shows the poster).
+  Files: `public/video/diffloom.mp4` (1080p, 30 fps, sound), `diffloom-preview.mp4` (360p, muted),
+  `diffloom-poster.jpg`.
 - **Section dissolve (web/app/bands.css, `ScrollFx`).** Each `[data-seam]` block arrives
   blurred and faint and sharpens over about two-thirds of a screen of scrolling.
 - **Plain white page (web/app/bands.css, web/app/embed.css).** Every section sits on white: no
