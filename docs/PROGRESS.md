@@ -837,3 +837,16 @@ white, blended to 30 fps and cut to about 8 s with ffmpeg (H.264 MP4 and VP9 Web
   `mascot.css`, its hook in the layout and its spot beside the hero headline; DESIGN.md no
   longer describes it.
 - Lint, typecheck, build pass; Playwright 33 passed, 1 skipped.
+
+## Website: Free, Plus and Pro plans (2026-12-11)
+- The pricing section ("One plan. Simple.") is now "Start free. Upgrade when you need more."
+  with three cards from `site.pricing.plans`: Free $0 (available now, Download button), Plus
+  $9 / month and Pro $19 / month (both "Coming soon", no buy button). Plus: unlimited agents
+  and projects, send back and resume, hunk undo, alerts, own risk rules, 30 days of history.
+  Pro: AI review on the user's own Claude login, search and export of past reviews, new
+  features first, priority support. Prices and split chosen by the owner.
+- A13: a note under the cards says everything in the app today is free during early access.
+  Not built yet in the app: the Free limits (2 agents at once), licence keys (to be checked
+  offline, keeping "no account, no network"), review search and export.
+- The structured data still offers only the free download.
+- Lint, typecheck, build pass; Playwright 33 passed, 1 skipped. Checked at 1440 px and 390 px.
