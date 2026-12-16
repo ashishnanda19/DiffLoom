@@ -1,0 +1,10 @@
+{
+  "name": "diffloom",
+  "version": "0.1.0",
+  "description": "Groups your uncommitted changes and flags the risky ones: secrets, weakened tests, destructive commands, large deletions and more. Local, read-only.",
+  "author": {
+    "name": "Ashish Kumar Nanda"
+  },
+  "license": "MIT",
+  "homepage": "https://diffloom.co.in"
+}

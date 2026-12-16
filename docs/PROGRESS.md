@@ -871,3 +871,23 @@ white, blended to 30 fps and cut to about 8 s with ffmpeg (H.264 MP4 and VP9 Web
   animations" text button in the footer's bottom row (still in the menu on phones, still hidden
   under reduced motion). The corner video card moved down to the corner. DESIGN.md updated.
 - Lint, typecheck, build pass; Playwright 34 passed, 1 skipped.
+
+## Plugin: Diffloom skills for Claude Code (2026-12-17)
+- `plugin/`: skills `review`, `send-back`, `rules` and a stdlib scanner (`scripts/scan.py`) that
+  ports the risk rules and grouping. `.claude-plugin/marketplace.json` lists it;
+  `scripts/package-plugin.sh` builds `dist/diffloom-{review,send-back,rules}.zip` (one skill each,
+  as Agensi's creator pages ask; the zip skills are named `diffloom-<skill>`).
+- Chosen by the owner: R4 never fires (a diff holds no commands); staged changes are scanned too
+  and marked "staged"; three zips instead of one; binary content is skipped but name rules apply.
+- Checks: plugin tests 57 passed (Python 3.14 and 3.9); `swift test` 335 passed, as before;
+  `claude plugin validate ./plugin --strict` and `.` passed (one directory warning: no icon).
+- Parity, coupon: the app (real run, scratch home) and the scanner give the same group, colour,
+  flags and reasons. Other scenarios: single and mixed match; overlap (no overlap detection),
+  risky (no R4), stuck (no sessions: green, not in progress), prod and showcase (no sessions or
+  prompts so fewer joins, no command flags; prod's `.env` is git-ignored so not scanned).
+- Found in the app, not changed here: (1) `git diff` can rewrite the git index despite
+  `--no-optional-locks`; `GitRunner` lacks `-c diff.autoRefreshIndex=false`. (2) Likely: Swift
+  does not split CRLF text at "\n", so CRLF files may parse wrongly (only the Swift behaviour
+  was checked).
+- Not done: Agensi upload not tried; no plugin icon; `send-back` and `rules` not run inside
+  Claude Code (their scanner commands are tested).

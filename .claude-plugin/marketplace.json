@@ -1,0 +1,14 @@
+{
+  "name": "diffloom",
+  "description": "The Diffloom review engine as skills.",
+  "owner": {
+    "name": "Ashish Kumar Nanda"
+  },
+  "plugins": [
+    {
+      "name": "diffloom",
+      "source": "./plugin",
+      "description": "Groups your uncommitted changes and flags the risky ones."
+    }
+  ]
+}

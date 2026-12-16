@@ -34,6 +34,18 @@ optional AI review, off by default, which sends one group's diff when you click.
 Diffloom for Mac (macOS 14 or later), for developers who run coding agents. Free during
 early access, with a paid plan later.
 
+## Plugin
+
+The same grouping and risk rules as Claude Code skills, for use without the Mac app:
+
+```
+/plugin marketplace add ashishnanda19/DiffLoom
+/plugin install diffloom@diffloom
+```
+
+It reviews the working tree and staged changes against `HEAD`. It has no hooks, session
+record, revert or live status; those are the app's. See [plugin/README.md](plugin/README.md).
+
 ## Install
 
 1. Open the DMG and drag Diffloom to Applications, then open it. It lives in the menu bar.
