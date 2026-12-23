@@ -69,9 +69,9 @@ export function Footer() {
       </div>
 
       <div className="shell">
-        {/* External SVG badges, as Product Hunt and PickMacApps supply them. */}
+        {/* External badges, as each directory supplies them. */}
         {/* eslint-disable @next/next/no-img-element */}
-        <div className="flex flex-wrap items-center gap-3 pb-12 sm:flex-nowrap">
+        <div className="flex flex-wrap items-center gap-3 pb-12 lg:flex-nowrap">
           <a
             href="https://www.producthunt.com/products/diffloom?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-diffloom"
             target="_blank"
@@ -89,6 +89,23 @@ export function Footer() {
               src="https://pickmacapps.store/badge/featured-on-pickmacapps.svg"
               alt="Diffloom is featured on PickMacApps"
               height={54}
+              style={{ height: 54, width: "auto" }}
+            />
+          </a>
+          <a href="https://macapp.directory/apps/diffloom?ref=badge" target="_blank" rel="noopener">
+            <img
+              src="https://macapp.directory/badge/listed-light.svg"
+              alt="Listed on macapp.directory"
+              width={208}
+              height={54}
+            />
+          </a>
+          <a href="https://www.trymacapps.com" target="_blank" rel="noopener">
+            <img
+              src="https://www.trymacapps.com/badge.png"
+              alt="Featured on TryMacApps"
+              width={200}
+              height={67}
               style={{ height: 54, width: "auto" }}
             />
           </a>
