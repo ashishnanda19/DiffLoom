@@ -51,15 +51,31 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <a href="https://pickmacapps.store/apps/diffloom?ref=badge" target="_blank" rel="noopener" className="mt-4 inline-block">
-            {/* eslint-disable-next-line @next/next/no-img-element -- external SVG badge, as PickMacApps supplies it */}
-            <img
-              src="https://pickmacapps.store/badge/featured-on-pickmacapps.svg"
-              alt="Diffloom is featured on PickMacApps"
-              height={54}
-              style={{ height: 54, width: "auto" }}
-            />
-          </a>
+          {/* External SVG badges, as Product Hunt and PickMacApps supply them. */}
+          {/* eslint-disable @next/next/no-img-element */}
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a
+              href="https://www.producthunt.com/products/diffloom?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-diffloom"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                alt="Diffloom - review what your coding agents changed, once | Product Hunt"
+                width={250}
+                height={54}
+                src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1379532&theme=light&t=1798058181242"
+              />
+            </a>
+            <a href="https://pickmacapps.store/apps/diffloom?ref=badge" target="_blank" rel="noopener">
+              <img
+                src="https://pickmacapps.store/badge/featured-on-pickmacapps.svg"
+                alt="Diffloom is featured on PickMacApps"
+                height={54}
+                style={{ height: 54, width: "auto" }}
+              />
+            </a>
+          </div>
+          {/* eslint-enable @next/next/no-img-element */}
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>
