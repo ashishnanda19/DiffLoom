@@ -51,6 +51,15 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <a href="https://pickmacapps.store/apps/diffloom?ref=badge" target="_blank" rel="noopener" className="mt-4 inline-block">
+            {/* eslint-disable-next-line @next/next/no-img-element -- external SVG badge, as PickMacApps supplies it */}
+            <img
+              src="https://pickmacapps.store/badge/featured-on-pickmacapps.svg"
+              alt="Diffloom is featured on PickMacApps"
+              height={54}
+              style={{ height: 54, width: "auto" }}
+            />
+          </a>
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>
