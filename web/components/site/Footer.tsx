@@ -71,7 +71,7 @@ export function Footer() {
       <div className="shell">
         {/* External badges, as each directory supplies them. */}
         {/* eslint-disable @next/next/no-img-element */}
-        <div className="flex flex-wrap items-center gap-2 pb-12 xl:flex-nowrap">
+        <div className="flex flex-wrap items-center gap-2 pb-12 xl:flex-nowrap [&_img]:h-[54px] [&_img]:w-auto xl:[&_img]:h-11">
           <a
             href="https://www.producthunt.com/products/diffloom?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-diffloom"
             target="_blank"
@@ -89,7 +89,6 @@ export function Footer() {
               src="https://pickmacapps.store/badge/featured-on-pickmacapps.svg"
               alt="Diffloom is featured on PickMacApps"
               height={54}
-              style={{ height: 54, width: "auto" }}
             />
           </a>
           <a href="https://macapp.directory/apps/diffloom?ref=badge" target="_blank" rel="noopener">
@@ -106,7 +105,6 @@ export function Footer() {
               alt="Featured on TryMacApps"
               width={200}
               height={67}
-              style={{ height: 54, width: "auto" }}
             />
           </a>
           <a href="https://builtbyindies.com/products/diffloom?utm_source=badge&utm_medium=embed&utm_campaign=live" target="_blank" rel="noopener">
@@ -114,6 +112,14 @@ export function Footer() {
               src="https://builtbyindies.com/badge/7f99d6a7-e7ff-4623-aad3-2371c6415123.svg"
               alt="BuiltByIndies"
               width={225}
+              height={54}
+            />
+          </a>
+          <a href="https://macbase.app/apps/diffloom?ref=badge" target="_blank" rel="noopener">
+            <img
+              src="https://macbase.app/badge/featured-on-macbase.svg"
+              alt="Diffloom is featured on MacBase"
+              width={169}
               height={54}
             />
           </a>

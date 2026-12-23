@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Connector } from "@/components/ui/Connector";
+import { Intro } from "@/components/ui/Intro";
 import { VideoPeek } from "@/components/ui/VideoPeek";
 import { Comparison } from "@/components/sections/Comparison";
 import { Faq } from "@/components/sections/Faq";
@@ -31,6 +32,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <Intro />
       <Hero />
       <Connector className="mt-0!" />
       <Problem />
