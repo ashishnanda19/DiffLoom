@@ -1,11 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { INTRO_DONE, INTRO_KEY } from "../motion/motionStore";
 
-const THREADS = 9;
-/** How long the strips take to leave; matches the CSS in intro.css. */
-const LEAVE_MS = 1500;
+/** How long the fade to the page takes; matches the CSS in intro.css. */
+const LEAVE_MS = 600;
 /** Give up and show the site if the video has not started, or not finished, by then. */
 const START_MS = 4000;
 const END_MS = 12000;
@@ -17,11 +16,10 @@ const END_MS = 12000;
  */
 const decide = `(function(){try{if(!location.hash&&!sessionStorage.getItem("${INTRO_KEY}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.dataset.intro="playing";setTimeout(function(){if(!d.dataset.introReady)delete d.dataset.intro},8000)}}catch(e){}})()`;
 
-/** The hook video, shown over the home page, which then parts like threads on a loom. */
+/** The hook video, shown over the home page, which then fades away. */
 export function Intro() {
   const overlay = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const skip = useRef<HTMLButtonElement>(null);
   const timers = useRef<number[]>([]);
 
   const free = useCallback(() => {
@@ -39,8 +37,13 @@ export function Intro() {
     root.dataset.intro = "leaving";
     video.current?.pause();
     free();
-    window.dispatchEvent(new Event(INTRO_DONE));
-    timers.current = [window.setTimeout(() => delete root.dataset.intro, LEAVE_MS)];
+    // The page's demos start once the fade is over, so they do not make it stutter.
+    timers.current = [
+      window.setTimeout(() => {
+        delete root.dataset.intro;
+        window.dispatchEvent(new Event(INTRO_DONE));
+      }, LEAVE_MS),
+    ];
   }, [free]);
 
   useEffect(() => {
@@ -54,8 +57,6 @@ export function Intro() {
       el.setAttribute("inert", "");
       el.setAttribute("data-intro-inert", "");
     }
-    skip.current?.focus({ preventScroll: true });
-
     const started = () => clearTimeout(timers.current[0]);
     const key = (event: KeyboardEvent) => event.key === "Escape" && leave();
     timers.current = [window.setTimeout(leave, START_MS), window.setTimeout(leave, END_MS)];
@@ -63,10 +64,12 @@ export function Intro() {
     v.addEventListener("ended", leave);
     window.addEventListener("keydown", key);
 
-    // Sources are added here so that nobody who skips the intro downloads it.
-    for (const type of ["webm", "mp4"]) {
+    // Sources are added here so that nobody who is not shown the intro downloads it.
+    // Upright screens get their own vertical cut; H.264 comes first as phones decode it in hardware.
+    const name = window.innerHeight > window.innerWidth ? "intro-tall" : "intro";
+    for (const type of ["mp4", "webm"]) {
       const source = document.createElement("source");
-      source.src = `/video/intro.${type}`;
+      source.src = `/video/${name}.${type}`;
       source.type = `video/${type}`;
       v.append(source);
     }
@@ -91,15 +94,7 @@ export function Intro() {
     <>
       <script dangerouslySetInnerHTML={{ __html: decide }} />
       <div ref={overlay} className="intro" role="region" aria-label="Diffloom introduction">
-        <div aria-hidden="true" className="intro-threads">
-          {Array.from({ length: THREADS }, (_, i) => (
-            <span key={i} style={{ "--d": Math.abs(i - (THREADS - 1) / 2) } as CSSProperties} />
-          ))}
-        </div>
         <video ref={video} muted playsInline aria-hidden="true" className="intro-video" />
-        <button ref={skip} type="button" onClick={leave} className="intro-skip">
-          Skip intro
-        </button>
       </div>
     </>
   );
