@@ -84,6 +84,14 @@ export function Footer() {
               src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1379532&theme=light&t=1798058181242"
             />
           </a>
+          <a href="https://macbase.app/apps/diffloom?ref=badge" target="_blank" rel="noopener">
+            <img
+              src="https://macbase.app/badge/featured-on-macbase.svg"
+              alt="Diffloom is featured on MacBase"
+              width={169}
+              height={54}
+            />
+          </a>
           <a href="https://pickmacapps.store/apps/diffloom?ref=badge" target="_blank" rel="noopener">
             <img
               src="https://pickmacapps.store/badge/featured-on-pickmacapps.svg"
@@ -112,14 +120,6 @@ export function Footer() {
               src="https://builtbyindies.com/badge/7f99d6a7-e7ff-4623-aad3-2371c6415123.svg"
               alt="BuiltByIndies"
               width={225}
-              height={54}
-            />
-          </a>
-          <a href="https://macbase.app/apps/diffloom?ref=badge" target="_blank" rel="noopener">
-            <img
-              src="https://macbase.app/badge/featured-on-macbase.svg"
-              alt="Diffloom is featured on MacBase"
-              width={169}
               height={54}
             />
           </a>

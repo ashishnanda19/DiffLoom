@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page } from "@playwright/test";
 import { faq } from "../lib/faq";
 import { site } from "../lib/site.config";
 

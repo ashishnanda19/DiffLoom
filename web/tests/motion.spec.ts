@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures";
+import { expect, test, type Page } from "@playwright/test";
 
 /* Navigation and moving parts. Runs against the production build, like smoke.spec.ts. */
 

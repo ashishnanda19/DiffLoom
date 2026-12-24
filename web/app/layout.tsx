@@ -6,7 +6,6 @@ import { ScrollFx } from "@/components/motion/ScrollFx";
 import { Nav } from "@/components/site/Nav";
 import { site, siteUrl } from "@/lib/site.config";
 import "./globals.css";
-import "@/components/ui/intro.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const instrument = Instrument_Serif({
@@ -30,7 +29,7 @@ export const viewport: Viewport = { themeColor: "#0b0e17" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${inter.variable} ${instrument.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${instrument.variable} ${mono.variable}`}>
       <body className="font-sans">
         <a href="#main" className="sr-only rounded-full bg-surface px-4 py-2 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]">
           Skip to content

@@ -39,11 +39,7 @@ export const useReducedMotion = () =>
     () => false,
   );
 
-/** Set once the opening video has played in this tab; announced when it gives way to the page. */
-export const INTRO_KEY = "diffloom-intro";
-export const INTRO_DONE = "diffloom-intro-done";
-
-/** True while the element is on screen, the tab is visible and no intro covers it. Undefined before mount. */
+/** True while the element is on screen and the tab is visible. Undefined before mount. */
 export function useInView(ref: RefObject<HTMLElement | null>, threshold = 0.15) {
   const [inView, setInView] = useState<boolean>();
 
@@ -51,7 +47,7 @@ export function useInView(ref: RefObject<HTMLElement | null>, threshold = 0.15) 
     const el = ref.current;
     if (!el) return;
     let visible = false;
-    const update = () => setInView(visible && !document.hidden && document.documentElement.dataset.intro !== "playing");
+    const update = () => setInView(visible && !document.hidden);
     const observer = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
@@ -61,11 +57,9 @@ export function useInView(ref: RefObject<HTMLElement | null>, threshold = 0.15) 
     );
     observer.observe(el);
     document.addEventListener("visibilitychange", update);
-    window.addEventListener(INTRO_DONE, update);
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", update);
-      window.removeEventListener(INTRO_DONE, update);
     };
   }, [ref, threshold]);
 
