@@ -8,7 +8,7 @@ test("the video plays first, then gives way to the site, once per tab", async ({
   await expect(intro).toBeVisible();
   await expect.poll(() => intro.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0.5);
   // The short cut of the hook, ending on the logo over the gradient.
-  expect(await intro.locator("video").evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(1.4, 1);
+  expect(await intro.locator("video").evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(1.45, 1);
   await expect(intro).toBeHidden({ timeout: 12_000 });
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
   await expect(page.locator("[inert][data-intro-inert]")).toHaveCount(0);

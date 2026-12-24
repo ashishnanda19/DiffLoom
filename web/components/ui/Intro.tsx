@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { INTRO_DONE, INTRO_KEY } from "../motion/motionStore";
 
 /** How long the fade to the page takes; matches the CSS in intro.css. */
-const LEAVE_MS = 600;
+const LEAVE_MS = 300;
 /** Give up and show the site if the video has not started, or not finished, by then. */
 const START_MS = 4000;
 const END_MS = 12000;
